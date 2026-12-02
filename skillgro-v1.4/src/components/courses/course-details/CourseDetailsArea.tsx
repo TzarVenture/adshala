@@ -7,6 +7,7 @@ import Sidebar from "./Sidebar";
 import Curriculum from "./Curriculum";
 import Reviews from "./Reviews";
 import Instructors from "./Instructors";
+import "./CourseDetailsArea.css";
 
 import AdvanceDMOverview from "./Overview/AdvanceDMOverview";
 import AdvanceGDOverview from "./Overview/AdvanceGDOverview"
@@ -193,19 +194,6 @@ const CourseDetailsArea = ({ single_course }: any) => {
 
   return (
     <>
-      <style jsx global>{`
-  @media (max-width: 767px) {
-    .courses__details-thumb {
-      height: auto !important;
-    }
-
-    .courses__details-thumb img {
-      width: 100% !important;
-      height: auto !important;
-      object-fit: contain !important;
-    }
-  }
-`}</style>
       <section className="courses__details-area section-py-120">
         <div className="container">
           <div className="row">

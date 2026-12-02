@@ -1,0 +1,11 @@
+@media (max-width: 767px) {
+  .courses__details-thumb {
+    height: auto !important;
+  }
+
+  .courses__details-thumb img {
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+}
