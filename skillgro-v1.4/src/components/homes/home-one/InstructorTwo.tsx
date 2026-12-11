@@ -58,7 +58,7 @@ const InstructorTwo = ({ style }: StyleType) => {
                         </div>
                         <div className="instructor__content-two">
                            <h3 className="title"><Link href="/contact">Become a Student</Link></h3>
-                           <p>Learn industry-ready skills and build a successful career with Adshalaa.</p>
+                           <p>Learn industry-ready skills and build a successful career with Adsshala.</p>
                            <div className="tg-button-wrap">
                               <button className="btn arrow-btn" onClick={() => {
     document

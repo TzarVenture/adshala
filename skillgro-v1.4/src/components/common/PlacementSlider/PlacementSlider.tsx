@@ -29,7 +29,7 @@ interface PlacementSliderProps {
 
 export default function PlacementSlider({
   title = "Where Dreams Get Placed",
-  description = "From classrooms to careers - meet the Adshala graduates who turned their skills into success stories at top companies.",
+  description = "From classrooms to careers - meet the Adsshala graduates who turned their skills into success stories at top companies.",
 }: PlacementSliderProps) {
   // Triple-duplicate for a smooth infinite loop (translateX goes to -33.333%)
   const items = [...PLACEMENT_IMAGES, ...PLACEMENT_IMAGES, ...PLACEMENT_IMAGES];

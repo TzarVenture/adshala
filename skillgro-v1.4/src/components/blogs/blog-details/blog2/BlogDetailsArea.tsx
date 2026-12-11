@@ -41,7 +41,7 @@ const BlogDetailsArea = () => {
                         </p>
 
                         <blockquote style={{ margin: "25px 0", padding: "20px 30px" }}>
-                           <p>“ Future-proof your career. Learn in-demand skills. Build your portfolio. Get certified. Get 100% placement guarantee. Start creating opportunities today. All possible with Adshalaa. ”</p>
+                           <p>“ Future-proof your career. Learn in-demand skills. Build your portfolio. Get certified. Get 100% placement guarantee. Start creating opportunities today. All possible with Adsshala. ”</p>
                         </blockquote>
 
                         <p><strong>Hurry, limited seats are available. Our upcoming batch is going to start on 15th July, 2026.</strong></p>
@@ -99,7 +99,7 @@ const BlogDetailsArea = () => {
 
                            <p>The rise of e-commerce, fintech, edtech, healthcare, real estate, travel, and entertainment industries has further accelerated the demand for digital marketing professionals. Every business today requires an online presence to remain competitive. Whether it is generating website traffic, increasing social media engagement, running paid advertising campaigns, improving search engine rankings, or building customer loyalty, digital marketers play a vital role in driving business success.</p>
 
-                           <p>At Adshalaa Institute, we prepare aspiring professionals with the practical skills and industry knowledge needed to thrive in this rapidly growing field. Our implementation-focused training combines live projects, real-world case studies, AI-powered marketing tools, expert mentorship, and hands-on learning to ensure students are job-ready from day one.</p>
+                           <p>At Adsshala Institute, we prepare aspiring professionals with the practical skills and industry knowledge needed to thrive in this rapidly growing field. Our implementation-focused training combines live projects, real-world case studies, AI-powered marketing tools, expert mentorship, and hands-on learning to ensure students are job-ready from day one.</p>
                         </div>
 
                         {/* <div className="blog__details-bottom">

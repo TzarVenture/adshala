@@ -8,7 +8,7 @@ const tags: string[] = [
    "Mumbai",
    "Job Guarantee",
    "Paid Internship",
-   "Adshalaa"
+   "Adsshala"
 ];
 
 const Tags = () => {

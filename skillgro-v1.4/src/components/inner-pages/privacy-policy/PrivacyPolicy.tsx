@@ -6,7 +6,7 @@ const sections = [
     title: "Introduction",
     content: (
       <p>
-        Welcome to <strong>Adshalaa</strong> ("we," "our," or "us"). We are
+        Welcome to <strong>Adsshala</strong> ("we," "our," or "us"). We are
         committed to protecting your personal information and your right to
         privacy. This Privacy Policy explains how we collect, use, disclose, and
         safeguard your information when you visit our website{" "}

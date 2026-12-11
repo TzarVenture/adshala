@@ -247,12 +247,12 @@ export default function MultiStepForm() {
         );
       }
 
-      // 3. Define Razorpay checkout options with customized Adshalaa branding
+      // 3. Define Razorpay checkout options with customized Adsshala branding
       const options = {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || "",
         amount: orderResult.amount,
         currency: orderResult.currency,
-        name: "Adshalaa EduTech",
+        name: "Adsshala EduTech",
         description: `Course Registration Fee - ${data.course}`,
         image:
           typeof window !== "undefined" && window.location.protocol === "https:"
@@ -325,7 +325,7 @@ export default function MultiStepForm() {
           contact: data.phone,
         },
         theme: {
-          color: "#1a3f32", // Adshalaa theme color
+          color: "#1a3f32", // Adsshala theme color
         },
         modal: {
           ondismiss: function () {

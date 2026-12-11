@@ -1,0 +1,84 @@
+/*
+ * Adsshala logo frame: a fixed hairline green border, with a 1px highlight
+ * that travels around it (a rotating conic gradient masked to a 1px ring).
+ */
+@property --brand-logo-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.link {
+  display: inline-block;
+  line-height: 0;
+  vertical-align: middle;
+}
+
+.frame {
+  --brand-logo-size: var(--brand-logo-h);
+  --brand-logo-radius: calc(var(--brand-logo-size) * 0.27);
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+  vertical-align: middle;
+  border: 1px solid rgba(26, 63, 50, 0.35);
+  border-radius: calc(var(--brand-logo-radius) + 1px);
+  background: #fff;
+}
+
+/* Moving 1px highlight, drawn exactly over the fixed border. */
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--brand-logo-angle),
+    transparent 0deg,
+    transparent 240deg,
+    #16a34a 300deg,
+    #0b5d33 350deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  animation: brandLogoSpin 3.5s linear infinite;
+  pointer-events: none;
+}
+
+.inner {
+  display: block;
+  line-height: 0;
+  border-radius: var(--brand-logo-radius);
+  overflow: hidden;
+}
+
+.img {
+  display: block;
+  height: var(--brand-logo-size);
+  width: auto;
+}
+
+@media (max-width: 767.98px) {
+  .frame {
+    --brand-logo-size: var(--brand-logo-h-sm, var(--brand-logo-h));
+  }
+}
+
+@keyframes brandLogoSpin {
+  to {
+    --brand-logo-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame::after {
+    animation: none;
+  }
+}

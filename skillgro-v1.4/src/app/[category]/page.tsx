@@ -47,13 +47,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const course = courses_data.find((c) => c.sku === courseSku);
     if (course) {
       return {
-        title: `${course.title} Enquiry Now | Adshalaa`,
-        description: `Enquire now for ${course.title} at Adshalaa. Get detailed information regarding batches, syllabus, pricing, mode, and placement support.`,
+        title: `${course.title} Enquiry Now | Adsshala`,
+        description: `Enquire now for ${course.title} at Adsshala. Get detailed information regarding batches, syllabus, pricing, mode, and placement support.`,
         openGraph: {
-          title: `${course.title} Enquiry Now | Adshalaa`,
-          description: `Enquire now for ${course.title} at Adshalaa.`,
+          title: `${course.title} Enquiry Now | Adsshala`,
+          description: `Enquire now for ${course.title} at Adsshala.`,
           url: `https://adshalaa.com/${category}`,
-          siteName: "Adshalaa",
+          siteName: "Adsshala",
           type: "website",
         },
       };
@@ -63,7 +63,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cat = category_config.find((c) => c.slug === category);
 
   if (!cat) {
-    return { title: "Course Not Found | Adshalaa" };
+    return { title: "Course Not Found | Adsshala" };
   }
 
   return {
@@ -74,7 +74,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: cat.seo.title,
       description: cat.seo.description,
       url: `https://adshalaa.com/${cat.slug}`,
-      siteName: "Adshalaa",
+      siteName: "Adsshala",
       type: "website",
     },
   };
@@ -138,7 +138,7 @@ export default async function CategoryPage({ params }: Props) {
             <div className="row justify-content-center mb-50">
               <div className="col-xl-8 col-lg-9 text-center">
                 <div className="section__title">
-                  <span className="sub-title">Adshalaa Courses</span>
+                  <span className="sub-title">Adsshala Courses</span>
                   <h2 className="title">{cat.heading}</h2>
                   <p className="desc" style={{ marginTop: "12px" }}>
                     {cat.description}

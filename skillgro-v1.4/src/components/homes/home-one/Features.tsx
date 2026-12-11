@@ -36,9 +36,9 @@ const Features = () => {
             <div className="row justify-content-center">
                <div className="col-xl-6">
                   <div className="section__title white-title text-center mb-50">
-                     <span className="sub-title">Why Choose Adshalaa</span>
+                     <span className="sub-title">Why Choose Adsshala</span>
                      <h2 className="title">Start your Learning Journey Today!</h2>
-                     <p>At Adshalaa, we transform ambition into careers through hands-on certification programs, real-world training and placement support.</p>
+                     <p>At Adsshala, we transform ambition into careers through hands-on certification programs, real-world training and placement support.</p>
                   </div>
                </div>
             </div>

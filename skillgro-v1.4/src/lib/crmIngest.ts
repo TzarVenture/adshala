@@ -1,4 +1,4 @@
-// Central CRM Ingestion Helper for Adshalaa Leads
+// Central CRM Ingestion Helper for Adsshala Leads
 
 export interface CRMIngestPayload {
   name?: string;

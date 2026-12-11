@@ -36,7 +36,7 @@ export async function POST(request) {
       receipt: `adshalaa_rec_${Date.now()}`,
       payment_capture: 1, // Automatically capture payment immediately
       notes: {
-        website: 'Adshalaa (by Tzar Digital)',
+        website: 'Adsshala (by Tzar Digital)',
         course: course || '',
         student_name: name || '',
         student_email: email || '',

@@ -2,7 +2,7 @@ import AboutUs from "@/components/inner-pages/about-us";
 import Wrapper from "@/layouts/Wrapper";
 
 export const metadata = {
-   title: "About Us Adshalaa",
+   title: "About Us Adsshala",
 };
 const page = () => {
    return (

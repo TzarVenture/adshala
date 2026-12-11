@@ -1,11 +1,11 @@
 import nodemailer from 'nodemailer';
-import adshalaaFooterLogo from '@/assets/img/brand/Adshalaa_footer_logo.png';
+import adshalaaFooterLogo from '@/assets/img/brand/Adsshala_logo.png';
 import { INSTITUTE } from '@/config/institute';
 
 const BASE_DOMAIN = process.env.NEXT_PUBLIC_APP_URL || 'https://www.adshalaa.com';
 const LOGO_URL = adshalaaFooterLogo?.src?.startsWith('http')
   ? adshalaaFooterLogo.src
-  : `${BASE_DOMAIN}${adshalaaFooterLogo?.src || '/_next/static/media/Adshalaa_footer_logo.png'}`;
+  : `${BASE_DOMAIN}${adshalaaFooterLogo?.src || '/adsshala-logo.png'}`;
 
 const getTransporter = () => {
   const host = process.env.BREVO_SMTP_HOST || 'smtp-relay.brevo.com';
@@ -29,7 +29,7 @@ const getTransporter = () => {
 };
 
 const SENDER_EMAIL = process.env.BREVO_SENDER_EMAIL || 'info@adshalaa.com';
-const SENDER_NAME = process.env.BREVO_SENDER_NAME || 'Adshalaa EduTech';
+const SENDER_NAME = process.env.BREVO_SENDER_NAME || 'Adsshala EduTech';
 const ADMIN_EMAIL = 'corporate@tzar.co';
 
 /**
@@ -171,12 +171,12 @@ type FooterKind = 'admissions' | 'accounts' | 'admin';
 const emailFooter = (kind: FooterKind): string => {
   if (kind === 'admin') {
     return `
-      <strong style="color:${BRAND.green};">Adshalaa EduTech • Admin Notification</strong><br />
+      <strong style="color:${BRAND.green};">Adsshala EduTech • Admin Notification</strong><br />
       Automated alert sent to ${esc(ADMIN_EMAIL)} · ${esc(INSTITUTE.website)}`;
   }
   const desk = kind === 'accounts' ? 'Accounts Desk' : 'Admissions Desk';
   return `
-      <strong style="color:${BRAND.green};">Adshalaa EduTech • ${desk}</strong><br />
+      <strong style="color:${BRAND.green};">Adsshala EduTech • ${desk}</strong><br />
       Helpline: ${esc(INSTITUTE.phones.join(' / '))}<br />
       <a href="mailto:${INSTITUTE.email}" style="color:${BRAND.green}; text-decoration:none;">${esc(INSTITUTE.email)}</a> · <a href="https://${INSTITUTE.website}" style="color:${BRAND.green}; text-decoration:none;">${esc(INSTITUTE.website)}</a><br />
       <span style="color:#8a94a0;">${esc(INSTITUTE.address)}</span><br />
@@ -210,7 +210,7 @@ function emailLayout(opts: {
           <!-- Logo -->
           <tr>
             <td align="center" style="padding:24px 24px 18px; background:#ffffff;">
-              <img src="${LOGO_URL}" alt="Adshalaa EduTech" height="54" style="height:54px; max-width:240px; width:auto; display:block; border:0;" />
+              <img src="${LOGO_URL}" alt="Adsshala EduTech" height="54" style="height:54px; max-width:240px; width:auto; display:block; border:0;" />
             </td>
           </tr>
           <tr><td style="height:4px; line-height:4px; font-size:0; background:${BRAND.gold};">&nbsp;</td></tr>
@@ -234,7 +234,7 @@ function emailLayout(opts: {
             </td>
           </tr>
         </table>
-        <div style="max-width:${width}px; margin:12px auto 0; font-size:11px; color:#98a2b3; text-align:center;">© Adshalaa EduTech. All rights reserved.</div>
+        <div style="max-width:${width}px; margin:12px auto 0; font-size:11px; color:#98a2b3; text-align:center;">© Adsshala EduTech. All rights reserved.</div>
       </td>
     </tr>
   </table>
@@ -249,7 +249,7 @@ export async function sendOtpEmail(toEmail: string, otp: string) {
   const bodyHtml = `
     <p style="margin:0 0 6px; font-size:16px; font-weight:600; color:${BRAND.navy};">Hello,</p>
     <p style="margin:0 0 20px;">
-      Thank you for starting your registration with <strong>Adshalaa EduTech</strong>.
+      Thank you for starting your registration with <strong>Adsshala EduTech</strong>.
       Enter the code below on the registration page to verify your email address.
     </p>
 
@@ -263,7 +263,7 @@ export async function sendOtpEmail(toEmail: string, otp: string) {
     </table>
 
     ${noteBox(
-      `⏱ This code is valid for <strong>10 minutes</strong>.<br />🔒 For your security, never share this code with anyone. Adshalaa will never ask for it by phone or chat.`,
+      `⏱ This code is valid for <strong>10 minutes</strong>.<br />🔒 For your security, never share this code with anyone. Adsshala will never ask for it by phone or chat.`,
       'warn',
     )}
 
@@ -273,11 +273,11 @@ export async function sendOtpEmail(toEmail: string, otp: string) {
 
   return sendEmail({
     toEmail,
-    subject: `Your Verification Code: ${otp} - Adshalaa EduTech`,
-    text: `Your Adshalaa EduTech verification code is: ${otp}. It is valid for 10 minutes. Do not share this code with anyone.`,
+    subject: `Your Verification Code: ${otp} - Adsshala EduTech`,
+    text: `Your Adsshala EduTech verification code is: ${otp}. It is valid for 10 minutes. Do not share this code with anyone.`,
     html: emailLayout({
-      title: 'Email Verification - Adshalaa EduTech',
-      preheader: `Your Adshalaa verification code is ${otp}. Valid for 10 minutes.`,
+      title: 'Email Verification - Adsshala EduTech',
+      preheader: `Your Adsshala verification code is ${otp}. Valid for 10 minutes.`,
       heading: 'Verify Your Email',
       subheading: 'One quick step to continue your registration',
       bodyHtml,
@@ -339,7 +339,7 @@ export async function sendPaymentReceiptEmail(data: ReceiptEmailData) {
   const bodyHtml = `
     <p style="margin:0 0 6px; font-size:16px; font-weight:600; color:${BRAND.navy};">Dear ${esc(data.studentName)},</p>
     <p style="margin:0 0 4px;">
-      Thank you for enrolling with <strong>Adshalaa EduTech</strong>. We have received your payment and your seat is reserved.
+      Thank you for enrolling with <strong>Adsshala EduTech</strong>. We have received your payment and your seat is reserved.
     </p>
 
     ${sectionTitle('Registration &amp; payment details')}
@@ -365,10 +365,10 @@ export async function sendPaymentReceiptEmail(data: ReceiptEmailData) {
   return sendEmail({
     toEmail: data.email,
     toName: data.studentName,
-    subject: `Admission Confirmed & Payment Receipt - Adshalaa EduTech`,
+    subject: `Admission Confirmed & Payment Receipt - Adsshala EduTech`,
     text: `Dear ${data.studentName}, your registration for ${data.course} has been confirmed. Amount Paid: ₹${formattedAmount}. Payment ID: ${data.paymentId}. View receipt: ${receiptUrl}`,
     html: emailLayout({
-      title: 'Payment Receipt - Adshalaa EduTech',
+      title: 'Payment Receipt - Adsshala EduTech',
       preheader: `Your registration for ${data.course} is confirmed. Amount paid: ₹${formattedAmount}.`,
       heading: 'Registration Confirmed ✓',
       subheading: 'Admission confirmation &amp; payment receipt',
@@ -463,11 +463,11 @@ export async function sendAdminRegistrationNotification(data: {
 
   return sendEmail({
     toEmail: ADMIN_EMAIL,
-    toName: 'Adshalaa Admin',
+    toName: 'Adsshala Admin',
     subject: `🔔 New Admission: ${data.studentName} enrolled in ${data.course} (₹${formattedAmount})`,
     text: `New student registration: ${data.studentName} has enrolled in ${data.course}. Amount Paid: ₹${formattedAmount}. Payment ID: ${data.paymentId}. Phone: ${data.phone}, Email: ${data.email}.`,
     html: emailLayout({
-      title: 'New Registration Alert - Adshalaa EduTech',
+      title: 'New Registration Alert - Adsshala EduTech',
       preheader: `${data.studentName} enrolled in ${data.course} – ₹${formattedAmount} received.`,
       heading: 'New Student Enrollment',
       subheading: 'Admission &amp; payment notification',
@@ -518,10 +518,10 @@ export async function sendEmiReminderEmail(data: {
   return sendEmail({
     toEmail: data.studentEmail,
     toName: data.studentName,
-    subject: `EMI Payment Reminder (Installment ${data.installmentNumber}) - Adshalaa EduTech`,
+    subject: `EMI Payment Reminder (Installment ${data.installmentNumber}) - Adsshala EduTech`,
     text: `Dear ${data.studentName}, your EMI installment of ₹${data.emiAmount.toLocaleString('en-IN')} for ${data.course} is due on ${data.dueDate}. Pay online: ${payUrl}`,
     html: emailLayout({
-      title: 'EMI Payment Reminder - Adshalaa EduTech',
+      title: 'EMI Payment Reminder - Adsshala EduTech',
       preheader: `Installment ${data.installmentNumber} of ${data.totalInstallments} (${inr(data.emiAmount)}) is due on ${data.dueDate}.`,
       heading: 'EMI Payment Reminder',
       subheading: 'Course fee installment due',

@@ -7,7 +7,7 @@ const tags: string[] = [
    "SEO & SEM",
    "Meta Ads",
    "Google Ads",
-   "Adshalaa",
+   "Adsshala",
    "Mumbai"
 ];
 

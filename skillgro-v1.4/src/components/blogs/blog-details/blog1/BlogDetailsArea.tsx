@@ -33,12 +33,12 @@ const BlogDetailsArea = () => {
                         </p>
 
                         <blockquote>
-                           <p>“ Future-proof your career. Learn in-demand skills. Build your portfolio. Get certified. Get 100% placement guarantee. Start creating opportunities today. All possible with Adshalaa. ”</p>
+                           <p>“ Future-proof your career. Learn in-demand skills. Build your portfolio. Get certified. Get 100% placement guarantee. Start creating opportunities today. All possible with Adsshala. ”</p>
                         </blockquote>
 
                         <p><strong>Hurry, limited seats are available. Our upcoming batch is going to start on 15th July, 2026.</strong></p>
 
-                        <p>Dear students of BCOM, BBA, BA, BMC, AND BSC, are you tired of working the same regular job for a very low salary? Do you want to boost your career in a new and creative way, or do you already have an idea of joining a digital marketing course for an upgraded future? Then you are at the right place. We have launched a learning platform called Adshalaa where you can become a master of digital marketing. As we are an almost 10-year-old digital marketing company (Tzar Venture Digital Agency) located in Andheri East, Mumbai, we are overly experienced in digital marketing, website development and graphic design. Our team of employees and teachers are extremely competent in their field of expertise.</p>
+                        <p>Dear students of BCOM, BBA, BA, BMC, AND BSC, are you tired of working the same regular job for a very low salary? Do you want to boost your career in a new and creative way, or do you already have an idea of joining a digital marketing course for an upgraded future? Then you are at the right place. We have launched a learning platform called Adsshala where you can become a master of digital marketing. As we are an almost 10-year-old digital marketing company (Tzar Venture Digital Agency) located in Andheri East, Mumbai, we are overly experienced in digital marketing, website development and graphic design. Our team of employees and teachers are extremely competent in their field of expertise.</p>
 
                         <p>Not only will you get a proper certification in a particular department, but also a one-month paid internship and a 100% job placement guarantee with a generous annual package.</p>
 
@@ -49,7 +49,7 @@ const BlogDetailsArea = () => {
                         </div>
 
                         <div className="blog__details-content-inner">
-                           <h4 className="inner-title">Why Choose Adshalaa?</h4>
+                           <h4 className="inner-title">Why Choose Adsshala?</h4>
                            <ul className="about__info-list list-wrap">
                               <li className="about__info-list-item">
                                  <i className="flaticon-angle-right"></i>
@@ -75,7 +75,7 @@ const BlogDetailsArea = () => {
                         </div>
 
                         <div className="blog__details-content-inner">
-                           <h4 className="inner-title">A Bright Future Awaits You; Join Adshalaa Today</h4>
+                           <h4 className="inner-title">A Bright Future Awaits You; Join Adsshala Today</h4>
                            <p>The digital industry is experiencing unprecedented growth, creating millions of opportunities across startups, multinational companies, agencies, e-commerce businesses, and freelance platforms. Organisations are actively seeking professionals who can combine creativity, technology, and AI to drive business success.</p>
 
                            <p><strong>After completing this certification, you can pursue careers such as the following:</strong></p>

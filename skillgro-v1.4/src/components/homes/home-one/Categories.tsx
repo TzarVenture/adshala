@@ -48,7 +48,7 @@ const Categories = () => {
                   <div className="section__title text-center mb-40">
                      <span className="sub-title">Trending Courses</span>
                      <h2 className="title">Where Learning Leads to a Job.</h2>
-                     <p className="desc">Master in-demand skills, gain real internship experience with Adshalaa's certified career programs in Digital Marketing.</p>
+                     <p className="desc">Master in-demand skills, gain real internship experience with Adsshala's certified career programs in Digital Marketing.</p>
                   </div>
                </div>
             </div>

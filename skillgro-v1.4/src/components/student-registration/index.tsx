@@ -53,7 +53,7 @@ function RegistrationFormArea() {
             }}
           >
             <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#1a3f32' }}></span>
-            <span>Adshalaa EduTech · Official Student Registration</span>
+            <span>Adsshala EduTech · Official Student Registration</span>
             <i className="fas fa-shield-alt" style={{ color: '#1a3f32', fontSize: '11px' }}></i>
           </div>
         </div>
@@ -63,7 +63,7 @@ function RegistrationFormArea() {
           {/* Left Column: Brand Identity (Shown on Desktop) */}
           <div className="col-lg-5 mb-4 mb-lg-0 pt-lg-2 position-sticky d-none d-lg-block" style={{ top: '90px' }}>
             <div className="registration-brand-info">
-              <span className="registration-brand-badge">Adshalaa EduTech</span>
+              <span className="registration-brand-badge">Adsshala EduTech</span>
               <h1 className="registration-brand-title">
                 Launch Your Professional Career
               </h1>

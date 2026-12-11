@@ -47,7 +47,7 @@ const BlogDetailsArea = () => {
                            </p>
 
                            <blockquote>
-                              <p>“ Future-proof your career. Learn in-demand skills. Build your portfolio. Get certified. Get 100% placement guarantee. Start creating opportunities today. All possible with Adshalaa. ”</p>
+                              <p>“ Future-proof your career. Learn in-demand skills. Build your portfolio. Get certified. Get 100% placement guarantee. Start creating opportunities today. All possible with Adsshala. ”</p>
                            </blockquote>
 
                            <p><strong>Hurry, limited seats are available. Our upcoming batch starts on 15th July, 2026.</strong></p>

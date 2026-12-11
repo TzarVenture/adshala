@@ -82,7 +82,7 @@ export async function GET(request: Request) {
         await sendEmiReminderEmail({
           studentName: student.name || 'Student',
           studentEmail: student.email,
-          course: student.course || 'Adshalaa Professional Course',
+          course: student.course || 'Adsshala Professional Course',
           installmentNumber: dueInstallment,
           totalInstallments: emiCount,
           emiAmount,

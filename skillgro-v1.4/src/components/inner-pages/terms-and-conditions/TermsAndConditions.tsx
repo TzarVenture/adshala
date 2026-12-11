@@ -7,19 +7,19 @@ const sections = [
     content: (
       <p>
         By accessing our website <a href="https://www.adshalaa.com">www.adshalaa.com</a> or
-        enrolling in any course or program offered by Adshalaa, you agree to be bound by these
+        enrolling in any course or program offered by Adsshala, you agree to be bound by these
         Terms and Conditions. If you do not agree with any part of these terms, please do not
-        use our services. These terms apply to all students, visitors, and users of Adshalaa's
+        use our services. These terms apply to all students, visitors, and users of Adsshala's
         website and services.
       </p>
     ),
   },
   {
     id: "02",
-    title: "About Adshalaa",
+    title: "About Adsshala",
     content: (
       <p>
-        Adshalaa is a skill-development and vocational training institute offering certification
+        Adsshala is a skill-development and vocational training institute offering certification
         programs in Digital Marketing, Graphic Design, Web Development and related disciplines.
         Our programs combine classroom training with paid internship experience and placement support.
       </p>
@@ -30,7 +30,7 @@ const sections = [
     title: "Eligibility",
     content: (
       <div>
-        <p style={{ marginBottom: "15px" }}>To enroll in any Adshalaa program, you must:</p>
+        <p style={{ marginBottom: "15px" }}>To enroll in any Adsshala program, you must:</p>
         <ul style={{ marginLeft: "20px" }}>
           <li>Be at least 16 years of age</li>
           <li>
@@ -52,10 +52,10 @@ const sections = [
           admission process.
         </li>
         <li>
-          Adshalaa reserves the right to refuse admission to any applicant at its sole discretion.
+          Adsshala reserves the right to refuse admission to any applicant at its sole discretion.
         </li>
         <li>
-          Course batches are subject to seat availability. Adshalaa will inform you of your batch
+          Course batches are subject to seat availability. Adsshala will inform you of your batch
           dates upon confirmation of enrollment.
         </li>
         <li>
@@ -83,7 +83,7 @@ const sections = [
           stated otherwise.
         </li>
         <li>
-          Adshalaa reserves the right to revise fee structures for new batches without prior notice.
+          Adsshala reserves the right to revise fee structures for new batches without prior notice.
         </li>
       </ul>
     ),
@@ -94,12 +94,12 @@ const sections = [
     content: (
       <ul style={{ marginLeft: "20px" }}>
         <li>
-          Fees once paid are non-refundable, except if the course is cancelled by Adshalaa before
+          Fees once paid are non-refundable, except if the course is cancelled by Adsshala before
           commencement.
         </li>
         <li>
           In exceptional circumstances, refund requests will be reviewed on a case-by-case basis at
-          the discretion of Adshalaa management.
+          the discretion of Adsshala management.
         </li>
       </ul>
     ),
@@ -110,7 +110,7 @@ const sections = [
     content: (
       <ul style={{ marginLeft: "20px" }}>
         <li>
-          Adshalaa reserves the right to modify, update or restructure course content, curriculum,
+          Adsshala reserves the right to modify, update or restructure course content, curriculum,
           tools and software covered in any program at any time to keep it industry-relevant.
         </li>
         <li>
@@ -119,7 +119,7 @@ const sections = [
         </li>
         <li>
           Course materials provided are for personal learning use only and may not be reproduced,
-          shared or distributed without written permission from Adshalaa.
+          shared or distributed without written permission from Adsshala.
         </li>
       </ul>
     ),
@@ -151,11 +151,11 @@ const sections = [
       <ul style={{ marginLeft: "20px" }}>
         <li>The 1-month paid internship is a mandatory component of all certification programs.</li>
         <li>
-          Internship opportunities are facilitated by Adshalaa but are subject to availability and
+          Internship opportunities are facilitated by Adsshala but are subject to availability and
           student performance during training.
         </li>
         <li>
-          Adshalaa does not guarantee a specific internship role, stipend amount or company. Details
+          Adsshala does not guarantee a specific internship role, stipend amount or company. Details
           will vary based on placement partners and batch performance.
         </li>
         <li>
@@ -170,7 +170,7 @@ const sections = [
     title: "Placement Assistance",
     content: (
       <ul style={{ marginLeft: "20px" }}>
-        <li>Adshalaa offers 100% placement assistance to all eligible certified students.</li>
+        <li>Adsshala offers 100% placement assistance to all eligible certified students.</li>
         <li>
           Placement assistance includes resume building, interview preparation and referrals to
           hiring partners.
@@ -183,7 +183,7 @@ const sections = [
           Students must actively participate in the placement process, attend scheduled interviews
           and maintain professional conduct to remain eligible for placement support.
         </li>
-        <li>Adshalaa's placement support is available for up to 6 months post-certification.</li>
+        <li>Adsshala's placement support is available for up to 6 months post-certification.</li>
       </ul>
     ),
   },
@@ -197,11 +197,11 @@ const sections = [
           course modules, maintain required attendance and clear any assessments or projects.
         </li>
         <li>
-          Certificates remain the property of Adshalaa and may be revoked in cases of misconduct,
+          Certificates remain the property of Adsshala and may be revoked in cases of misconduct,
           plagiarism or violation of these terms.
         </li>
         <li>
-          Adshalaa does not represent that its certifications are equivalent to government-recognized
+          Adsshala does not represent that its certifications are equivalent to government-recognized
           academic degrees or diplomas.
         </li>
       </ul>
@@ -213,7 +213,7 @@ const sections = [
     content: (
       <div>
         <p style={{ marginBottom: "15px" }}>
-          All students and users of Adshalaa's services are expected to:
+          All students and users of Adsshala's services are expected to:
         </p>
         <ul style={{ marginLeft: "20px", marginBottom: "15px" }}>
           <li>Treat instructors, staff and fellow students with respect</li>
@@ -222,7 +222,7 @@ const sections = [
           <li>
             Not record, reproduce or distribute any course content without written permission
           </li>
-          <li>Use Adshalaa's facilities, tools and resources responsibly</li>
+          <li>Use Adsshala's facilities, tools and resources responsibly</li>
         </ul>
         <p>
           Violation of the code of conduct may result in immediate suspension or termination from
@@ -237,7 +237,7 @@ const sections = [
     content: (
       <p>
         All content on our website and within our courses — including text, videos, graphics,
-        curriculum, logos and materials — is the intellectual property of Adshalaa and is protected
+        curriculum, logos and materials — is the intellectual property of Adsshala and is protected
         under applicable copyright and trademark laws. Unauthorized use, reproduction or
         distribution is strictly prohibited.
       </p>
@@ -248,7 +248,7 @@ const sections = [
     title: "Limitation of Liability",
     content: (
       <div>
-        <p style={{ marginBottom: "15px" }}>Adshalaa shall not be liable for:</p>
+        <p style={{ marginBottom: "15px" }}>Adsshala shall not be liable for:</p>
         <ul style={{ marginLeft: "20px", marginBottom: "15px" }}>
           <li>
             Any indirect, incidental or consequential damages arising from the use of our services
@@ -277,7 +277,7 @@ const sections = [
     title: "Privacy",
     content: (
       <p>
-        Your use of Adshalaa's services is also governed by our Privacy Policy, which is
+        Your use of Adsshala's services is also governed by our Privacy Policy, which is
         incorporated into these Terms by reference. Please review our{" "}
         <a href="/privacy-policy">Privacy Policy</a> to understand our data practices.
       </p>
@@ -288,7 +288,7 @@ const sections = [
     title: "Amendments",
     content: (
       <p>
-        Adshalaa reserves the right to amend these Terms and Conditions at any time. Updated terms
+        Adsshala reserves the right to amend these Terms and Conditions at any time. Updated terms
         will be posted on our website. Continued use of our services following any changes
         constitutes your acceptance of the revised terms.
       </p>

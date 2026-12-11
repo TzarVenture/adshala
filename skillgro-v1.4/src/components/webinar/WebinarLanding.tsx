@@ -290,7 +290,7 @@ export default function WebinarLanding() {
               <div className="enquiry-hero__mobile-image">
                 <Image
                   src="/webinarPost.jpeg"
-                  alt="Digital Marketing Webinar 2026 – Adshalaa"
+                  alt="Digital Marketing Webinar 2026 – Adsshala"
                   width={800}
                   height={600}
                   style={{ width: "100%", height: "auto", borderRadius: "12px", marginBottom: "20px" }}
@@ -388,7 +388,7 @@ export default function WebinarLanding() {
           </div>
         </section>
 
-        {/* ── Why Choose Adshalaa (reuse existing component) ── */}
+        {/* ── Why Choose Adsshala (reuse existing component) ── */}
         <WhyChooseUs courseOverviewKey="certification-in-advanced-digital-marketing-&-ai" />
 
         {/* ── Accreditation Logos (reuse existing component) ── */}

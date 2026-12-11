@@ -1,7 +1,7 @@
 // Single source for the institute's contact details used on receipts and emails.
 
 export const INSTITUTE = {
-  name: "Adshalaa EduTech",
+  name: "Adsshala EduTech",
   tagline: "Ab Lakshya Hua Asaan",
   address:
     "B, Ground Floor, Andheri E, Saki Vihar Rd, behind Finch Restaurant, Ganesh Nagar, Marol, Andheri East, Mumbai, Maharashtra 400072",

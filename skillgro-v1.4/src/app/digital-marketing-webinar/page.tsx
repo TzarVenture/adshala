@@ -5,29 +5,29 @@ import FooterOne from "@/layouts/footers/FooterOne";
 import WebinarLanding from "@/components/webinar/WebinarLanding";
 
 export const metadata: Metadata = {
-  title: "Free Webinar: Digital Marketing in the AI Era 2026 | Adshalaa",
+  title: "Free Webinar: Digital Marketing in the AI Era 2026 | Adsshala",
   description:
-    "Join Adshalaa's free live webinar – 'The Shifting Role of Digital Marketing in the AI Era 2026' on 16 Aug 2026, 12 PM–1 PM. Speakers: Rahul Rastogi & Nidhi from TZAR Digital Agency. Register free and get the Google Meet link on WhatsApp!",
+    "Join Adsshala's free live webinar – 'The Shifting Role of Digital Marketing in the AI Era 2026' on 16 Aug 2026, 12 PM–1 PM. Speakers: Rahul Rastogi & Nidhi from TZAR Digital Agency. Register free and get the Google Meet link on WhatsApp!",
   keywords: [
     "digital marketing webinar 2026",
     "free webinar Mumbai",
     "AI digital marketing",
-    "Adshalaa webinar",
+    "Adsshala webinar",
     "TZAR digital agency",
     "digital marketing career",
   ],
   openGraph: {
-    title: "Free Webinar: Digital Marketing in the AI Era 2026 | Adshalaa",
+    title: "Free Webinar: Digital Marketing in the AI Era 2026 | Adsshala",
     description:
       "16 Aug 2026 · 12 PM–1 PM · Sakivihar, Andheri East, Mumbai. Register free and get the Google Meet link on WhatsApp!",
     url: "https://www.adshalaa.com/digital-marketing-webinar",
-    siteName: "Adshalaa",
+    siteName: "Adsshala",
     images: [
       {
         url: "https://www.adshalaa.com/webinarPost.jpeg",
         width: 830,
         height: 1472,
-        alt: "Adshalaa Digital Marketing Webinar 2026",
+        alt: "Adsshala Digital Marketing Webinar 2026",
       },
     ],
     locale: "en_IN",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Free Webinar: Digital Marketing in the AI Era 2026 | Adshalaa",
+    title: "Free Webinar: Digital Marketing in the AI Era 2026 | Adsshala",
     description:
       "16 Aug 2026 · 12 PM–1 PM. Register free and get Google Meet link on WhatsApp!",
     images: ["https://www.adshalaa.com/webinarPost.jpeg"],

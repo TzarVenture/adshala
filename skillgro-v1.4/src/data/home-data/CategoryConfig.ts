@@ -1,6 +1,6 @@
 // CategoryConfig.ts
 // ─────────────────────────────────────────────────────────
-// Single source of truth for all Adshalaa course categories.
+// Single source of truth for all Adsshala course categories.
 // Used by:
 //   - Categories.tsx (carousel links)
 //   - /app/[category]/page.tsx (dynamic SEO pages)
@@ -42,9 +42,9 @@ const category_config: CategoryConfigItem[] = [
       "Become a certified marketplace specialist. Learn to sell on Amazon, Flipkart and Meesho — from product listings and catalogue management to sponsored ads and scaling strategies.",
     targetCategory: "Marketing",
     seo: {
-      title: "Marketplace Certification Course in Andheri Mumbai | Adshalaa",
+      title: "Marketplace Certification Course in Andheri Mumbai | Adsshala",
       description:
-        "Get certified in marketplace selling (Amazon, Flipkart, Meesho) at Adshalaa Mumbai. Learn product listing, ads and scaling. 100% placement support.",
+        "Get certified in marketplace selling (Amazon, Flipkart, Meesho) at Adsshala Mumbai. Learn product listing, ads and scaling. 100% placement support.",
       keywords:
         "marketplace certification Mumbai, Amazon seller course, Flipkart seller training Andheri, e-commerce marketplace course, Amazon course Mumbai",
     },
@@ -60,9 +60,9 @@ const category_config: CategoryConfigItem[] = [
       "Master technical SEO, on-page and off-page optimisation, keyword research, link building and AI-powered SEO tools. Learn to rank websites and drive consistent organic traffic professionally.",
     targetCategory: "Marketing",
     seo: {
-      title: "Advanced SEO Certification Course in Andheri Mumbai | Adshalaa",
+      title: "Advanced SEO Certification Course in Andheri Mumbai | Adsshala",
       description:
-        "Learn advanced SEO at Adshalaa, Andheri Mumbai. Technical SEO, keyword research, link building and AI tools. Get certified and placed. Enroll now.",
+        "Learn advanced SEO at Adsshala, Andheri Mumbai. Technical SEO, keyword research, link building and AI tools. Get certified and placed. Enroll now.",
       keywords:
         "SEO course Mumbai, advanced SEO certification, search engine optimisation training Andheri, SEO with AI course, SEO institute Mumbai",
     },
@@ -78,9 +78,9 @@ const category_config: CategoryConfigItem[] = [
       "Learn to plan, create and grow brand presence across Instagram, Facebook, LinkedIn and YouTube. Master content calendars, analytics, paid ads and influencer strategy with expert mentors.",
     targetCategory: "Marketing",
     seo: {
-      title: "Social Media Management Certification Course in Andheri Mumbai | Adshalaa",
+      title: "Social Media Management Certification Course in Andheri Mumbai | Adsshala",
       description:
-        "Master social media marketing at Adshalaa, Mumbai. Learn content strategy, paid ads and brand management. Get certified and placed with 100% placement assistance.",
+        "Master social media marketing at Adsshala, Mumbai. Learn content strategy, paid ads and brand management. Get certified and placed with 100% placement assistance.",
       keywords:
         "social media management course Mumbai, Instagram marketing course, Facebook ads training Andheri, social media certification, social media course Mumbai",
     },
@@ -96,9 +96,9 @@ const category_config: CategoryConfigItem[] = [
       "Master SEO, PPC, social media, email marketing, content strategy and AI-powered marketing tools. Graduate with an industry-recognised certification, real-world project experience and 100% placement assistance.",
     targetCategory: "Marketing",
     seo: {
-      title: "Advanced & AI-Powered Digital Marketing Certification Course in Andheri Mumbai | Adshalaa",
+      title: "Advanced & AI-Powered Digital Marketing Certification Course in Andheri Mumbai | Adsshala",
       description:
-        "Join Adshalaa's Certification in Advanced Digital Marketing & AI — a 3-month offline program in Andheri, Mumbai, followed by a 1-month paid internship. 100% placement assistance. Enroll today.",
+        "Join Adsshala's Certification in Advanced Digital Marketing & AI — a 3-month offline program in Andheri, Mumbai, followed by a 1-month paid internship. 100% placement assistance. Enroll today.",
       keywords:
         "digital marketing course Mumbai, advanced digital marketing certification, digital marketing with AI, online marketing course Andheri, digital marketing institute Mumbai",
     },
@@ -114,9 +114,9 @@ const category_config: CategoryConfigItem[] = [
       "Learn professional graphic design using Adobe Photoshop, Illustrator, InDesign and AI-powered design workflows. Build a job-ready portfolio, earn a recognised certification and launch your creative career.",
     targetCategory: "Design",
     seo: {
-      title: "AI-Powered & Advanced Graphic Design Certification Course in Andheri Mumbai | Adshalaa",
+      title: "AI-Powered & Advanced Graphic Design Certification Course in Andheri Mumbai | Adsshala",
       description:
-        "Master graphic design with AI at Adshalaa, Andheri Mumbai. Professional certification, real portfolio projects, 1-month paid internship and 100% placement support.",
+        "Master graphic design with AI at Adsshala, Andheri Mumbai. Professional certification, real portfolio projects, 1-month paid internship and 100% placement support.",
       keywords:
         "graphic design course Mumbai, graphic design certification, Adobe Photoshop course Andheri, graphic design with AI, design institute Mumbai",
     },
@@ -132,9 +132,9 @@ const category_config: CategoryConfigItem[] = [
       "Build modern, responsive websites using HTML, CSS, JavaScript, WordPress and Shopify. Graduate with live project experience, an industry certification and full placement support.",
     targetCategory: "Development",
     seo: {
-      title: "Web Development Certification Course in Andheri Mumbai | Adshalaa",
+      title: "Web Development Certification Course in Andheri Mumbai | Adsshala",
       description:
-        "Learn web development at Adshalaa, Andheri Mumbai. Build real websites, earn certification and get placed. 3-month program + 1-month paid internship.",
+        "Learn web development at Adsshala, Andheri Mumbai. Build real websites, earn certification and get placed. 3-month program + 1-month paid internship.",
       keywords:
         "web development course Mumbai, web design certification Andheri, WordPress course Mumbai, front end development course, web development institute Mumbai",
     },

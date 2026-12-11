@@ -26,7 +26,7 @@ interface DataType {
 const faq_data: DataType[] = [
   {
     id: 1,
-    title: "What mode of learning does Adshala offer?",
+    title: "What mode of learning does Adsshala offer?",
     show: "show",
     faq_details: [
       {
@@ -40,7 +40,7 @@ const faq_data: DataType[] = [
   },
   {
     id: 2,
-    title: "What courses does Adshala offer?",
+    title: "What courses does Adsshala offer?",
     collapsed: "collapsed",
     faq_details: [
       {
@@ -111,14 +111,14 @@ const faq_data: DataType[] = [
       {
         lock: true,
         title:
-          "Yes. Upon successfully completing your course, you will receive an industry-recognized certification from Adshala.",
+          "Yes. Upon successfully completing your course, you will receive an industry-recognized certification from Adsshala.",
         duration: "03:03",
       },
     ],
   },
   {
     id: 8,
-    title: "Is the Adshala certificate recognized by employers?",
+    title: "Is the Adsshala certificate recognized by employers?",
     collapsed: "collapsed",
     faq_details: [
       {
@@ -157,7 +157,7 @@ const faq_data: DataType[] = [
   },
   {
     id: 11,
-    title: "Does Adshala offer placement assistance?",
+    title: "Does Adsshala offer placement assistance?",
     collapsed: "collapsed",
     faq_details: [
       {
@@ -261,7 +261,7 @@ const faq_data: DataType[] = [
   },
   {
     id: 19,
-    title: "How can I contact Adshala?",
+    title: "How can I contact Adsshala?",
     collapsed: "collapsed",
     faq_details: [
       {

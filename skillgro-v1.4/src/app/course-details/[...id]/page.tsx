@@ -9,7 +9,7 @@ import HeaderOne from "@/layouts/headers/HeaderOne";
 import Wrapper from "@/layouts/Wrapper";
 
 export const metadata: Metadata = {
-   title: "AdShalaa | Best Digital Marketing Courses in Mumbai",
+   title: "Adsshala | Best Digital Marketing Courses in Mumbai",
 };
 
 type Props = {

@@ -41,7 +41,7 @@ const FaqArea = () => {
                         <span className="sub-title">FAQ’s</span>
                         <h2 className="title">Start Learning From <br /> World’s Pro Instructors</h2>
                      </div>
-                     <p>Everything you need to know about Adshalaa is right here. Explore answers related to course modules, fees, certifications and career support.</p>
+                     <p>Everything you need to know about Adsshala is right here. Explore answers related to course modules, fees, certifications and career support.</p>
                      <div className="faq__wrap">
                         <div className="accordion" id="accordionExample">
                            {faq_data.filter((items) => items.page === "home_1").map((item) => (

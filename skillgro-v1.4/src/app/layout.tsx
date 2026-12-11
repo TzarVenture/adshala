@@ -14,10 +14,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning={isDev}>
       <head>
-        <meta name="description" content="Join Adshalaa's Digital Marketing Certification Course. Learn SEO, Google Ads, Meta Ads, Social Media Marketing & AI tools with live projects, paid internship, and 100% job placement assistance." />
+        <meta name="description" content="Join Adsshala's Digital Marketing Certification Course. Learn SEO, Google Ads, Meta Ads, Social Media Marketing & AI tools with live projects, paid internship, and 100% job placement assistance." />
         <link rel="icon" href="/favicon.png" sizes="any" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" />
-        <title>Best Digital Marketing Course with Certification | Adshalaa</title>
+        <title>Best Digital Marketing Course with Certification | Adsshala</title>
       </head>
       <body suppressHydrationWarning={true}>
         <Script

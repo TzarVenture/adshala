@@ -127,7 +127,7 @@ export default function EnquiryHero({ course }: EnquiryHeroProps) {
         {/* ── Tools Slider (per-course) ── */}
         <ToolsSlider tools={courseTools} />
 
-        {/* ── Why Choose Adshalaa section ── */}
+        {/* ── Why Choose Adsshala section ── */}
         <WhyChooseUs courseOverviewKey={course.overview} />
 
         {/* ── Accreditation / Partner Logos ── */}

@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import adshalaaFooterLogo from '@/assets/img/brand/Adshalaa_footer_logo.png';
+import adshalaaFooterLogo from '@/assets/img/brand/Adsshala_logo.png';
 import { INSTITUTE } from '@/config/institute';
 import { amountToWords } from '@/utils/amountToWords';
 import './Registration.css';
@@ -251,7 +251,7 @@ export default function RegistrationSuccess({
       <div className="rcpt-body">
         {/* Letterhead: logo left, registration text right (address lives on page 2) */}
         <div className="receipt-header-responsive rcpt-head">
-          <img src={adshalaaFooterLogo.src} alt="Adshalaa EduTech" className="rcpt-logo" />
+          <img src={adshalaaFooterLogo.src} alt="Adsshala EduTech" className="rcpt-logo" />
           <div className="receipt-header-text rcpt-head-text">
             <div className="receipt-header-title rcpt-head-title">
               <h2>Registration Confirmed</h2>
@@ -396,7 +396,7 @@ export default function RegistrationSuccess({
         {/* Page 2 Header */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '2px solid #1a3f32', paddingBottom: '12px', marginBottom: '14px' }}>
           <div>
-            <img src={adshalaaFooterLogo.src} alt="Adshalaa EduTech" style={{ height: '38px', objectFit: 'contain' }} />
+            <img src={adshalaaFooterLogo.src} alt="Adsshala EduTech" style={{ height: '38px', objectFit: 'contain' }} />
           </div>
           <div style={{ textAlign: 'right' }}>
             <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#1a3f32' }}>STUDENT ONBOARDING & HELPDESK DIRECTORY</div>
@@ -476,7 +476,7 @@ export default function RegistrationSuccess({
         </div>
 
         <div style={{ marginTop: '40px', textAlign: 'center', fontSize: '10.5px', color: '#888', borderTop: '1px solid #eee', paddingTop: '6px' }}>
-          Page 2 of 2 — Adshalaa EduTech | www.adshalaa.com | Admissions Desk: info@adshalaa.com
+          Page 2 of 2 — Adsshala EduTech | www.adshalaa.com | Admissions Desk: info@adshalaa.com
         </div>
         </div>
       </div>

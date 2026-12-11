@@ -35,7 +35,7 @@ export default function EnquiryForm() {
       <div className='form-img'>
         <Image
           src="/enquiry-section-art.png"
-          alt="Adshalaa Career Guidance & Enquiry"
+          alt="Adsshala Career Guidance & Enquiry"
           width={650}
           height={433}
           priority

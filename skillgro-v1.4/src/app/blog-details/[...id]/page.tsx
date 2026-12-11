@@ -22,12 +22,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
    if (!single_blog) {
       return {
-         title: "Blog Details | AdShalaa",
+         title: "Blog Details | Adsshala",
       };
    }
 
    return {
-      title: `${single_blog.title} | AdShalaa`,
+      title: `${single_blog.title} | Adsshala`,
       description: single_blog.title,
    };
 }

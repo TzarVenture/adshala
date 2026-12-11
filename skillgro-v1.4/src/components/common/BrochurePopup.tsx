@@ -38,7 +38,7 @@ const BrochurePopupInner = ({ onClose }: { onClose: () => void }) => {
     // Trigger PDF download
     const link = document.createElement("a")
     link.href = "/Adshalaa-Brochure.pdf"
-    link.download = "Adshalaa-Brochure.pdf"
+    link.download = "Adsshala-Brochure.pdf"
     link.click()
     setSubmitted(true)
   }
@@ -89,7 +89,7 @@ const BrochurePopupInner = ({ onClose }: { onClose: () => void }) => {
               Your download has started!
             </h3>
             <p style={{ color: "#666", marginBottom: "24px" }}>
-              Didn't start? <a href="/Adshalaa-Brochure.pdf" download="Adshala-Brochure.pdf" style={{ color: "#4263eb" }}>Click here</a>
+              Didn't start? <a href="/Adshalaa-Brochure.pdf" download="Adsshala-Brochure.pdf" style={{ color: "#4263eb" }}>Click here</a>
             </p>
             <button onClick={handleClose} className="btn btn-two arrow-btn">
               Close <BtnArrow />

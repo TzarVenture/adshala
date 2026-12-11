@@ -154,7 +154,7 @@ const COURSE_FACTS: Record<string, FactItem[]> = {
   ],
 };
 
-// Shared Adshalaa stats counters
+// Shared Adsshala stats counters
 interface StatCounter {
   icon: string;
   target: number;
@@ -244,12 +244,12 @@ export default function WhyChooseUs({ courseOverviewKey }: WhyChooseUsProps) {
     <section className="wcu__section" ref={sectionRef}>
       <div className="wcu__wrapper">
 
-        {/* ── Left: Why Adshalaa + industry facts ── */}
+        {/* ── Left: Why Adsshala + industry facts ── */}
         <div className="wcu__left">
           <div className="section__title mb-40">
             <span className="sub-title">Industry Insights</span>
             <h2 className="title">
-              Why Choose Adshalaa?
+              Why Choose Adsshala?
             </h2>
             <p className="desc" style={{ marginTop: '10px' }}>
               Our courses are built around what employers actually hire for — backed by real market data.

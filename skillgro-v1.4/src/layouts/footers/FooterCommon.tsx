@@ -2,7 +2,7 @@ import { CONTACT_PHONES } from "@/config/institute"
 import Link from "next/link"
 import Image from "next/image"
 
-import Adshalaa_logo from "@/assets/img/brand/Adshalaa_footer_logo.png"
+import BrandLogo from "@/components/common/BrandLogo/BrandLogo"
 import logo from "@/assets/img/logo/secondary_logo.svg"
 import { RiExternalLinkLine } from "react-icons/ri";
 
@@ -12,7 +12,7 @@ const FooterCommon = () => {
          <div className="col-xl-3 col-lg-4 col-md-6">
             <div className="footer__widget">
                <div className="logo mb-3">
-                  <Link href="/"><Image src={Adshalaa_logo} alt="img" width={150} height={80} /></Link>
+                  <BrandLogo height={56} mobileHeight={50} />
                </div>
                <div className="footer__content" >
                   <p style={{ color: "#dbd7d7" }}>India's leading skill-development institute offering certified programs in Digital Marketing, Graphic Design, and Web Development, with real internships and 100% placement support.</p>
@@ -37,7 +37,7 @@ const FooterCommon = () => {
                      <li><Link href="/about-us" style={{ color: "#dbd7d7" }}>About Us</Link></li>
                      <li><Link href="/courses" style={{ color: "#dbd7d7" }}>Our Courses</Link></li>
                      <li><Link href="/contact" style={{ color: "#dbd7d7" }}>Become a Partner</Link></li>
-                     <li><Link href="/contact" style={{ color: "#dbd7d7" }}>Work at Adshalaa </Link></li>
+                     <li><Link href="/contact" style={{ color: "#dbd7d7" }}>Work at Adsshala </Link></li>
                      <li><Link href="/#" style={{ color: "#dbd7d7" }}>Blog</Link></li>
                      <li><Link href="/faq" style={{ color: "#dbd7d7" }}>FAQ's</Link></li>
                   </ul>

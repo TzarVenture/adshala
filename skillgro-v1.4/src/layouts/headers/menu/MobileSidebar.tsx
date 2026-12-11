@@ -4,7 +4,7 @@ import MobileMenu from "./MobileMenu"
 import { useEffect, useState, Suspense } from "react"
 import { useSearchParams, useRouter } from "next/navigation"
 
-import Adshalaa_nav_logo from "@/assets/img/brand/Adshalaa_nav_logo.png"
+import BrandLogo from "@/components/common/BrandLogo/BrandLogo"
 import { CONTACT_PHONES, INSTITUTE } from "@/config/institute"
 import "./mobile-sidebar.css"
 interface MobileMenuProps {
@@ -36,9 +36,7 @@ const MobileSidebarInner = ({ isActive, setIsActive }: MobileMenuProps) => {
             <nav className="tgmobile__menu-box msb-box">
                {/* Header: logo + close */}
                <div className="msb-head">
-                  <Link href="/" onClick={() => setIsActive(false)} className="msb-logo">
-                     <Image src={Adshalaa_nav_logo} alt="Adshalaa" width={150} height={43} />
-                  </Link>
+                  <span className="msb-logo"><BrandLogo height={48} onClick={() => setIsActive(false)} /></span>
                   <button type="button" onClick={() => setIsActive(false)} className="msb-close" aria-label="Close menu">
                      <i className="tg-flaticon-close-1"></i>
                   </button>
