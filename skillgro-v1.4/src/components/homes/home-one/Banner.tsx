@@ -14,8 +14,9 @@ import banner_icon_1 from '@/assets/img/banner/bg_dots.svg';
 import banner_author_1 from '@/assets/img/banner/banner_author01.png';
 import banner_author_2 from '@/assets/img/banner/banner_author02.png';
 
+import HeroCertifications from './HeroCertifications';
 import bg_img from '@/assets/img/banner/banner_bg.png';
-import { ChristmasHat, ChristmasWish } from '@/components/common/Christmas/Christmas';
+import { ChristmasHat } from '@/components/common/Christmas/Christmas';
 
 const Banner: React.FC = () => {
 
@@ -26,7 +27,6 @@ const Banner: React.FC = () => {
             <div className="row justify-content-between align-items-start">
                <div className="col-xl-5 col-lg-6">
                   <div className="banner__content">
-                     <ChristmasWish />
                      <h3 className="title tg-svg">
                         100% Job
                         <span className="position-relative" style={{ marginLeft: "10px" }}>
@@ -58,6 +58,7 @@ const Banner: React.FC = () => {
                            Enquire Now <BtnArrow />
                         </button>
                      </div>
+                     <HeroCertifications />
                   </div>
                </div>
 

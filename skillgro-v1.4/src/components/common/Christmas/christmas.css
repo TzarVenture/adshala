@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap");
-
 .xmas-snow {
    position: fixed;
    inset: 0;
@@ -9,13 +7,34 @@
    z-index: 9000;
 }
 
+/* ---------- Santa hat ---------- */
 .xmas-hat {
    position: absolute;
    height: auto;
    z-index: 3;
    pointer-events: none;
+   overflow: visible;
+   filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.22));
    transform: rotate(var(--xmas-tilt));
-   animation: xmas-hat-wiggle 2.4s ease-in-out infinite;
+   transform-origin: 50% 78%;
+   animation: xmas-hat-wiggle 3.2s ease-in-out infinite;
+}
+
+.xmas-hat__pom {
+   transform-box: fill-box;
+   transform-origin: 30% 0%;
+   animation: xmas-pom-swing 2.4s ease-in-out infinite;
+}
+
+@keyframes xmas-hat-wiggle {
+   0%, 100% { transform: rotate(var(--xmas-tilt)); }
+   30% { transform: rotate(calc(var(--xmas-tilt) + 1.6deg)); }
+   70% { transform: rotate(calc(var(--xmas-tilt) - 1.2deg)); }
+}
+
+@keyframes xmas-pom-swing {
+   0%, 100% { transform: rotate(0deg); }
+   50% { transform: rotate(9deg); }
 }
 
 /* Wraps the hero picture so the hat's % positions follow the picture */
@@ -25,13 +44,12 @@
    line-height: 0;
 }
 
-/* On the girl's head */
+/* Brim sits on her hairline, crown covers the top of her head */
 .xmas-hat--hero {
-   left: 44%;
-   top: 7.5%;
-   width: 25%;
-   --xmas-tilt: -12deg;
-   transform-origin: 30% 90%;
+   left: 46.8%;
+   top: 4%;
+   width: 30%;
+   --xmas-tilt: 6deg;
 }
 
 /* Small hat on the header logo icon */
@@ -41,57 +59,14 @@
 }
 
 .xmas-hat--logo {
-   left: 4px;
-   top: -3px;
-   width: 24px;
-   --xmas-tilt: -18deg;
-   transform-origin: 40% 90%;
-}
-
-@keyframes xmas-hat-wiggle {
-   0%, 100% { transform: rotate(var(--xmas-tilt)); }
-   25% { transform: rotate(calc(var(--xmas-tilt) + 4deg)); }
-   75% { transform: rotate(calc(var(--xmas-tilt) - 3deg)); }
-}
-
-.xmas-wish {
-   display: flex;
-   flex-wrap: wrap;
-   align-items: baseline;
-   gap: 6px 12px;
-   margin: 0 0 10px;
-   font-family: "Mountains of Christmas", cursive;
-   font-size: 40px;
-   line-height: 1.1;
-   color: #c8102e;
-}
-
-.xmas-wish__sub {
-   font-size: 26px;
-   color: #1f7a3d;
-}
-
-.xmas-wish span {
-   display: inline-block;
-   animation: xmas-wish-in 0.8s ease-out both, xmas-wish-bob 2.8s ease-in-out 0.8s infinite;
-}
-
-@keyframes xmas-wish-in {
-   from { opacity: 0; transform: translateY(12px); }
-   to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes xmas-wish-bob {
-   0%, 100% { transform: translateY(0); }
-   50% { transform: translateY(-4px); }
-}
-
-@media (max-width: 575.98px) {
-   .xmas-wish { font-size: 30px; }
-   .xmas-wish__sub { font-size: 20px; }
+   left: 0;
+   top: -9px;
+   width: 32px;
+   --xmas-tilt: -16deg;
+   filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
 }
 
 @media (prefers-reduced-motion: reduce) {
    .xmas-hat,
-   .xmas-wish span { animation: none; }
+   .xmas-hat__pom { animation: none; }
 }

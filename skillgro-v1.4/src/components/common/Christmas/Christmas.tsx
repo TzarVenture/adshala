@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import { isChristmasSeason } from "@/config/christmas";
 import "./christmas.css";
 
@@ -82,27 +82,50 @@ export const ChristmasSnow: React.FC = () => {
 };
 
 // Santa hat: on the girl's head in the hero picture, or small on the logo.
+// Drawn with soft shading and a fur texture so it reads as a real hat.
 export const ChristmasHat: React.FC<{ variant?: "hero" | "logo" }> = ({ variant = "hero" }) => {
    const on = useChristmasSeason();
+   const id = useId().replace(/:/g, "");
    if (!on) return null;
+   const red = `xr-${id}`;
+   const fur = `xf-${id}`;
+   const fuzz = `xz-${id}`;
    return (
-      <svg className={`xmas-hat xmas-hat--${variant}`} viewBox="0 0 120 90" aria-hidden="true">
-         <path d="M18 70 C40 10, 78 -6, 112 30 C96 40, 88 52, 92 70 Z" fill="#d7262e" />
-         <path d="M70 26 C86 30, 92 46, 92 70" fill="none" stroke="#b81d24" strokeWidth="3" />
-         <circle cx="110" cy="30" r="10" fill="#ffffff" />
-         <rect x="10" y="66" width="92" height="20" rx="10" fill="#ffffff" />
+      <svg className={`xmas-hat xmas-hat--${variant}`} viewBox="0 0 200 150" aria-hidden="true">
+         <defs>
+            <radialGradient id={red} cx="38%" cy="30%" r="80%">
+               <stop offset="0" stopColor="#e8413b" />
+               <stop offset="0.55" stopColor="#c4211f" />
+               <stop offset="1" stopColor="#7d0f10" />
+            </radialGradient>
+            <radialGradient id={fur} cx="40%" cy="30%" r="85%">
+               <stop offset="0" stopColor="#ffffff" />
+               <stop offset="0.65" stopColor="#f2f0ee" />
+               <stop offset="1" stopColor="#c9c5c1" />
+            </radialGradient>
+            <filter id={fuzz} x="-10%" y="-20%" width="120%" height="140%">
+               <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" result="noise" />
+               <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" />
+            </filter>
+         </defs>
+         {/* body with the tip flopping to the right */}
+         <path
+            d="M22 108 C28 68 60 26 108 16 C140 10 168 26 180 60 L171 68 C160 57 151 63 149 78 C148 90 152 100 158 108 Z"
+            fill={`url(#${red})`}
+         />
+         {/* fold shadow and soft highlight */}
+         <path d="M108 16 C134 22 152 42 150 74 C145 56 134 38 108 16 Z" fill="#5e0a0b" opacity="0.45" />
+         <path d="M40 102 C46 72 70 42 100 26 C78 46 60 72 54 102 Z" fill="#ffffff" opacity="0.14" />
+         {/* fur brim */}
+         <path
+            d="M8 104 C60 90 122 90 176 104 C180 112 178 124 172 131 C120 118 62 118 12 131 C5 123 4 112 8 104 Z"
+            fill={`url(#${fur})`}
+            filter={`url(#${fuzz})`}
+         />
+         {/* pompom swings a little on its own */}
+         <g className="xmas-hat__pom">
+            <circle cx="178" cy="76" r="15" fill={`url(#${fur})`} filter={`url(#${fuzz})`} />
+         </g>
       </svg>
-   );
-};
-
-// Animated festive greeting above the hero title.
-export const ChristmasWish: React.FC = () => {
-   const on = useChristmasSeason();
-   if (!on) return null;
-   return (
-      <p className="xmas-wish" aria-label="Merry Christmas and Happy New Year">
-         <span>Merry Christmas</span>
-         <span className="xmas-wish__sub">&amp; Happy New Year</span>
-      </p>
    );
 };
