@@ -1,0 +1,71 @@
+@import url("https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap");
+
+.xmas-snow {
+   position: fixed;
+   inset: 0;
+   width: 100%;
+   height: 100%;
+   pointer-events: none;
+   z-index: 9000;
+}
+
+.xmas-hat {
+   position: absolute;
+   top: -18px;
+   right: 6%;
+   width: 110px;
+   height: auto;
+   transform: rotate(14deg);
+   transform-origin: bottom left;
+   z-index: 3;
+   animation: xmas-hat-bob 3.5s ease-in-out infinite;
+   pointer-events: none;
+}
+
+@keyframes xmas-hat-bob {
+   0%, 100% { transform: rotate(14deg) translateY(0); }
+   50% { transform: rotate(10deg) translateY(-6px); }
+}
+
+.xmas-wish {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: baseline;
+   gap: 6px 12px;
+   margin: 0 0 10px;
+   font-family: "Mountains of Christmas", cursive;
+   font-size: 40px;
+   line-height: 1.1;
+   color: #c8102e;
+}
+
+.xmas-wish__sub {
+   font-size: 26px;
+   color: #1f7a3d;
+}
+
+.xmas-wish span {
+   display: inline-block;
+   animation: xmas-wish-in 0.8s ease-out both, xmas-wish-bob 2.8s ease-in-out 0.8s infinite;
+}
+
+@keyframes xmas-wish-in {
+   from { opacity: 0; transform: translateY(12px); }
+   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes xmas-wish-bob {
+   0%, 100% { transform: translateY(0); }
+   50% { transform: translateY(-4px); }
+}
+
+@media (max-width: 575.98px) {
+   .xmas-wish { font-size: 30px; }
+   .xmas-wish__sub { font-size: 20px; }
+   .xmas-hat { width: 80px; top: -14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .xmas-hat,
+   .xmas-wish span { animation: none; }
+}

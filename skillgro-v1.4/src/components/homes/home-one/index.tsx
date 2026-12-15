@@ -17,6 +17,7 @@ import FooterOne from "@/layouts/footers/FooterOne"
 import HeaderOne from "@/layouts/headers/HeaderOne"
 import Categories from "./Categories"
 import { useEffect } from "react"
+import { ChristmasSnow } from "@/components/common/Christmas/Christmas"
 
 const HomeOne = () => {
    useEffect(() => {
@@ -30,6 +31,7 @@ const HomeOne = () => {
    return (
       <>
          <HeaderOne />
+         <ChristmasSnow />
          <main className="main-area fix">
             <Banner />
             <PlacementSlider />

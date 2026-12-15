@@ -1,23 +1,33 @@
 .certificate-wrapper {
     display: flex;
     justify-content: flex-end;
+    flex-shrink: 0;
+    max-width: 100%;
 }
 
 .certificate-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
+    max-width: 100%;
 }
 
 .certificate-item {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 100px;
-    height: 100px;
+    width: 88px;
+    height: 88px;
+    padding: 8px !important;
 }
 
-/* Desktop: 6 certificates in one row */
+.certificate-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Desktop: 6 certificates in one row, kept inside the hero container */
 @media (min-width: 992px) {
     .certificate-list {
         flex-wrap: nowrap;
