@@ -63,8 +63,10 @@ const Banner: React.FC = () => {
 
                <div className="col-lg-6">
                   <div className="banner__images">
-                     <Image src={banner_img_1} alt="img" className="main-img" />
-                     <ChristmasHat />
+                     <span className="xmas-hat-anchor">
+                        <Image src={banner_img_1} alt="img" className="main-img" />
+                        <ChristmasHat variant="hero" />
+                     </span>
                      <div className="shape big-shape">
                         <Image src={banner_shape_1} alt="shape" className="tg-motion-effects1" />
                      </div>

@@ -42,7 +42,7 @@ export const ChristmasSnow: React.FC = () => {
       const flakes = Array.from({ length: count }, () => ({
          x: Math.random() * w,
          y: Math.random() * h,
-         r: 1 + Math.random() * 2.8,
+         r: 0.6 + Math.random() * 1.3,
          speed: 0.6 + Math.random() * 1.2,
          drift: (Math.random() - 0.5) * 0.5,
          phase: Math.random() * Math.PI * 2,
@@ -81,12 +81,12 @@ export const ChristmasSnow: React.FC = () => {
    return <canvas ref={ref} className="xmas-snow" aria-hidden="true" />;
 };
 
-// Santa hat that sits on the top corner of the hero picture.
-export const ChristmasHat: React.FC = () => {
+// Santa hat: on the girl's head in the hero picture, or small on the logo.
+export const ChristmasHat: React.FC<{ variant?: "hero" | "logo" }> = ({ variant = "hero" }) => {
    const on = useChristmasSeason();
    if (!on) return null;
    return (
-      <svg className="xmas-hat" viewBox="0 0 120 90" aria-hidden="true">
+      <svg className={`xmas-hat xmas-hat--${variant}`} viewBox="0 0 120 90" aria-hidden="true">
          <path d="M18 70 C40 10, 78 -6, 112 30 C96 40, 88 52, 92 70 Z" fill="#d7262e" />
          <path d="M70 26 C86 30, 92 46, 92 70" fill="none" stroke="#b81d24" strokeWidth="3" />
          <circle cx="110" cy="30" r="10" fill="#ffffff" />

@@ -11,20 +11,47 @@
 
 .xmas-hat {
    position: absolute;
-   top: -18px;
-   right: 6%;
-   width: 110px;
    height: auto;
-   transform: rotate(14deg);
-   transform-origin: bottom left;
    z-index: 3;
-   animation: xmas-hat-bob 3.5s ease-in-out infinite;
    pointer-events: none;
+   transform: rotate(var(--xmas-tilt));
+   animation: xmas-hat-wiggle 2.4s ease-in-out infinite;
 }
 
-@keyframes xmas-hat-bob {
-   0%, 100% { transform: rotate(14deg) translateY(0); }
-   50% { transform: rotate(10deg) translateY(-6px); }
+/* Wraps the hero picture so the hat's % positions follow the picture */
+.xmas-hat-anchor {
+   position: relative;
+   display: inline-block;
+   line-height: 0;
+}
+
+/* On the girl's head */
+.xmas-hat--hero {
+   left: 44%;
+   top: 7.5%;
+   width: 25%;
+   --xmas-tilt: -12deg;
+   transform-origin: 30% 90%;
+}
+
+/* Small hat on the header logo icon */
+.xmas-logo {
+   position: relative;
+   display: inline-block;
+}
+
+.xmas-hat--logo {
+   left: 4px;
+   top: -3px;
+   width: 24px;
+   --xmas-tilt: -18deg;
+   transform-origin: 40% 90%;
+}
+
+@keyframes xmas-hat-wiggle {
+   0%, 100% { transform: rotate(var(--xmas-tilt)); }
+   25% { transform: rotate(calc(var(--xmas-tilt) + 4deg)); }
+   75% { transform: rotate(calc(var(--xmas-tilt) - 3deg)); }
 }
 
 .xmas-wish {
@@ -62,7 +89,6 @@
 @media (max-width: 575.98px) {
    .xmas-wish { font-size: 30px; }
    .xmas-wish__sub { font-size: 20px; }
-   .xmas-hat { width: 80px; top: -14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
