@@ -50,3 +50,10 @@
     display: none;
   }
 }
+
+/* FAQ art (photo, round text, shapes) scaled down as one piece */
+@media (min-width: 768px) {
+  .home-one-main .faq__area .faq__img-wrap {
+    zoom: 0.78;
+  }
+}
