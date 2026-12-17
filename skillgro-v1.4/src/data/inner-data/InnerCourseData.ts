@@ -341,7 +341,7 @@ const inner_course_data: CourseDataType[] = [
       thumb: thumb5,
       category: "Development",
       rating: 5,
-      title: "Certification in Web Development",
+      title: "WordPress & Shopify Web Development",
       instructors: "David Millar",
       price: 59000,
       originalPrice: 130000,

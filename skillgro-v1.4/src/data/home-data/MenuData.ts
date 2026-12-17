@@ -43,7 +43,7 @@ const menu_data: MenuItem[] = [
                 menu_details: [
                     { link: "/course-details/certification-in-advanced-digital-marketing-and-ai-mumbai", title: "Digital Marketing", badge_class: "tg-badge", badge: "Hot"  },
                     { link: "/course-details/certification-in-advanced-graphic-design-and-ai-mumbai", title: "Graphic Designing" },
-                    { link: "/course-details/certification-in-web-development-in-mumbai", title: "Web Development"},
+                    { link: "/course-details/certification-in-web-development-in-mumbai", title: "WordPress & Shopify"},
                 ]
             },
         ],

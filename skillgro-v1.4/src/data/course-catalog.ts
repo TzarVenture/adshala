@@ -6,7 +6,10 @@
 // changed in one place only. The five new courses keep their details here
 // until their course pages are built; move them into InnerCourseData then.
 
+import type { StaticImageData } from "next/image";
+import webDevCardImage from "@/assets/img/courses/course_card_images/5.jpg";
 import inner_course_data from "@/data/inner-data/InnerCourseData";
+import type { CourseArtKey } from "@/components/homes/home-one/course-slider/CourseArt";
 
 export type CourseCategory =
   | "Digital Marketing"
@@ -44,6 +47,12 @@ export interface CatalogCourse {
   title: string;
   category: CourseCategory;
   summary: string;
+  /** Short one-line description for cards. */
+  short: string;
+  /** Line illustration (fallback). */
+  art: CourseArtKey;
+  /** Card banner image. */
+  image: StaticImageData;
   duration: string;
   mode: string;
   fees: CourseFees;
@@ -60,9 +69,9 @@ const tool = (name: string, file: string): CourseTool => ({ name, logo: `/images
 const T = {
   googleAds: tool("Google Ads", "googleads.svg"),
   meta: tool("Meta Ads", "meta.svg"),
-  analytics: tool("Google Analytics", "googleanalytics.svg"),
+  analytics: tool("Analytics", "googleanalytics.svg"),
   semrush: tool("Semrush", "semrush.svg"),
-  searchConsole: tool("Search Console", "googlesearchconsole.svg"),
+  searchConsole: tool("Console", "googlesearchconsole.svg"),
   wordpress: tool("WordPress", "wordpress.svg"),
   instagram: tool("Instagram", "instagram.svg"),
   youtube: tool("YouTube", "youtube.svg"),
@@ -110,9 +119,14 @@ const CURRENT_COURSE_BADGES = ["Paid Internship", "Placement Support"];
 const general = { pdf: GENERAL_BROCHURE, downloadName: "Adsshala-Brochure.pdf" };
 
 /** Builds a catalogue entry for one of the six current courses from InnerCourseData. */
+/** New courses use the web development banner until their own images are ready. */
+const NEW_COURSE_IMAGE = webDevCardImage;
+
 function fromCurrent(
   sku: string,
   category: CourseCategory,
+  art: CourseArtKey,
+  short: string,
   tools: CourseTool[],
 ): CatalogCourse | null {
   const c = inner_course_data.find((x) => x.sku === sku);
@@ -126,6 +140,9 @@ function fromCurrent(
     title: c.title,
     category,
     summary: c.desc,
+    short,
+    art,
+    image: c.thumb,
     duration: c.duration ?? "",
     mode: c.mode ?? "",
     fees: split
@@ -141,22 +158,31 @@ function fromCurrent(
 export const COURSE_CATALOG: CatalogCourse[] = ([
   // ── Current courses (fees, duration, mode from InnerCourseData) ──
   fromCurrent("certification-in-advanced-digital-marketing-and-ai-mumbai", "Digital Marketing",
+    "marketing", "Run SEO, ads, social and email campaigns with AI tools.",
     [T.googleAds, T.meta, T.analytics, T.semrush, T.chatgpt]),
   fromCurrent("advanced-seo-certification-in-mumbai", "Digital Marketing",
+    "seo", "Rank websites on Google with technical, on-page and off-page SEO.",
     [T.searchConsole, T.semrush, T.ahrefs, T.analytics, T.wordpress]),
   fromCurrent("mastery-in-social-media-management-in-mumbai", "Digital Marketing",
+    "social", "Plan, create and grow brand pages across every social platform.",
     [T.instagram, T.facebook, T.linkedin, T.youtube, T.canva]),
   fromCurrent("marketplace-specialist-program-in-mumbai", "Digital Marketing",
+    "marketplace", "Sell and grow on Amazon, Flipkart, Meesho and Shopify.",
     [T.amazon, T.flipkart, T.meesho, T.shopify, T.meta]),
   fromCurrent("certification-in-advanced-graphic-design-and-ai-mumbai", "Design",
+    "design", "Design brand visuals with Adobe tools, Figma and AI.",
     [T.photoshop, T.illustrator, T.canva, T.figma, T.midjourney]),
   fromCurrent("certification-in-web-development-in-mumbai", "Web Development",
+    "web", "Build business websites and online stores with WordPress and Shopify.",
     [T.wordpress, T.elementor, T.woocommerce, T.shopify, T.html]),
 
   // ── New courses (details from their brochures) ──
   {
     title: "Java & React Full Stack Development",
+    art: "fullstack",
+    short: "Build full web apps with React, Java, Spring Boot and MySQL.",
     category: "Web Development",
+    image: NEW_COURSE_IMAGE,
     summary: "Build complete web applications with HTML, CSS, JavaScript, React, MySQL, Core Java and Spring Boot REST APIs, ending with a full-stack capstone project.",
     duration: "6 Months (Weekends)",
     mode: "Classroom & Online, Mumbai",
@@ -167,7 +193,10 @@ export const COURSE_CATALOG: CatalogCourse[] = ([
   },
   {
     title: "Shopify E-Commerce & Store Development",
+    art: "shopify",
+    short: "Launch, design and grow online stores on Shopify.",
     category: "Web Development",
+    image: NEW_COURSE_IMAGE,
     summary: "Launch and grow Shopify stores: themes, apps, payments, shipping, dropshipping, store SEO, email marketing and client handover.",
     duration: "2 Months",
     mode: "Classroom & Online, Mumbai",
@@ -176,20 +205,13 @@ export const COURSE_CATALOG: CatalogCourse[] = ([
     badges: [],
     brochure: { pdf: "/brochures/shopify-ecommerce.pdf", downloadName: "Adsshala-Shopify-Brochure.pdf" },
   },
-  {
-    title: "WordPress Web Development",
-    category: "Web Development",
-    summary: "Build responsive business websites and online stores with WordPress, Elementor and WooCommerce, then launch, secure and speed them up.",
-    duration: "2 Months",
-    mode: "Classroom & Online, Mumbai",
-    fees: { fee: 15000 },
-    tools: [T.wordpress, T.elementor, T.woocommerce, T.yoast, T.cpanel],
-    badges: [],
-    brochure: { pdf: "/brochures/wordpress-web-development.pdf", downloadName: "Adsshala-WordPress-Brochure.pdf" },
-  },
+  // WordPress Web Development merged into "WordPress & Shopify Web Development" (the existing course above).
   {
     title: "Data Science AI/ML",
+    art: "data",
+    short: "Analyse data and build AI models with Python and machine learning.",
     category: "Data Science & AI",
+    image: NEW_COURSE_IMAGE,
     summary: "Learn Python, statistics, SQL, machine learning, deep learning, NLP and LLM apps with LangChain and RAG through 66 practical lectures.",
     duration: "5 Months",
     mode: "Classroom & Online, Mumbai",
@@ -200,7 +222,10 @@ export const COURSE_CATALOG: CatalogCourse[] = ([
   },
   {
     title: "Flutter App Development with AI",
+    art: "app",
+    short: "Create Android and iOS apps with Flutter, Firebase and AI.",
     category: "App Development",
+    image: NEW_COURSE_IMAGE,
     summary: "Create Android and iOS apps with Flutter and Dart: UI design, state management, APIs, Firebase and AI-powered app features.",
     duration: "3 Months",
     mode: "Classroom & Online, Mumbai",

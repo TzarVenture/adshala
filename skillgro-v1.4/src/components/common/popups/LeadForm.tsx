@@ -9,6 +9,8 @@ export interface LeadFormData {
   phone: string;
   email: string;
   course: string;
+  city?: string;
+  message?: string;
 }
 
 interface LeadFormProps {
@@ -17,17 +19,20 @@ interface LeadFormProps {
   submitLabel: string;
   submitting: boolean;
   onSubmit: (data: LeadFormData) => void;
+  /** Enquiry forms ask for city and an optional message; the brochure form does not. */
+  withCityAndMessage?: boolean;
 }
 
 /**
- * Mobile, name, email and course fields shared by both lead popups.
+ * Mobile, name, email and course fields shared by both lead popups; enquiry forms add
+ * city and an optional message (withCityAndMessage).
  * Every field keeps a fixed slot for its error line, so validation
  * messages never change the form's height.
  */
-export default function LeadForm({ idPrefix, defaultCourse, submitLabel, submitting, onSubmit }: LeadFormProps) {
+export default function LeadForm({ idPrefix, defaultCourse, submitLabel, submitting, onSubmit, withCityAndMessage = false }: LeadFormProps) {
   const { register, control, handleSubmit, formState: { errors } } = useForm<LeadFormData>({
     mode: "onTouched",
-    defaultValues: { name: "", phone: "", email: "", course: defaultCourse ?? "" },
+    defaultValues: { name: "", phone: "", email: "", course: defaultCourse ?? "", city: "", message: "" },
   });
 
   const id = (field: string) => `${idPrefix}-${field}`;
@@ -38,7 +43,7 @@ export default function LeadForm({ idPrefix, defaultCourse, submitLabel, submitt
   );
 
   return (
-    <form className="lead-form" onSubmit={handleSubmit(onSubmit)} noValidate>
+    <form className={`lead-form${withCityAndMessage ? " lead-form--enquiry" : ""}`} onSubmit={handleSubmit(onSubmit)} noValidate>
       <div className="lead-form__field">
         <label htmlFor={id("phone")}>Mobile Number</label>
         <input
@@ -46,7 +51,7 @@ export default function LeadForm({ idPrefix, defaultCourse, submitLabel, submitt
           type="tel"
           inputMode="numeric"
           maxLength={10}
-          placeholder="10-digit mobile number"
+          placeholder={withCityAndMessage ? "10 digits" : "10-digit mobile number"}
           autoComplete="tel-national"
           aria-invalid={Boolean(errors.phone)}
           aria-describedby={id("phone-error")}
@@ -86,7 +91,7 @@ export default function LeadForm({ idPrefix, defaultCourse, submitLabel, submitt
         <input
           id={id("email")}
           type="email"
-          placeholder="yourname@gmail.com"
+          placeholder={withCityAndMessage ? "you@gmail.com" : "yourname@gmail.com"}
           autoComplete="email"
           aria-invalid={Boolean(errors.email)}
           aria-describedby={id("email-error")}
@@ -97,6 +102,24 @@ export default function LeadForm({ idPrefix, defaultCourse, submitLabel, submitt
         />
         {err("email")}
       </div>
+
+      {withCityAndMessage && (
+        <div className="lead-form__field">
+          <label htmlFor={id("city")}>City</label>
+          <input
+            id={id("city")}
+            type="text"
+            placeholder="Your city"
+            autoComplete="address-level2"
+            aria-invalid={Boolean(errors.city)}
+            aria-describedby={id("city-error")}
+            {...register("city", {
+              validate: (v) => (v ?? "").trim().length >= 2 || "City is required",
+            })}
+          />
+          {err("city")}
+        </div>
+      )}
 
       <div className="lead-form__field">
         <label htmlFor={id("course")}>Course</label>
@@ -117,6 +140,14 @@ export default function LeadForm({ idPrefix, defaultCourse, submitLabel, submitt
         />
         {err("course")}
       </div>
+
+      {withCityAndMessage && (
+        <div className="lead-form__field">
+          <label htmlFor={id("message")}>Message <span className="lead-form__optional">(optional)</span></label>
+          <textarea id={id("message")} rows={2} placeholder="Anything you want us to know" {...register("message")} />
+          <p className="lead-form__error" aria-hidden="true"></p>
+        </div>
+      )}
 
       <button type="submit" className="btn btn-two arrow-btn lead-form__submit" disabled={submitting}>
         {submitting ? "Please wait..." : submitLabel} {!submitting && <BtnArrow />}

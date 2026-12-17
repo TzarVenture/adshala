@@ -2,30 +2,29 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, A11y } from "swiper/modules";
 import BrochurePopup from "@/components/common/BrochurePopup";
 import EnquiryLeadPopup from "@/components/common/popups/EnquiryLeadPopup";
-import { COURSE_CATALOG, formatINR, type CatalogCourse } from "@/data/course-catalog";
+import { COURSE_CATALOG, formatINR, type CatalogCourse, type CourseCategory } from "@/data/course-catalog";
+import BtnArrow from "@/svg/BtnArrow";
+import "@/styles/ads-slider-arrows.css";
 import "./course-slider.css";
 
-function Fees({ fees }: { fees: CatalogCourse["fees"] }) {
+const TABS: { label: string; categories: CourseCategory[] | null }[] = [
+  { label: "All Courses", categories: null },
+  { label: "Marketing", categories: ["Digital Marketing"] },
+  { label: "Design", categories: ["Design"] },
+  { label: "Development", categories: ["Web Development", "App Development"] },
+  { label: "Data Science", categories: ["Data Science & AI"] },
+];
+
+function feeText(fees: CatalogCourse["fees"]): string | null {
   if (fees.offline !== undefined && fees.online !== undefined) {
-    return (
-      <div className="cs-card__fees cs-card__fees--split">
-        <span><small>Offline</small> {formatINR(fees.offline)}</span>
-        <span><small>Online</small> {formatINR(fees.online)}</span>
-        {fees.original !== undefined && <s>{formatINR(fees.original)}</s>}
-      </div>
-    );
+    return `${formatINR(fees.offline)} classroom / ${formatINR(fees.online)} online`;
   }
-  if (fees.fee === undefined) return null;
-  return (
-    <div className="cs-card__fees">
-      <span>{formatINR(fees.fee)}</span>
-      {fees.original !== undefined && <s>{formatINR(fees.original)}</s>}
-    </div>
-  );
+  return fees.fee !== undefined ? formatINR(fees.fee) : null;
 }
 
 function CourseCardItem({ course, onBrochure, onEnquire }: {
@@ -33,85 +32,88 @@ function CourseCardItem({ course, onBrochure, onEnquire }: {
   onBrochure: (title: string) => void;
   onEnquire: (title: string) => void;
 }) {
+  const fee = feeText(course.fees);
   return (
     <article className="cs-card">
-      <div className="cs-card__top">
-        <span className="cs-card__batch"><span className="cs-card__dot" aria-hidden="true"></span>Batches starting soon</span>
-        <span className="cs-card__category">{course.category}</span>
+      <div className="cs-card__panel">
+        <div className="cs-card__thumb">
+          <Image src={course.image} alt={course.title} sizes="(min-width: 992px) 400px, (min-width: 768px) 45vw, 85vw" />
+          <span className="cs-card__batch">Batches starting soon</span>
+        </div>
+        <ul className="cs-card__tools" aria-label="Tools covered">
+          {course.tools.map((t) => (
+            <li key={t.name}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- small static logos */}
+              <img src={t.logo} alt="" width={26} height={26} loading="lazy" />
+              <span>{t.name}</span>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      <ul className="cs-card__tools" aria-label="Tools covered">
-        {course.tools.map((t) => (
-          <li key={t.name}>
-            <span className="cs-card__tool-logo">
-              {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG logos */}
-              <img src={t.logo} alt="" width={26} height={26} loading="lazy" />
-            </span>
-            <span className="cs-card__tool-name">{t.name}</span>
-          </li>
-        ))}
-      </ul>
-
-      {course.badges.length > 0 && (
-        <ul className="cs-card__badges">
-          {course.badges.map((b) => <li key={b}>{b}</li>)}
-        </ul>
-      )}
-
-      <h3 className="cs-card__title">
-        {course.href ? <Link href={course.href}>{course.title}</Link> : course.title}
-      </h3>
-      <p className="cs-card__summary">{course.summary}</p>
-
-      <ul className="cs-card__meta">
-        <li><i className="far fa-clock" aria-hidden="true"></i>{course.duration}</li>
-        <li><i className="fas fa-chalkboard-teacher" aria-hidden="true"></i>{course.mode}</li>
-      </ul>
-
-      <Fees fees={course.fees} />
-
-      <div className="cs-card__actions">
-        <button type="button" className="cs-btn cs-btn--outline" onClick={() => onBrochure(course.title)}>
-          <i className="fas fa-download" aria-hidden="true"></i> Brochure
-        </button>
-        {course.href ? (
-          <Link href={course.href} className="cs-btn cs-btn--solid">
-            Know More <i className="fas fa-arrow-right" aria-hidden="true"></i>
-          </Link>
-        ) : (
-          <button type="button" className="cs-btn cs-btn--solid" onClick={() => onEnquire(course.title)}>
-            Enquire Now <i className="fas fa-arrow-right" aria-hidden="true"></i>
-          </button>
+      <div className="cs-card__body">
+        {course.badges.length > 0 && (
+          <ul className="cs-card__badges">
+            {course.badges.map((b) => <li key={b}>{b}</li>)}
+          </ul>
         )}
+        <h3 className="cs-card__title">
+          {course.href ? <Link href={course.href}>{course.title}</Link> : course.title}
+        </h3>
+        <p className="cs-card__summary">{course.short}</p>
+
+        <ul className="cs-card__meta">
+          <li><i className="far fa-clock" aria-hidden="true"></i>{course.duration}, {course.mode}</li>
+          {fee && (
+            <li className="cs-card__fee">
+              <i className="fas fa-rupee-sign" aria-hidden="true"></i>
+              <span>{fee}</span>
+              {course.fees.original !== undefined && <s>{formatINR(course.fees.original)}</s>}
+              <small className="cs-card__gst">*GST Tax Included</small>
+            </li>
+          )}
+        </ul>
+
+        <div className="cs-card__actions">
+          <button type="button" className="btn btn-border cs-btn" onClick={() => onBrochure(course.title)}>
+            <span><span className="cs-btn__long">Download </span>Brochure</span>
+          </button>
+          {course.href ? (
+            <Link href={course.href} className="btn arrow-btn cs-btn">Know More <BtnArrow /></Link>
+          ) : (
+            <button type="button" className="btn arrow-btn cs-btn" onClick={() => onEnquire(course.title)}>Enquire Now <BtnArrow /></button>
+          )}
+        </div>
       </div>
     </article>
   );
 }
 
-/** Homepage: all courses in a slider, itvedant-style, in Adsshala colours. */
+/** Homepage: all courses in a slider with category tabs. */
 export default function CourseSlider() {
+  const [tab, setTab] = useState(0);
   const [brochureFor, setBrochureFor] = useState<string | null>(null);
   const [enquireFor, setEnquireFor] = useState<string | null>(null);
 
   return (
     <section className="cs-section" aria-labelledby="cs-heading">
-      <svg className="cs-art" viewBox="0 0 400 200" aria-hidden="true" focusable="false">
-        <path className="cs-art__line" d="M0 150 C80 150 90 60 170 60 S260 140 330 120 S390 40 400 40" />
-        <path className="cs-art__line cs-art__line--2" d="M0 180 C100 180 120 100 200 100 S300 170 400 150" />
-        <circle className="cs-art__node" cx="170" cy="60" r="4" />
-        <circle className="cs-art__node" cx="330" cy="120" r="4" />
-      </svg>
-
       <div className="container">
-        <div className="cs-head">
-          <span className="cs-head__eyebrow">Courses</span>
-          <h2 id="cs-heading" className="cs-head__title">Accelerate Your Career with Industry‑Ready Courses</h2>
-          <p className="cs-head__text">Practical, AI-powered training in digital marketing, design, web and app development, and data science, taught in Mumbai and online.</p>
+        <div className="section__title text-center cs-head">
+          <h2 id="cs-heading" className="title">Explore Our Best Certification Courses</h2>
+        </div>
+
+        <div className="cs-tabs" role="tablist" aria-label="Course categories">
+          {TABS.map((t, i) => (
+            <button key={t.label} type="button" role="tab" aria-selected={tab === i} className={tab === i ? "is-active" : undefined} onClick={() => setTab(i)}>
+              {t.label}
+            </button>
+          ))}
         </div>
 
         <div className="cs-slider">
-          <button type="button" className="cs-nav cs-nav--prev" aria-label="Previous courses"><i className="fas fa-chevron-left" aria-hidden="true"></i></button>
+          <button type="button" className="ads-arrow ads-arrow--yellow ads-arrow--prev cs-nav--prev" aria-label="Previous courses"><i className="flaticon-arrow-right" aria-hidden="true"></i></button>
           <Swiper
+            key={tab}
             modules={[Navigation, Pagination, A11y]}
             navigation={{ prevEl: ".cs-nav--prev", nextEl: ".cs-nav--next" }}
             pagination={{ el: ".cs-pagination", clickable: true }}
@@ -120,16 +122,17 @@ export default function CourseSlider() {
             breakpoints={{
               576: { slidesPerView: 1.4 },
               768: { slidesPerView: 2 },
-              1200: { slidesPerView: 3 },
+
+              992: { slidesPerView: 3 },
             }}
           >
-            {COURSE_CATALOG.map((course) => (
+            {COURSE_CATALOG.filter((c) => !TABS[tab].categories || TABS[tab].categories!.includes(c.category)).map((course) => (
               <SwiperSlide key={course.title} className="cs-slide">
                 <CourseCardItem course={course} onBrochure={setBrochureFor} onEnquire={setEnquireFor} />
               </SwiperSlide>
             ))}
           </Swiper>
-          <button type="button" className="cs-nav cs-nav--next" aria-label="Next courses"><i className="fas fa-chevron-right" aria-hidden="true"></i></button>
+          <button type="button" className="ads-arrow ads-arrow--yellow ads-arrow--next cs-nav--next" aria-label="Next courses"><i className="flaticon-arrow-right" aria-hidden="true"></i></button>
         </div>
         <div className="cs-pagination"></div>
       </div>

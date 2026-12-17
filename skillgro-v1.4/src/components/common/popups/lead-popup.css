@@ -112,6 +112,7 @@
 }
 
 .lead-form__field input,
+.lead-form__field textarea,
 .course-select__trigger {
   width: 100%;
   height: 38px;
@@ -123,11 +124,25 @@
   color: #161439;
 }
 
-.lead-form__field input::placeholder {
+.lead-form__field textarea {
+  height: 50px;
+  padding: 7px 12px;
+  resize: none;
+  line-height: 1.45;
+}
+
+.lead-form__optional {
+  font-weight: 400;
+  color: #6d6c80;
+}
+
+.lead-form__field input::placeholder,
+.lead-form__field textarea::placeholder {
   color: #9aa3ad;
 }
 
 .lead-form__field input:focus,
+.lead-form__field textarea:focus,
 .course-select__trigger:focus-visible,
 .course-select__trigger.is-open {
   outline: none;
@@ -267,7 +282,24 @@
 }
 
 /* Mobile: no image, so the whole form fits on one screen */
+/* Enquiry popup: six fields. Short fields pair up so the form fits without scrolling. */
+.lead-popup__body:has(.lead-form--enquiry) {
+  flex-basis: 390px;
+}
+
+.lead-form--enquiry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 12px;
+}
+
+.lead-form--enquiry > :nth-child(n + 5) {
+  grid-column: 1 / -1;
+}
+
 @media (max-width: 767px) {
+  .lead-form--enquiry { column-gap: 10px; }
+
   .lead-popup {
     display: block;
     height: auto;

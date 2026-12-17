@@ -28,7 +28,7 @@ const About = () => {
                            </svg>
                         </a> */}
                         <div className="about__enrolled" >
-                           <p className="title"><span>36K+</span> Enrolled Students</p>
+                           <p className="title"><span>500+</span> Students Trained</p>
                            <Image src={about_img3} alt="img" />
                         </div>
                      </div>

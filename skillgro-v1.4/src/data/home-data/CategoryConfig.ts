@@ -127,7 +127,7 @@ const category_config: CategoryConfigItem[] = [
     icon: "flaticon-coding",
     title: "Web Development",
     total: "(29)",
-    heading: "Certification in Web Development",
+    heading: "WordPress & Shopify Web Development",
     description:
       "Build modern, responsive websites using HTML, CSS, JavaScript, WordPress and Shopify. Graduate with live project experience, an industry certification and full placement support.",
     targetCategory: "Development",

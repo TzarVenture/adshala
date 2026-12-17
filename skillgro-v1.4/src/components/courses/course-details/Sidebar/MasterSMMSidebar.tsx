@@ -86,6 +86,7 @@ const MasterSMMSidebar = ({ single_course }: { single_course?: CourseDataType })
             isOpen={isEnquiryOpen}
             onClose={() => setIsEnquiryOpen(false)}
             videoId="b2Az7_lLh3g"
+            source="Course page sidebar"
          />
       </>
    )

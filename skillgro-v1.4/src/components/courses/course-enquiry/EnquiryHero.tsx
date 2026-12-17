@@ -118,7 +118,7 @@ export default function EnquiryHero({ course }: EnquiryHeroProps) {
 
             {/* Right: Enquiry Form */}
             <div className="enquiry-hero__form-wrapper" id="enquiry-form-section">
-              <EnquiryFormContainer defaultProgram={course.title} />
+              <EnquiryFormContainer defaultProgram={course.title} source={`Course enquiry page: ${course.title}`} />
             </div>
 
           </div>

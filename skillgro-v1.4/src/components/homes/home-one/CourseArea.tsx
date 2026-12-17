@@ -5,6 +5,7 @@ import { Autoplay, Navigation } from 'swiper/modules';
 import CourseCard from "@/components/courses/CourseCard";
 import course_data from "@/data/home-data/CourseData";
 
+import "@/styles/ads-slider-arrows.css";
 import "./course-area-compact.css";
 import bg_img from '@//assets/img/bg/courses_bg.jpg';
 
@@ -119,8 +120,8 @@ const CourseArea = ({ style, compact }: StyleType) => {
                 </Swiper>
                 {!style &&
                   <div className="courses__nav">
-                    <div className="courses-button-prev"><i className="flaticon-arrow-right"></i></div>
-                    <div className="courses-button-next"><i className="flaticon-arrow-right"></i></div>
+                    <button type="button" className="ads-arrow ads-arrow--prev courses-button-prev" aria-label="Previous courses"><i className="fas fa-chevron-left" aria-hidden="true"></i></button>
+                    <button type="button" className="ads-arrow ads-arrow--next courses-button-next" aria-label="Next courses"><i className="fas fa-chevron-right" aria-hidden="true"></i></button>
                   </div>
                 }
               </div>

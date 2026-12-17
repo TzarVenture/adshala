@@ -218,3 +218,28 @@
     padding: 20px 0;
   }
 }
+/* Shared custom course dropdown, sized like this form's inputs */
+.form-group .course-select__trigger {
+  height: auto;
+  min-height: 35px;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #dcdcdc;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: #333333;
+}
+
+.form-group .course-select__trigger:focus-visible,
+.form-group .course-select__trigger.is-open {
+  border-color: #ffc107;
+  box-shadow: none;
+}
+
+.form-group .course-select__trigger[aria-invalid="true"] {
+  border-color: #dc3545;
+}
+
+.form-optional {
+  font-weight: 400;
+  opacity: 0.75;
+}

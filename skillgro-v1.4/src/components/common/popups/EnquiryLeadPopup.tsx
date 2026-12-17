@@ -16,7 +16,7 @@ interface EnquiryLeadPopupProps {
   source: string;
 }
 
-/** Call-back enquiry popup: image + mobile, name, email, course. Saves to /api/enquire. */
+/** Call-back enquiry popup: image + the shared enquiry fields. Saves to /api/enquire. */
 export default function EnquiryLeadPopup({ onClose, onSubmitted, defaultCourse, source }: EnquiryLeadPopupProps) {
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
@@ -34,8 +34,9 @@ export default function EnquiryLeadPopup({ onClose, onSubmitted, defaultCourse, 
           phone: data.phone,
           email: data.email.trim(),
           program: data.course,
-          city: "",
-          message: source,
+          city: (data.city ?? "").trim(),
+          message: (data.message ?? "").trim(),
+          leadSource: source,
         }),
       });
       if (!response.ok) throw new Error(`status ${response.status}`);
@@ -70,6 +71,7 @@ export default function EnquiryLeadPopup({ onClose, onSubmitted, defaultCourse, 
             idPrefix="enquiry-lead"
             defaultCourse={defaultCourse}
             submitLabel="Request a Call Back"
+            withCityAndMessage
             submitting={submitting}
             onSubmit={onSubmit}
           />

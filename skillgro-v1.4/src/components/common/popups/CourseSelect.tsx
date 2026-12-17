@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { BROCHURE_COURSE_GROUPS } from "@/data/brochure-courses";
+import "./lead-popup.css";
 
 interface CourseSelectProps {
   id: string;

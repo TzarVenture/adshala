@@ -2,7 +2,8 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
+import CourseSelect from '@/components/common/popups/CourseSelect';
 import "./EnquiryForm.css";
 import BtnArrow from "@/svg/BtnArrow"
 // Define the shape of our form state
@@ -15,22 +16,12 @@ interface FormData {
   message: string;
 }
 
-// Available program list options
-const PROGRAMS = [
-  'Marketplace Certification',
-  'SEO Certification',
-  'Mastery in Social Media Management',
-  'Certification in Advanced Digital Marketing & AI',
-  'Certification in Advanced Graphic Design & AI',
-  'Certification in Web Development '
-];
-
 export default function EnquiryForm() {
 
   return (
     <div className='form-parent'>
       <div className='form-left-col'>
-        <EnquiryFormContainer />
+        <EnquiryFormContainer source="Homepage enquiry form" />
       </div>
       <div className='form-img'>
         <Image
@@ -46,8 +37,10 @@ export default function EnquiryForm() {
   );
 }
 
-export function EnquiryFormContainer({ defaultProgram }: { defaultProgram?: string }) {
-  const { register, handleSubmit, reset, formState: { errors } } = useForm<FormData>({ 
+/** Enquiry form fields shared with the popup forms: name, phone, email, city, course and an
+ *  optional message. `source` records which page or button the lead came from. */
+export function EnquiryFormContainer({ defaultProgram, source = "Enquiry form" }: { defaultProgram?: string; source?: string }) {
+  const { register, control, handleSubmit, reset, formState: { errors } } = useForm<FormData>({ 
     mode: "onChange",
     defaultValues: {
       program: defaultProgram || ""
@@ -71,7 +64,7 @@ export function EnquiryFormContainer({ defaultProgram }: { defaultProgram?: stri
       const response = await fetch('/api/enquire', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, message: data.message.trim(), leadSource: source }),
       });
 
       const result = await response.json();
@@ -197,28 +190,32 @@ export function EnquiryFormContainer({ defaultProgram }: { defaultProgram?: stri
           </div>
 
           <div className="form-group">
-            <label htmlFor="program">Interested Program *</label>
-            <select
-              id="program"
-              style={{ padding: "9.1px" }}
-              {...register('program', { required: 'Please select a program' })}
-            >
-              <option value="" disabled>Select a program</option>
-              {PROGRAMS.map((prog) => (
-                <option key={prog} value={prog}>{prog}</option>
-              ))}
-            </select>
+            <label htmlFor="program">Interested Course *</label>
+            <Controller
+              name="program"
+              control={control}
+              rules={{ required: 'Please select a course' }}
+              render={({ field, fieldState }) => (
+                <CourseSelect
+                  id="program"
+                  value={field.value}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  invalid={Boolean(fieldState.error)}
+                />
+              )}
+            />
             {errors.program && <p className="text-danger mt-1 mb-0" style={{ fontSize: "12px" }}>{errors.program.message}</p>}
           </div>
         </div>
 
         <div className="form-group">
-          <label htmlFor="message">Message *</label>
+          <label htmlFor="message">Message <span className="form-optional">(optional)</span></label>
           <textarea
             id="message"
             rows={2}
-            placeholder="Tell us more about your requirements..."
-            {...register('message', { required: 'Message is required' })}
+            placeholder="Anything you want us to know"
+            {...register('message')}
           />
           {errors.message && <p className="text-danger mt-1 mb-0" style={{ fontSize: "12px" }}>{errors.message.message}</p>}
         </div>

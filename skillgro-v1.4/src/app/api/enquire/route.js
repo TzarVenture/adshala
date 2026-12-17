@@ -25,11 +25,12 @@ async function appendToSheet(data) {
     data.city,
     data.program,
     data.message,
+    data.leadSource || "",
   ];
 
   await sheets.spreadsheets.values.append({
     spreadsheetId: process.env.GOOGLE_SHEET_ID,
-    range: 'Sheet1!A:G',
+    range: 'Sheet1!A:H',
     valueInputOption: 'USER_ENTERED',
     requestBody: { values: [row] },
   });
@@ -86,6 +87,7 @@ export async function POST(req) {
         ...data,
         formType: 'ENQUIRY',
         source: 'WEBSITE_ENQUIRY',
+        adshalaaData: { leadSource: data.leadSource || '' },
       }),
     ]);
 

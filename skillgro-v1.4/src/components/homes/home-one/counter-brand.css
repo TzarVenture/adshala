@@ -1,0 +1,5 @@
+/* Homepage numbers card: the original design, in the brand green instead of #266825 */
+.fact__area .fact__inner-wrap {
+  background: #1a3f32;
+  box-shadow: 0 25px 70px 0 rgba(26, 63, 50, 0.35);
+}

@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { setLeadPopupOpen } from "./leadState";
 import "./lead-popup.css";
+import "@/styles/popup-motion.css";
 
 interface LeadPopupShellProps {
   onClose: () => void;
@@ -42,7 +44,9 @@ export default function LeadPopupShell({ onClose, image, titleId, children }: Le
     };
   }, []);
 
-  return (
+  // Rendered at page level so no section stacking context (z-index) can cover it.
+  if (typeof document === "undefined") return null;
+  return createPortal(
     <div className="lead-popup__overlay" onClick={onClose}>
       <div
         ref={dialogRef}
@@ -66,6 +70,7 @@ export default function LeadPopupShell({ onClose, image, titleId, children }: Le
         </div>
         <div className="lead-popup__body">{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

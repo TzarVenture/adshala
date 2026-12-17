@@ -1,31 +1,47 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import EnquiryLeadPopup from "@/components/common/popups/EnquiryLeadPopup";
+import BtnArrow from "@/svg/BtnArrow";
+import studentImg from "@/assets/img/others/newsletter_img.png";
+import arcShape from "@/assets/img/others/newsletter_shape01.png";
+import dotsShape from "@/assets/img/others/newsletter_shape02.png";
+import curlShape from "@/assets/img/others/newsletter_shape03_yellow.png";
 import "./mentor-band.css";
 
-/** Homepage band: 1:1 guidance call to action. Replaces the old newsletter strip. */
+/** Homepage 1:1 guidance band, in the layout of the site's original newsletter strip. */
 export default function MentorBand() {
   const [open, setOpen] = useState(false);
 
   return (
-    <section className="mb-section" aria-labelledby="mb-heading">
+    <section className="newsletter__area mb-area" aria-labelledby="mb-heading">
       <div className="container">
-        <div className="mb-band">
-          <svg className="mb-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-            <circle className="mb-icon__ink" cx="22" cy="22" r="8" />
-            <path className="mb-icon__ink" d="M8 50c1.5-9 7-14 14-14s12.5 5 14 14" />
-            <path className="mb-icon__gold mb-icon__bubble" d="M38 10h18a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-8l-6 5v-5h-4a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" />
-            <path className="mb-icon__gold mb-icon__dots" d="M43 19h0M47 19h0M51 19h0" />
-          </svg>
-          <div className="mb-copy">
-            <h2 id="mb-heading" className="mb-title">Get Personalised 1:1 Guidance from Industry Mentors</h2>
-            <p className="mb-text">Not sure which course fits you? Talk to a mentor about your goals, the right course and career options.</p>
+        <div className="row align-items-center">
+          <div className="col-lg-4">
+            <div className="newsletter__img-wrap">
+              <Image src={studentImg} alt="" />
+              <Image src={arcShape} alt="" />
+              <Image src={dotsShape} alt="" className="alltuchtopdown" />
+            </div>
           </div>
-          <button type="button" className="mb-btn" onClick={() => setOpen(true)}>
-            Enquire Now <i className="fas fa-arrow-right" aria-hidden="true"></i>
-          </button>
+          <div className="col-lg-8">
+            <div className="newsletter__content mb-content">
+              <h2 id="mb-heading" className="title">
+                Get Personalised <span>1:1 Guidance</span> from <br /> <span>Industry Mentors</span>
+              </h2>
+              <div className="mb-row">
+                <p className="mb-text">Not sure which course fits you? Talk to a mentor about your goals, the right course and career options.</p>
+                <button type="button" className="btn btn-two arrow-btn mb-btn" onClick={() => setOpen(true)}>
+                  Enquire Now <BtnArrow />
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
+      <div className="newsletter__shape">
+        <Image src={curlShape} alt="" />
       </div>
       {open && <EnquiryLeadPopup onClose={() => setOpen(false)} source="Homepage mentor band" />}
     </section>

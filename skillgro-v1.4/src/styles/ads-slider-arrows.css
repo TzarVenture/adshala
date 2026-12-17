@@ -1,0 +1,58 @@
+/* Shared slider arrows: the site's original arrow style (from .courses__nav in the theme).
+   Markup: <button class="ads-arrow ads-arrow--prev"><i class="flaticon-arrow-right"></i></button> */
+
+.ads-arrow {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1.2px solid var(--tg-common-color-black-3, #000);
+  border-radius: 50%;
+  background: var(--tg-theme-primary, #1a3f32);
+  box-shadow: -3.6px 2.4px 0 0 #23232b;
+  color: var(--tg-common-color-white, #fff);
+  font-size: 20px;
+  line-height: 0;
+  cursor: pointer;
+  transition: all 0.3s ease-out 0s;
+}
+
+.ads-arrow--prev i {
+  transform: rotate(-180deg);
+}
+
+.ads-arrow:hover,
+.ads-arrow:focus-visible {
+  box-shadow: none;
+}
+
+/* Yellow variant for dark sections: the site's btn-two colours */
+.ads-arrow--yellow {
+  background: var(--tg-theme-secondary, #ffc224);
+  color: var(--tg-common-color-black-3, #000);
+  box-shadow: -3.6px 2.4px 0 0 #000;
+}
+
+.ads-arrow--yellow:hover,
+.ads-arrow--yellow:focus-visible {
+  box-shadow: none;
+}
+
+.ads-arrow.swiper-button-disabled,
+.ads-arrow:disabled {
+  opacity: 0.45;
+  cursor: default;
+  pointer-events: none;
+}
+
+@media (min-width: 1500px) {
+  .ads-arrow {
+    width: 60px;
+    height: 60px;
+    flex-basis: 60px;
+    font-size: 24px;
+  }
+}

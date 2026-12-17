@@ -81,20 +81,34 @@
   .courses-area--compact .section__title .title { font-size: 22px; }
 }
 
-/* Arrows sit centred under the cards so they never cover a card */
+/* Arrows: shared .ads-arrow look; undo the template's 60px arrow styling */
 .courses-area--compact .tab-pane > .courses__nav {
   display: flex;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
   margin-top: 14px;
 }
 
-.courses-area--compact .tab-pane > .courses__nav .courses-button-prev,
-.courses-area--compact .tab-pane > .courses__nav .courses-button-next {
+.courses-area--compact .courses__nav .ads-arrow {
   position: static;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #d5ded9;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(22, 53, 42, 0.14);
+  color: #1a3f32;
+  font-size: 14px;
+  line-height: 1;
   transform: none;
-  width: 42px;
-  height: 42px;
+}
+
+.courses-area--compact .courses__nav .ads-arrow i { transform: none; }
+
+.courses-area--compact .courses__nav .ads-arrow:hover,
+.courses-area--compact .courses__nav .ads-arrow:focus-visible {
+  border-color: #ffc224;
+  background: #ffc224;
+  box-shadow: none;
 }
 
 /* Desktop: arrows sit at the ends of the tab row instead of taking their own row */

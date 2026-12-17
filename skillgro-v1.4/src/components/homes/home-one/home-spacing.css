@@ -1,0 +1,52 @@
+/* Homepage: one shared top/bottom space for every section after the banner,
+   so the gaps between sections are all the same. Change --home-gap to adjust. */
+.home-one-main {
+  --home-gap: 80px;
+}
+
+@media (max-width: 991px) {
+  .home-one-main { --home-gap: 64px; }
+}
+
+@media (max-width: 575px) {
+  .home-one-main { --home-gap: 56px; }
+}
+
+.home-one-main > *:not(:first-child) {
+  padding-top: var(--home-gap) !important;
+  padding-bottom: var(--home-gap) !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Mentor band: a slim strip like the original newsletter; the photo sits on its bottom edge */
+@media (min-width: 992px) {
+  .home-one-main > .mb-area { padding-top: 32px !important; padding-bottom: 0 !important; }
+}
+
+/* FAQ: original layout and content, rows tightened so the section fits one screen */
+.home-one-main .faq__area .accordion-button {
+  padding-top: 15px;
+  padding-bottom: 15px;
+  font-size: 18px;
+}
+
+.home-one-main .faq__area .accordion-body {
+  padding-top: 8px;
+}
+
+.home-one-main .faq__area .faq__img-wrap {
+  margin-top: 0;
+}
+
+/* chevron was placed for 22px rows; re-centre it in the 15px rows */
+.home-one-main .faq__area .accordion-button::after {
+  top: 17px;
+}
+
+/* Phones: hide the FAQ photo so the questions show without a long scroll */
+@media (max-width: 767px) {
+  .home-one-main .faq__area .faq__img-wrap {
+    display: none;
+  }
+}

@@ -4,14 +4,12 @@ import PlacementSlider from "@/components/common/PlacementSlider/PlacementSlider
 import { HOME_PAGE_TOOLS } from "@/data/inner-data/CourseToolsData"
 import Banner from "./Banner"
 import About from "./About"
-import CourseArea from "./CourseArea"
+// import CourseArea from "./CourseArea"
 import MentorBand from "./mentor-band/MentorBand"
 import Instructor from "./Instructor"
 import Counter from "./Counter"
 import FaqArea from "./FaqArea"
 import EnquiryForm from "./EnquiryForm"
-import JourneyBand from "./journey-band/JourneyBand"
-import InstructorTwo from "./InstructorTwo"
 import Blog from "./Blog"
 import FooterOne from "@/layouts/footers/FooterOne"
 import HeaderOne from "@/layouts/headers/HeaderOne"
@@ -20,7 +18,8 @@ import CourseSlider from "./course-slider/CourseSlider"
 import WhyChoose from "./why-choose/WhyChoose"
 import CareerPath from "./career-path/CareerPath"
 import { useEffect } from "react"
-import { ChristmasSnow } from "@/components/common/Christmas/Christmas"
+import "./home-spacing.css"
+// import { ChristmasSnow } from "@/components/common/Christmas/Christmas"
 
 const HomeOne = () => {
    useEffect(() => {
@@ -34,24 +33,22 @@ const HomeOne = () => {
    return (
       <>
          <HeaderOne />
-         <ChristmasSnow />
-         <main className="main-area fix">
+         {/* <ChristmasSnow /> paused for now */}
+         <main className="main-area fix home-one-main">
             <Banner />
             <PlacementSlider />
             <CourseSlider />
             <Categories />
             <ToolsSlider tools={HOME_PAGE_TOOLS} title="Tools & Technologies We Teach" />
             <About />
-            <WhyChoose />
             <CareerPath />
-            <CourseArea compact />
+            <WhyChoose />
+            {/* <CourseArea compact /> merged into CourseSlider */}
             <MentorBand />
             {/* <Instructor /> */}
             <Counter />
-            <FaqArea />
-            <JourneyBand />
-            <InstructorTwo />
             <EnquiryForm />
+            <FaqArea />
             {/* <Blog /> */}
          </main>
          <FooterOne />

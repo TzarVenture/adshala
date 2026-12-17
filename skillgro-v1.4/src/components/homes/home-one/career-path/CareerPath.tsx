@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import useInView from "@/hooks/useInView";
 import "./career-path.css";
 
@@ -69,48 +69,51 @@ const STEPS = [
   { title: "Integrated Internship", text: "Apply what you learn on live projects in an internship that prepares you for the workplace." },
 ];
 
-// Desktop drawing box (px). Cards and the line share these coordinates.
+// Desktop drawing box: 1440 units wide. Card x and top are fixed; card height is natural,
+// so the line is built from the measured cards (see measureLine).
 const BOX_W = 1440;
-const BOX_H = 560;
 const CARD_W = 222;
 const CARD_GAP = 18;
 const CARD_X = (i: number) => 9 + i * (CARD_W + CARD_GAP);
-const CARD_TOP = (i: number) => (i % 2 === 0 ? 62 : 152);
-const CARD_H = 330;
+const CARD_TOP = (i: number) => (i % 2 === 0 ? 70 : 186);
+const cq = (v: number) => `${(v / BOX_W) * 100}cqw`; // drawing units -> CSS length
 
-// The line weaves behind the cards: over the gap after a top card, under the gap after a lower card.
-const START = { x: 100, y: 470 };
-const END = { x: 1330, y: 520 };
-const POINTS = [
-  START,
-  ...[0, 1, 2, 3, 4, 5].flatMap((i) => {
-    const cx = CARD_X(i) + CARD_W / 2;
-    const inside = { x: cx, y: CARD_TOP(i) + CARD_H / 2 };
-    if (i === 5) return [inside];
-    const gapX = CARD_X(i) + CARD_W + CARD_GAP / 2;
-    return [inside, { x: gapX, y: i % 2 === 0 ? 14 : 544 }];
-  }),
-  END,
-];
+type Pt = { x: number; y: number };
+type Geo = { d: string; h: number; start: Pt; end: Pt };
 
-/** Smooth curve through the points (Catmull-Rom to cubic Bezier). */
-function smoothPath(pts: { x: number; y: number }[]) {
-  let d = `M${pts[0].x} ${pts[0].y}`;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[i - 1] ?? pts[i];
-    const p1 = pts[i];
-    const p2 = pts[i + 1];
-    const p3 = pts[i + 2] ?? p2;
-    const c1 = { x: p1.x + (p2.x - p0.x) / 6, y: p1.y + (p2.y - p0.y) / 6 };
-    const c2 = { x: p2.x - (p3.x - p1.x) / 6, y: p2.y - (p3.y - p1.y) / 6 };
-    d += ` C${c1.x.toFixed(1)} ${c1.y.toFixed(1)} ${c2.x.toFixed(1)} ${c2.y.toFixed(1)} ${p2.x} ${p2.y}`;
+/** Cubic control y that puts the curve's turning point at `turnY` (endpoints at a and b). */
+const ctrlFor = (turnY: number, a: number, b: number) => (turnY - 0.125 * (a + b)) / 0.75;
+
+/** Itvedant-style line: round arcs over the top from a high card to the next low card, and
+ *  round arcs underneath from a low card to the next high card. Built from card boxes. */
+function measureLine(bottoms: number[]): Geo {
+  const top = CARD_TOP;
+  const start = { x: CARD_X(0) + 100, y: bottoms[0] + 90 };
+  const end = { x: CARD_X(5) + 120, y: bottoms[5] + 70 };
+  let d = `M${start.x} ${start.y} L${start.x} ${top(0) + 160}`;
+  let lowest = end.y;
+  for (let i = 0; i < 5; i++) {
+    const x1 = CARD_X(i);
+    const x2 = CARD_X(i + 1);
+    if (i % 2 === 0) {
+      const a = top(i) + 90;
+      const b = top(i + 1) + 110;
+      const c = ctrlFor(top(i) - 48, a, b);
+      d += ` L${x1 + 165} ${a} C${x1 + 165} ${c} ${x2 + 85} ${c} ${x2 + 85} ${b}`;
+    } else {
+      const a = bottoms[i] - 80;
+      const b = bottoms[i + 1] - 80;
+      const valley = Math.max(bottoms[i], bottoms[i + 1]) + 56;
+      lowest = Math.max(lowest, valley);
+      const c = ctrlFor(valley, a, b);
+      d += ` L${x1 + 120} ${a} C${x1 + 120} ${c} ${x2 + 70} ${c} ${x2 + 70} ${b}`;
+    }
   }
-  return d;
+  d += ` L${end.x} ${bottoms[5] - 60} L${end.x} ${end.y}`;
+  return { d, h: Math.ceil(Math.max(lowest, end.y, start.y) + 60), start, end };
 }
 
-const LINE = smoothPath(POINTS);
-const pct = (v: number, total: number) => `${(v / total) * 100}%`;
-const clamp = (v: number) => Math.min(1, Math.max(0, v));
+const DEFAULT_GEO = measureLine([430, 560, 430, 560, 430, 560]);
 
 function StepCard({ i, style }: { i: number; style?: React.CSSProperties }) {
   return (
@@ -128,38 +131,89 @@ function StepCard({ i, style }: { i: number; style?: React.CSSProperties }) {
 }
 
 export default function CareerPath() {
-  const { ref, inView } = useInView<HTMLElement>(0.12);
+  const { ref, inView } = useInView<HTMLElement>(0.35);
   const lineRef = useRef<SVGPathElement>(null);
   const boardRef = useRef<HTMLDivElement>(null);
   const mascotRef = useRef<HTMLImageElement>(null);
+  const listRef = useRef<HTMLOListElement>(null);
+  const [geo, setGeo] = useState<Geo>(DEFAULT_GEO);
 
-  // The mascot travels the line as the section scrolls through the screen.
+  // Rebuild the line from the real card heights (fonts, width and text change them).
   useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const path = lineRef.current;
-      const board = boardRef.current;
-      const mascot = mascotRef.current;
-      if (!path || !board || !mascot || board.offsetParent === null) return;
-      const r = board.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const p = reduce ? 1 : clamp((vh * 0.8 - r.top) / (r.height * 0.9));
-      const pt = path.getPointAtLength(path.getTotalLength() * p);
-      mascot.style.left = pct(pt.x, BOX_W);
-      mascot.style.top = pct(pt.y, BOX_H);
+    const board = boardRef.current;
+    if (!board) return;
+    const measure = () => {
+      if (!board.clientWidth) return;
+      const unit = BOX_W / board.clientWidth;
+      const cards = Array.from(board.querySelectorAll<HTMLElement>(".cp-card"));
+      const bottoms = cards.map((c, i) => CARD_TOP(i) + c.offsetHeight * unit);
+      setGeo(measureLine(bottoms));
     };
-    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    const ro = new ResizeObserver(measure); // fires once on observe, then on every size change
+    board.querySelectorAll(".cp-card").forEach((c) => ro.observe(c));
+    ro.observe(board);
+    return () => ro.disconnect();
+  }, []);
+
+  // Once the section is in view: the mascot walks the line from start to end, and each card
+  // lights up while the mascot is behind it. Plays once; hover gives the same lit state.
+  useEffect(() => {
+    if (!inView) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const path = lineRef.current;
+    const board = boardRef.current;
+    const mascot = mascotRef.current;
+    const timers: number[] = [];
+    let frame = 0;
+
+    if (path && board && mascot && board.offsetParent !== null) {
+      const cards = Array.from(board.querySelectorAll<HTMLElement>(".cp-card"));
+      // Read the path and card boxes each frame: the line is rebuilt if the layout changes.
+      const place = (p: number) => {
+        const unit = BOX_W / board.clientWidth;
+        const rects = cards.map((c) => ({ x: c.offsetLeft * unit, y: c.offsetTop * unit, w: c.offsetWidth * unit, h: c.offsetHeight * unit }));
+        const pt = path.getPointAtLength(path.getTotalLength() * p);
+        mascot.style.left = cq(pt.x);
+        mascot.style.top = cq(pt.y);
+        cards.forEach((card, i) => {
+          const r = rects[i];
+          card.classList.toggle("is-active", pt.x >= r.x && pt.x <= r.x + r.w && pt.y >= r.y && pt.y <= r.y + r.h);
+        });
+      };
+      if (reduce) {
+        place(1);
+      } else {
+        const DURATION = 11000;
+        const ease = (t: number) => 0.5 - Math.cos(Math.PI * t) / 2;
+        let start = 0;
+        const step = (now: number) => {
+          if (!start) start = now;
+          const t = Math.min(1, (now - start) / DURATION);
+          place(ease(t));
+          if (t < 1) frame = requestAnimationFrame(step);
+        };
+        timers.push(window.setTimeout(() => { frame = requestAnimationFrame(step); }, 900));
+      }
+    }
+
+    // Swipe row (below 1200px): light the cards one by one and bring each into view.
+    const list = listRef.current;
+    if (list && list.offsetParent !== null && !reduce) {
+      const cards = Array.from(list.querySelectorAll<HTMLElement>(".cp-card"));
+      cards.forEach((card, i) => {
+        timers.push(window.setTimeout(() => {
+          cards.forEach((c) => c.classList.toggle("is-active", c === card));
+          list.scrollTo({ left: card.offsetLeft - list.offsetLeft - 12, behavior: "smooth" });
+        }, 700 + i * 1600));
+      });
+      timers.push(window.setTimeout(() => cards.forEach((c) => c.classList.remove("is-active")), 700 + cards.length * 1600));
+    }
+
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      timers.forEach((t) => window.clearTimeout(t));
       if (frame) cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [inView]);
 
   return (
     <section ref={ref} className={`cp-section${inView ? " is-visible" : ""}`} aria-labelledby="cp-heading">
@@ -167,27 +221,27 @@ export default function CareerPath() {
         <h2 id="cp-heading" className="cp-title">Turn Your Learning Into a Career That You&apos;re Proud Of</h2>
 
         {/* Desktop: staggered cards on a weaving dashed line */}
-        <div className="cp-board" ref={boardRef}>
-          <svg className="cp-line" viewBox={`0 0 ${BOX_W} ${BOX_H}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <div className="cp-board" ref={boardRef} style={{ aspectRatio: `${BOX_W} / ${geo.h}` }}>
+          <svg className="cp-line" viewBox={`0 0 ${BOX_W} ${geo.h}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
             <defs>
-              <mask id="cp-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width={BOX_W} height={BOX_H}>
-                <path className="cp-line__reveal" d={LINE} pathLength={1} vectorEffect="non-scaling-stroke" />
+              <mask id="cp-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width={BOX_W} height={geo.h}>
+                <path className="cp-line__reveal" d={geo.d} pathLength={1} vectorEffect="non-scaling-stroke" />
               </mask>
             </defs>
-            <path ref={lineRef} className="cp-line__dash" d={LINE} mask="url(#cp-reveal)" vectorEffect="non-scaling-stroke" />
+            <path ref={lineRef} className="cp-line__dash" d={geo.d} mask="url(#cp-reveal)" vectorEffect="non-scaling-stroke" />
           </svg>
-          <span className="cp-dot" style={{ left: pct(START.x, BOX_W), top: pct(START.y, BOX_H) }} aria-hidden="true" />
-          <span className="cp-dot cp-dot--end" style={{ left: pct(END.x, BOX_W), top: pct(END.y, BOX_H) }} aria-hidden="true" />
-          <span className="cp-label" style={{ left: pct(START.x - 60, BOX_W), top: pct(START.y + 16, BOX_H) }}>Start Here</span>
-          <span className="cp-label" style={{ left: pct(END.x - 90, BOX_W), top: pct(END.y + 12, BOX_H) }}>Happy Ending</span>
+          <span className="cp-dot" style={{ left: cq(geo.start.x), top: cq(geo.start.y) }} aria-hidden="true" />
+          <span className="cp-dot cp-dot--end" style={{ left: cq(geo.end.x), top: cq(geo.end.y) }} aria-hidden="true" />
+          <span className="cp-label" style={{ left: cq(geo.start.x - 60), top: cq(geo.start.y + 18) }}>Start Here</span>
+          <span className="cp-label" style={{ left: cq(geo.end.x - 60), top: cq(geo.end.y + 18) }}>Happy Ending</span>
           {/* eslint-disable-next-line @next/next/no-img-element -- small decorative badge moved by script */}
-          <img ref={mascotRef} className="cp-mascot" src="/images/mascot-badge.webp" alt="" width={52} height={52} />
+          <img ref={mascotRef} className="cp-mascot" style={{ left: cq(geo.start.x), top: cq(geo.start.y) }} src="/images/mascot-badge.webp" alt="" width={52} height={52} />
           <ol className="cp-cards">
             {STEPS.map((_, i) => (
               <StepCard
                 key={i}
                 i={i}
-                style={{ left: pct(CARD_X(i), BOX_W), top: pct(CARD_TOP(i), BOX_H), width: pct(CARD_W, BOX_W), minHeight: pct(CARD_H, BOX_H) }}
+                style={{ left: cq(CARD_X(i)), top: cq(CARD_TOP(i)), width: cq(CARD_W) }}
               />
             ))}
           </ol>
@@ -196,7 +250,7 @@ export default function CareerPath() {
         {/* Below 1200px: vertical timeline */}
         <div className="cp-stack">
           <span className="cp-label cp-label--stack">Start Here</span>
-          <ol className="cp-list">
+          <ol className="cp-list" ref={listRef}>
             {STEPS.map((_, i) => <StepCard key={i} i={i} />)}
           </ol>
           <span className="cp-label cp-label--stack">Happy Ending</span>
