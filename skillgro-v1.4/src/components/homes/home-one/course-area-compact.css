@@ -1,0 +1,90 @@
+/* Homepage "Explore Our Best Certification Courses": smaller cards. */
+.courses-area--compact {
+  padding: 80px 0 64px;
+}
+
+.courses-area--compact .section__title {
+  margin-bottom: 28px;
+}
+
+.courses-area--compact .course-card {
+  padding: 12px 12px 16px;
+  border-radius: 12px;
+}
+
+.courses-area--compact .courses__item-thumb {
+  margin-bottom: 12px;
+}
+
+.courses-area--compact .courses__item-thumb img {
+  border-radius: 8px;
+}
+
+.courses-area--compact .course-card .courses__item-content.course-card__content {
+  padding: 0 2px;
+}
+
+.courses-area--compact .courses__item-meta {
+  margin-bottom: 8px;
+}
+
+.courses-area--compact .courses__item-tag a {
+  padding: 3px 10px;
+  font-size: 12px;
+}
+
+.courses-area--compact .course-card__title {
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+.courses-area--compact .course-card__prices {
+  gap: 6px;
+}
+
+.courses-area--compact .course-card__price {
+  min-height: 44px;
+  padding: 5px 8px;
+  border-radius: 8px;
+}
+
+.courses-area--compact .course-card__price-label {
+  font-size: 9.5px;
+}
+
+.courses-area--compact .course-card__price-amount {
+  font-size: 14px;
+}
+
+.courses-area--compact .course-card__bottom {
+  margin-top: 10px;
+}
+
+.courses-area--compact .courses__item-bottom .button a {
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+.courses-area--compact .course-card__gst {
+  font-size: 9px;
+}
+
+@media (max-width: 767px) {
+  .courses-area--compact { padding: 56px 0 44px; }
+}
+
+/* Arrows sit centred under the cards so they never cover a card */
+.courses-area--compact .tab-pane > .courses__nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.courses-area--compact .tab-pane > .courses__nav .courses-button-prev,
+.courses-area--compact .tab-pane > .courses__nav .courses-button-next {
+  position: static;
+  transform: none;
+  width: 42px;
+  height: 42px;
+}

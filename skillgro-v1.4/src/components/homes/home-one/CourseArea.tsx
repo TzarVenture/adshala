@@ -5,6 +5,7 @@ import { Autoplay, Navigation } from 'swiper/modules';
 import CourseCard from "@/components/courses/CourseCard";
 import course_data from "@/data/home-data/CourseData";
 
+import "./course-area-compact.css";
 import bg_img from '@//assets/img/bg/courses_bg.jpg';
 
 const tab_title: string[] = ["All Courses", "Design", "Marketing", "Development"];
@@ -49,9 +50,19 @@ const setting = {
 
 interface StyleType {
   style?: boolean;
+  /** Smaller cards, five per row on wide screens (homepage). */
+  compact?: boolean;
 }
 
-const CourseArea = ({ style }: StyleType) => {
+const compactBreakpoints = {
+  1200: { slidesPerView: 5, spaceBetween: 20 },
+  992: { slidesPerView: 4, spaceBetween: 20 },
+  768: { slidesPerView: 3, spaceBetween: 18 },
+  480: { slidesPerView: 2, spaceBetween: 16 },
+  0: { slidesPerView: 1.15, spaceBetween: 14 },
+};
+
+const CourseArea = ({ style, compact }: StyleType) => {
 
   const [activeTab, setActiveTab] = useState(0);
 
@@ -60,7 +71,7 @@ const CourseArea = ({ style }: StyleType) => {
   };
 
   return (
-    <section className={`courses-area ${style ? "section-py-120" : "section-pt-120 section-pb-90"}`} style={{ backgroundImage: `url(${bg_img.src})` }}>
+    <section className={`courses-area ${compact ? "courses-area--compact" : style ? "section-py-120" : "section-pt-120 section-pb-90"}`} style={{ backgroundImage: `url(${bg_img.src})` }}>
       <div className="container">
         <div className="section__title-wrap">
           <div className="row justify-content-center">
@@ -91,7 +102,7 @@ const CourseArea = ({ style }: StyleType) => {
             );
             return (
               <div className="tab-pane fade show active">
-                <Swiper {...setting} modules={[Autoplay, Navigation]} className="swiper courses-swiper-active">
+                <Swiper {...setting} {...(compact ? { breakpoints: compactBreakpoints } : {})} modules={[Autoplay, Navigation]} className="swiper courses-swiper-active">
                   {filtered?.map((item) => (
                     <SwiperSlide key={item.id} className="swiper-slide" style={{ height: "auto", display: "flex" }}>
                       <CourseCard

@@ -5,7 +5,7 @@ import { HOME_PAGE_TOOLS } from "@/data/inner-data/CourseToolsData"
 import Banner from "./Banner"
 import About from "./About"
 import CourseArea from "./CourseArea"
-import Newsletter from "./Newsletter"
+import MentorBand from "./mentor-band/MentorBand"
 import Instructor from "./Instructor"
 import Counter from "./Counter"
 import FaqArea from "./FaqArea"
@@ -16,6 +16,9 @@ import Blog from "./Blog"
 import FooterOne from "@/layouts/footers/FooterOne"
 import HeaderOne from "@/layouts/headers/HeaderOne"
 import Categories from "./Categories"
+import CourseSlider from "./course-slider/CourseSlider"
+import WhyChoose from "./why-choose/WhyChoose"
+import CareerPath from "./career-path/CareerPath"
 import { useEffect } from "react"
 import { ChristmasSnow } from "@/components/common/Christmas/Christmas"
 
@@ -35,11 +38,14 @@ const HomeOne = () => {
          <main className="main-area fix">
             <Banner />
             <PlacementSlider />
+            <CourseSlider />
             <Categories />
             <ToolsSlider tools={HOME_PAGE_TOOLS} title="Tools & Technologies We Teach" />
             <About />
-            <CourseArea />
-            <Newsletter />
+            <WhyChoose />
+            <CareerPath />
+            <CourseArea compact />
+            <MentorBand />
             {/* <Instructor /> */}
             <Counter />
             <FaqArea />
