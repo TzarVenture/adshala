@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import "./course-certificates.css";
+import { SHOW_ACCREDITATIONS } from "@/config/accreditation";
 import { CourseCertificate } from "@/data/inner-data/InnerCourseData";
 
 interface CourseCertificatesProps {
@@ -68,7 +69,9 @@ export default function CourseCertificates({
         {/* Footer note */}
         <p className="cc__footer-note">
           <i className="fas fa-shield-alt"></i>
-          Certificates are verified, accredited by MSME, NSDC &amp; Skill India, and shareable on LinkedIn.
+          {SHOW_ACCREDITATIONS
+            ? "Certificates are verified, accredited by MSME, NSDC & Skill India, and shareable on LinkedIn."
+            : "Certificates are verified and shareable on LinkedIn."}
         </p>
       </div>
     </section>

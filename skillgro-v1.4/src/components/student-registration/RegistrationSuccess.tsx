@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'next/navigation';
+import { SHOW_ACCREDITATIONS } from "@/config/accreditation";
 import Link from 'next/link';
 import adshalaaFooterLogo from '@/assets/img/brand/Adsshala_logo.png';
 import { INSTITUTE } from '@/config/institute';
@@ -455,6 +456,7 @@ export default function RegistrationSuccess({
         </div>
 
         {/* Section: Recognized Certifications */}
+        {SHOW_ACCREDITATIONS && (
         <div style={{ marginBottom: '16px', border: '1px solid #ddd', borderRadius: '5px', overflow: 'hidden' }}>
           <div style={{ background: '#f5f5f5', padding: '6px 10px', fontWeight: 700, fontSize: '11.5px', color: '#1a3f32', borderBottom: '1px solid #ddd' }}>
             ACCREDITATIONS & RECOGNITIONS
@@ -474,6 +476,7 @@ export default function RegistrationSuccess({
             ))}
           </div>
         </div>
+        )}
 
         <div style={{ marginTop: '40px', textAlign: 'center', fontSize: '10.5px', color: '#888', borderTop: '1px solid #eee', paddingTop: '6px' }}>
           Page 2 of 2 — Adsshala EduTech | www.adshalaa.com | Admissions Desk: info@adshalaa.com
@@ -817,6 +820,7 @@ export default function RegistrationSuccess({
           </div>
 
           {/* Card 2: Accreditations & Licences */}
+          {SHOW_ACCREDITATIONS && (
           <div
             style={{
               background: '#ffffff',
@@ -873,6 +877,7 @@ export default function RegistrationSuccess({
               ))}
             </div>
           </div>
+          )}
 
         </div>
 

@@ -8,6 +8,7 @@ import shape_4 from "@/assets/img/others/breadcrumb_shape04.svg";
 import shape_5 from "@/assets/img/others/breadcrumb_shape05.svg";
 import bg_img from "@/assets/img/bg/breadcrumb_bg.jpg";
 import "./BreadcrumbOne.css"
+import { SHOW_ACCREDITATIONS } from "@/config/accreditation";
 interface StyleType {
    title: string;
    sub_title: string;
@@ -21,8 +22,9 @@ const BreadcrumbOne = ({
    sub_title,
    sub_title_2,
    style,
-   showCertificationImage = false,
+   showCertificationImage: showCertificationImageProp = false,
 }: StyleType) => {
+   const showCertificationImage = showCertificationImageProp && SHOW_ACCREDITATIONS;
    const certificates = [
       "/certificate1.png",
       "/certificate2.png",

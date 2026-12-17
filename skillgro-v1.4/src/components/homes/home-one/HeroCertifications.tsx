@@ -1,5 +1,6 @@
 import Image from "next/image";
 import "./hero-certifications.css";
+import { SHOW_ACCREDITATIONS } from "@/config/accreditation";
 
 // Same accreditation logos as the course page hero.
 const CERTIFICATES = [
@@ -11,7 +12,7 @@ const CERTIFICATES = [
    { src: "/certificate6.png", alt: "TSN certification" },
 ];
 
-const HeroCertifications = () => (
+const HeroCertifications = () => !SHOW_ACCREDITATIONS ? null : (
    <div className="hero-certs">
       <span className="hero-certs__label">Accredited &amp; recognised by</span>
       <div className="hero-certs__list">

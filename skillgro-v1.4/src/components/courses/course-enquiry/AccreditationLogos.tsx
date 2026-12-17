@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import "./accreditation-logos.css";
+import { SHOW_ACCREDITATIONS } from "@/config/accreditation";
 
 import brand_1 from "@/assets/accreditationImgs/certificate1.png";
 import brand_2 from "@/assets/accreditationImgs/certificate2.png";
@@ -19,6 +20,7 @@ const PARTNER_LOGOS = [
 ];
 
 export default function AccreditationLogos() {
+  if (!SHOW_ACCREDITATIONS) return null;
   return (
     <section className="accred__section">
       <div className="accred__wrapper">
