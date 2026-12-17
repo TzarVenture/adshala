@@ -160,7 +160,7 @@ export default function EnquiryHero({ course }: EnquiryHeroProps) {
       </div>
 
       {/* Brochure Popup */}
-      <BrochurePopup isOpen={brochureOpen} onClose={() => setBrochureOpen(false)} />
+      <BrochurePopup isOpen={brochureOpen} onClose={() => setBrochureOpen(false)} defaultCourse={course.title} />
     </>
   );
 }

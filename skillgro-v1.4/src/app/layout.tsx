@@ -3,6 +3,7 @@ import "../styles/index.scss"
 import { Provider } from "react-redux";
 import store from "@/redux/store";
 import Script from "next/script";
+import AutoEnquiryPopup from "@/components/common/popups/AutoEnquiryPopup";
 
 const isDev = process.env.NODE_ENV === 'development'
 
@@ -70,6 +71,7 @@ export default function RootLayout({
         </noscript>
         <Provider store={store}>
           {children}
+          <AutoEnquiryPopup />
         </Provider>
       </body>
     </html>

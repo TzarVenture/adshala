@@ -74,7 +74,8 @@ export async function POST(req) {
     const data = await req.json();
 
     const { name, phone, email, city, program } = data;
-    if (!name || !phone || !email || !city || !program) {
+    // city is optional: the auto enquiry popup does not ask for it
+    if (!name || !phone || !email || !program) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
