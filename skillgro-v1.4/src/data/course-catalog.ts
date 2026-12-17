@@ -114,9 +114,13 @@ function fromCurrent(
   sku: string,
   category: CourseCategory,
   tools: CourseTool[],
-): CatalogCourse {
+): CatalogCourse | null {
   const c = inner_course_data.find((x) => x.sku === sku);
-  if (!c) throw new Error(`course-catalog: no course with sku "${sku}" in InnerCourseData`);
+  if (!c) {
+    // A renamed sku must not break every page that shows the popups: skip the course and report it.
+    console.error(`course-catalog: no course with sku "${sku}" in InnerCourseData`);
+    return null;
+  }
   const split = c.offlinePrice !== undefined && c.onlinePrice !== undefined && c.offlinePrice !== c.onlinePrice;
   return {
     title: c.title,
@@ -134,7 +138,7 @@ function fromCurrent(
   };
 }
 
-export const COURSE_CATALOG: CatalogCourse[] = [
+export const COURSE_CATALOG: CatalogCourse[] = ([
   // ── Current courses (fees, duration, mode from InnerCourseData) ──
   fromCurrent("certification-in-advanced-digital-marketing-and-ai-mumbai", "Digital Marketing",
     [T.googleAds, T.meta, T.analytics, T.semrush, T.chatgpt]),
@@ -205,7 +209,7 @@ export const COURSE_CATALOG: CatalogCourse[] = [
     badges: [],
     brochure: { pdf: "/brochures/flutter-app-development-ai.pdf", downloadName: "Adsshala-Flutter-Brochure.pdf" },
   },
-];
+] as (CatalogCourse | null)[]).filter((c): c is CatalogCourse => c !== null);
 
 export function findCatalogCourse(title: string): CatalogCourse | undefined {
   return COURSE_CATALOG.find((c) => c.title === title);

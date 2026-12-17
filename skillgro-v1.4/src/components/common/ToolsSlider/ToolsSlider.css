@@ -87,6 +87,13 @@
   transform: translateY(-2px);
 }
 
+.ts__item img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
 .ts__item i {
   font-size: 18px;
   color: #1a3f32;

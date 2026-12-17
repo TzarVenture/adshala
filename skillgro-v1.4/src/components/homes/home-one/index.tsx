@@ -10,7 +10,7 @@ import Instructor from "./Instructor"
 import Counter from "./Counter"
 import FaqArea from "./FaqArea"
 import EnquiryForm from "./EnquiryForm"
-import Features from "./Features"
+import JourneyBand from "./journey-band/JourneyBand"
 import InstructorTwo from "./InstructorTwo"
 import Blog from "./Blog"
 import FooterOne from "@/layouts/footers/FooterOne"
@@ -49,7 +49,7 @@ const HomeOne = () => {
             {/* <Instructor /> */}
             <Counter />
             <FaqArea />
-            <Features />
+            <JourneyBand />
             <InstructorTwo />
             <EnquiryForm />
             {/* <Blog /> */}

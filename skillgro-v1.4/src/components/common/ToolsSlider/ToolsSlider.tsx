@@ -9,6 +9,7 @@ interface ToolsSliderProps {
   title?: string;
 }
 
+/* eslint-disable @next/next/no-img-element -- small static logo files */
 export default function ToolsSlider({
   tools,
   title = "Tools & Technologies You Will Learn",
@@ -29,7 +30,9 @@ export default function ToolsSlider({
           <div className="ts__track ts__track--left">
             {row1Items.map((item, idx) => (
               <div className="ts__item" key={`r1-${idx}`}>
-                <i className={item.icon}></i>
+                {item.logo
+                  ? <img src={item.logo} alt="" width={22} height={22} loading="lazy" />
+                  : <i className={item.icon}></i>}
                 <span>{item.name}</span>
               </div>
             ))}
@@ -41,7 +44,9 @@ export default function ToolsSlider({
           <div className="ts__track ts__track--right">
             {row2Items.map((item, idx) => (
               <div className="ts__item" key={`r2-${idx}`}>
-                <i className={item.icon}></i>
+                {item.logo
+                  ? <img src={item.logo} alt="" width={22} height={22} loading="lazy" />
+                  : <i className={item.icon}></i>}
                 <span>{item.name}</span>
               </div>
             ))}
