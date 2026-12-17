@@ -266,7 +266,7 @@
   text-decoration: underline;
 }
 
-/* Mobile: full image on top, form below, whole popup scrolls */
+/* Mobile: no image, so the whole form fits on one screen */
 @media (max-width: 767px) {
   .lead-popup {
     display: block;
@@ -278,12 +278,7 @@
   }
 
   .lead-popup__media {
-    height: auto;
-  }
-
-  .lead-popup__media img {
-    width: 100%;
-    height: auto;
+    display: none;
   }
 
   .lead-popup__body {

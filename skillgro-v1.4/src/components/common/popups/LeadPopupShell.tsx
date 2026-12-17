@@ -62,7 +62,6 @@ export default function LeadPopupShell({ onClose, image, titleId, children }: Le
             width={image.width}
             height={image.height}
             sizes="(max-width: 767px) 100vw, 440px"
-            priority
           />
         </div>
         <div className="lead-popup__body">{children}</div>
