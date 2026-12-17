@@ -71,16 +71,16 @@ const STEPS = [
 
 // Desktop drawing box (px). Cards and the line share these coordinates.
 const BOX_W = 1440;
-const BOX_H = 700;
+const BOX_H = 560;
 const CARD_W = 222;
 const CARD_GAP = 18;
 const CARD_X = (i: number) => 9 + i * (CARD_W + CARD_GAP);
-const CARD_TOP = (i: number) => (i % 2 === 0 ? 96 : 214);
-const CARD_H = 370;
+const CARD_TOP = (i: number) => (i % 2 === 0 ? 62 : 152);
+const CARD_H = 330;
 
 // The line weaves behind the cards: over the gap after a top card, under the gap after a lower card.
-const START = { x: 100, y: 600 };
-const END = { x: 1330, y: 668 };
+const START = { x: 100, y: 470 };
+const END = { x: 1330, y: 520 };
 const POINTS = [
   START,
   ...[0, 1, 2, 3, 4, 5].flatMap((i) => {
@@ -88,7 +88,7 @@ const POINTS = [
     const inside = { x: cx, y: CARD_TOP(i) + CARD_H / 2 };
     if (i === 5) return [inside];
     const gapX = CARD_X(i) + CARD_W + CARD_GAP / 2;
-    return [inside, { x: gapX, y: i % 2 === 0 ? 26 : 676 }];
+    return [inside, { x: gapX, y: i % 2 === 0 ? 14 : 544 }];
   }),
   END,
 ];
@@ -178,8 +178,8 @@ export default function CareerPath() {
           </svg>
           <span className="cp-dot" style={{ left: pct(START.x, BOX_W), top: pct(START.y, BOX_H) }} aria-hidden="true" />
           <span className="cp-dot cp-dot--end" style={{ left: pct(END.x, BOX_W), top: pct(END.y, BOX_H) }} aria-hidden="true" />
-          <span className="cp-label" style={{ left: pct(START.x - 60, BOX_W), top: pct(START.y + 24, BOX_H) }}>Start Here</span>
-          <span className="cp-label" style={{ left: pct(END.x - 90, BOX_W), top: pct(END.y + 14, BOX_H) }}>Happy Ending</span>
+          <span className="cp-label" style={{ left: pct(START.x - 60, BOX_W), top: pct(START.y + 16, BOX_H) }}>Start Here</span>
+          <span className="cp-label" style={{ left: pct(END.x - 90, BOX_W), top: pct(END.y + 12, BOX_H) }}>Happy Ending</span>
           {/* eslint-disable-next-line @next/next/no-img-element -- small decorative badge moved by script */}
           <img ref={mascotRef} className="cp-mascot" src="/images/mascot-badge.webp" alt="" width={52} height={52} />
           <ol className="cp-cards">

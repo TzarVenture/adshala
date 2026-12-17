@@ -58,8 +58,8 @@ const compactBreakpoints = {
   1200: { slidesPerView: 5, spaceBetween: 20 },
   992: { slidesPerView: 4, spaceBetween: 20 },
   768: { slidesPerView: 3, spaceBetween: 18 },
-  480: { slidesPerView: 2, spaceBetween: 16 },
-  0: { slidesPerView: 1.15, spaceBetween: 14 },
+  576: { slidesPerView: 2.4, spaceBetween: 16 },
+  0: { slidesPerView: 1.6, spaceBetween: 12 },
 };
 
 const CourseArea = ({ style, compact }: StyleType) => {

@@ -1,7 +1,7 @@
 /* Career path (itvedant-style layout). Brand: green #1A3F32, gold #E5A52A, yellow #FFC224. */
 
 .cp-section {
-  padding: 80px 0 72px;
+  padding: 48px 0 40px;
   background: #16352a;
   overflow: hidden;
 }
@@ -9,7 +9,7 @@
 .cp-title {
   margin: 0 auto 8px;
   max-width: 1100px;
-  font-size: 34px;
+  font-size: 30px;
   line-height: 1.25;
   color: #ffffff;
   text-align: center;
@@ -22,7 +22,7 @@
   width: min(1440px, calc(100vw - 32px));
   margin-left: 50%;
   transform: translateX(-50%);
-  aspect-ratio: 1440 / 700;
+  aspect-ratio: 1440 / 560;
 }
 
 .cp-line {
@@ -77,7 +77,7 @@
 .cp-label {
   position: absolute;
   width: 120px;
-  font-size: 1.4cqw;
+  font-size: max(13px, 1.2cqw);
   font-weight: 500;
   color: #ffffff;
   text-align: center;
@@ -107,7 +107,7 @@
 .cp-board .cp-card {
   position: absolute;
   z-index: 2;
-  padding: 1cqw 1cqw 1.3cqw;
+  padding: 0.9cqw 0.9cqw 1.1cqw;
 }
 
 /* ── Card ── */
@@ -126,12 +126,12 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  margin-bottom: 1.6cqw;
+  margin-bottom: 1cqw;
 }
 
 .cp-card__icon {
-  width: 6.9cqw;
-  height: 6.9cqw;
+  width: 4.6cqw;
+  height: 4.6cqw;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -161,52 +161,60 @@
 }
 
 .cp-card__num {
-  margin-top: 0.6cqw;
-  font-size: 2.6cqw;
+  margin-top: 0.3cqw;
+  font-size: 2.3cqw;
   font-weight: 800;
   line-height: 1;
   color: #1a3f32;
 }
 
 .cp-card__title {
-  margin: 0 0 1cqw;
-  font-size: 1.3cqw;
+  margin: 0 0 0.6cqw;
+  font-size: max(14px, 1.2cqw);
   line-height: 1.3;
   color: #161439;
 }
 
 .cp-card__text {
   margin: 0;
-  font-size: 1.02cqw;
-  line-height: 1.75;
+  font-size: max(12px, 0.95cqw);
+  line-height: 1.6;
   color: #5c6470;
 }
 
 /* ── Below 1200px: vertical stack ── */
 .cp-stack {
   display: none;
-  max-width: 760px;
-  margin: 36px auto 0;
+  margin-top: 24px;
 }
 
 .cp-list {
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  margin: 0;
-  padding: 0;
+  display: flex;
+  gap: 14px;
+  margin: 0 calc(var(--bs-gutter-x, 24px) * -0.5);
+  padding: 4px calc(var(--bs-gutter-x, 24px) * 0.5) 10px;
+  overflow-x: auto;
   list-style: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.cp-list::-webkit-scrollbar { display: none; }
+
+.cp-stack .cp-card {
+  flex: 0 0 min(280px, 80%);
+  scroll-snap-align: start;
 }
 
 .cp-stack .cp-card {
-  padding: 18px 18px 22px;
+  padding: 16px 16px 18px;
 }
 
-.cp-stack .cp-card__head { margin-bottom: 16px; }
-.cp-stack .cp-card__icon { width: 68px; height: 68px; }
-.cp-stack .cp-card__num { margin-top: 6px; font-size: 30px; }
-.cp-stack .cp-card__title { margin-bottom: 8px; font-size: 17px; }
+.cp-stack .cp-card__head { margin-bottom: 12px; }
+.cp-stack .cp-card__icon { width: 56px; height: 56px; }
+.cp-stack .cp-card__num { margin-top: 4px; font-size: 26px; }
+.cp-stack .cp-card__title { margin-bottom: 6px; font-size: 16px; }
 .cp-stack .cp-card__text { font-size: 14px; line-height: 1.65; }
 
 .cp-label--stack {
@@ -215,11 +223,11 @@
   align-items: center;
   gap: 10px;
   width: auto;
-  margin: 0 0 16px;
-  font-size: 15px;
+  margin: 0 0 12px;
+  font-size: 14px;
 }
 
-.cp-label--stack:last-child { margin: 16px 0 0; justify-content: flex-end; }
+.cp-label--stack:last-child { margin: 8px 0 0; justify-content: flex-end; }
 
 .cp-label--stack::before {
   content: "";
@@ -242,13 +250,14 @@
 @media (max-width: 1199px) {
   .cp-board { display: none; }
   .cp-stack { display: block; }
-  .cp-title { font-size: 30px; }
+  .cp-title { font-size: 26px; }
+  .cp-section { padding: 44px 0 36px; }
 }
 
 @media (max-width: 575px) {
-  .cp-section { padding: 56px 0; }
-  .cp-title { font-size: 24px; }
-  .cp-list { grid-template-columns: 1fr; gap: 14px; }
+  .cp-section { padding: 36px 0 28px; }
+  .cp-title { font-size: 22px; }
+  .cp-stack { margin-top: 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

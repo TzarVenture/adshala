@@ -1,10 +1,17 @@
 /* Homepage "Explore Our Best Certification Courses": smaller cards. */
 .courses-area--compact {
-  padding: 80px 0 64px;
+  padding: 44px 0 36px;
 }
 
+.courses-area--compact .section__title .sub-title { margin-bottom: 8px; }
+.courses-area--compact .section__title .title { margin-bottom: 6px; }
+
+.courses-area--compact .section__title .title { font-size: 30px; }
+.courses-area--compact .section__title .desc { margin-bottom: 12px; }
+.courses-area--compact .courses__nav .nav-tabs { margin-top: 0; }
+
 .courses-area--compact .section__title {
-  margin-bottom: 28px;
+  margin-bottom: 16px;
 }
 
 .courses-area--compact .course-card {
@@ -70,7 +77,8 @@
 }
 
 @media (max-width: 767px) {
-  .courses-area--compact { padding: 56px 0 44px; }
+  .courses-area--compact { padding: 36px 0 28px; }
+  .courses-area--compact .section__title .title { font-size: 22px; }
 }
 
 /* Arrows sit centred under the cards so they never cover a card */
@@ -78,7 +86,7 @@
   display: flex;
   justify-content: center;
   gap: 12px;
-  margin-top: 24px;
+  margin-top: 14px;
 }
 
 .courses-area--compact .tab-pane > .courses__nav .courses-button-prev,
@@ -87,4 +95,40 @@
   transform: none;
   width: 42px;
   height: 42px;
+}
+
+/* Desktop: arrows sit at the ends of the tab row instead of taking their own row */
+@media (min-width: 992px) {
+  .courses-area--compact .tab-pane { position: relative; }
+  .courses-area--compact .tab-pane > .courses__nav {
+    position: absolute;
+    top: -93px;
+    right: 0;
+    margin: 0;
+  }
+}
+
+/* Phones: keep the whole section within one screen */
+@media (max-width: 575px) {
+  .courses-area--compact .section__title .sub-title,
+  .courses-area--compact .section__title .desc { display: none; }
+  .courses-area--compact .section__title { margin-bottom: 12px; }
+  .courses-area--compact .courses__nav .nav-tabs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .courses-area--compact .courses__nav .nav-tabs::-webkit-scrollbar { display: none; }
+  .courses-area--compact .courses__nav .nav-tabs .nav-link { white-space: nowrap; }
+  .courses-area--compact .tab-pane > .courses__nav { display: none; }
+}
+
+@media (min-width: 576px) and (max-width: 1199px) {
+  .courses-area--compact { padding: 36px 0 28px; }
+  .courses-area--compact .section__title .sub-title { display: none; }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .courses-area--compact .tab-pane > .courses__nav { top: -73px; }
 }
