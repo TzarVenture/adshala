@@ -1,14 +1,14 @@
 import FooterOne from "@/layouts/footers/FooterOne"
 import HeaderOne from "@/layouts/headers/HeaderOne"
 import CourseArea from "./CourseArea"
-import BreadcrumbOne from "@/components/common/breadcrumb/BreadcrumbOne"
+import CoursesHero from "./CoursesHero"
 
 const Course = () => {
    return (
       <>
          <HeaderOne />
          <main className="main-area fix">
-            <BreadcrumbOne title="All Courses" sub_title="Courses" />
+            <CoursesHero />
             <CourseArea />
          </main>
          <FooterOne />

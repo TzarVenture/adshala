@@ -1,0 +1,77 @@
+/* /courses page: grid / list of the shared course cards (.cs-card) beside the category filter */
+
+.cg-grid {
+   display: grid;
+   grid-template-columns: repeat(2, minmax(0, 1fr));
+   gap: 28px 24px;
+}
+
+.cg-grid .cs-card {
+   height: 100%;
+}
+
+@media (min-width: 1500px) {
+   .cg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+   .cg-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
+
+/* List view: one course per row, art and tools on the left, details on the right */
+.cg-grid.is-list {
+   grid-template-columns: minmax(0, 1fr);
+   gap: 24px;
+}
+
+@media (min-width: 768px) {
+   .cg-grid.is-list .cs-card {
+      flex-direction: row;
+   }
+
+   .cg-grid.is-list .cs-card__panel {
+      flex: 0 0 42%;
+      max-width: 42%;
+      border-bottom: 0;
+      border-right: 1px solid #e2e2e2;
+   }
+
+   .cg-grid.is-list .cs-card__body {
+      justify-content: center;
+      padding: 18px 22px;
+   }
+
+   .cg-grid.is-list .cs-card__actions {
+      max-width: 380px;
+   }
+}
+
+.cg-search {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   justify-content: space-between;
+   gap: 10px;
+   margin-bottom: 24px;
+   padding: 12px 16px;
+   border: 1px solid #edf2f0;
+   border-radius: 8px;
+   background: #f7f9f8;
+   color: var(--tg-body-color, #6d6c80);
+}
+
+.cg-search strong { color: var(--tg-heading-color, #161439); }
+
+.cg-search__clear {
+   display: inline-flex;
+   align-items: center;
+   gap: 6px;
+   font-weight: 600;
+   color: var(--tg-theme-primary, #1a3f32);
+}
+
+.cg-empty {
+   padding: 48px 0;
+   text-align: center;
+   color: var(--tg-heading-color, #161439);
+}

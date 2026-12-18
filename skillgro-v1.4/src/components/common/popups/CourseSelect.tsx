@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { createPortal } from "react-dom";
 import { BROCHURE_COURSE_GROUPS } from "@/data/brochure-courses";
 import "./lead-popup.css";
 
@@ -135,7 +136,10 @@ export default function CourseSelect({ id, value, onChange, onBlur, invalid, des
         <i className="fas fa-chevron-down course-select__chevron" aria-hidden="true"></i>
       </button>
 
-      {open && (
+      {/* The list is fixed-positioned, so it renders at page level: inside the popup, the popup's
+          open animation (a CSS transform) would otherwise move and clip it so it never shows.
+          React events still bubble through the component tree, so the popup stays open on a pick. */}
+      {open && createPortal(
         <div
           ref={listRef}
           id={listId}
@@ -169,7 +173,8 @@ export default function CourseSelect({ id, value, onChange, onBlur, invalid, des
               })}
             </div>
           ))}
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );

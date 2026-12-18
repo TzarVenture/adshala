@@ -6,14 +6,16 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense } from "react";
 const animatedComponents = makeAnimated();
 
-const options = [
-   { value: 'marketplace-certificate', label: 'Marketplace Certification' },
-   { value: 'seo-certification', label: 'SEO Certification' },
-   { value: 'social-media-management', label: 'Social Media Management' },
-   { value: 'digital-marketing', label: 'Digital Marketing' },
-   { value: 'graphic-design', label: 'Graphic Design' },
-   { value: 'web-development', label: 'Web Development' },
-];
+import { COURSE_CATALOG } from "@/data/course-catalog";
+
+// The 9 courses grouped by category, in site order. Picking one opens its course page.
+const options = [...new Set(COURSE_CATALOG.map((c) => c.category))].map((category) => ({
+   label: category,
+   options: COURSE_CATALOG.filter((c) => c.category === category).map((c) => ({
+      value: c.href ?? "/courses",
+      label: c.title.replace(/\s*Certification$/, ""),
+   })),
+}));
 
 const CustomSelectInner = ({ value, onChange }: any) => {
    const router = useRouter();
@@ -44,7 +46,10 @@ const CustomSelectInner = ({ value, onChange }: any) => {
             <Select
                components={animatedComponents}
                value={value}
-               onChange={onChange}
+               onChange={(option: any) => {
+                  onChange?.(option);
+                  if (option?.value) router.push(option.value);
+               }}
                options={options}
                placeholder="Categories"
                classNamePrefix="course-category-dropdown"

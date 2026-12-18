@@ -55,7 +55,7 @@ const BreadcrumbOne = ({
                               </span>
 
                               <span property="itemListElement">
-                                 <Link href="/events">{sub_title}</Link>
+                                 <Link href="/blog">{sub_title}</Link>
                               </span>
 
                               <span className="breadcrumb-separator">

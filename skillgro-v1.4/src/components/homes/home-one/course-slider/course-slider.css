@@ -391,7 +391,6 @@
   .cs-card__actions .btn-border.cs-btn { padding: 11px 6px; font-size: 12.5px; }
   .cs-card__tools { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .cs-card__tools span { font-size: 10px; }
-  .cs-btn__long { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

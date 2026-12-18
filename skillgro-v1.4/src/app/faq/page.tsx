@@ -1,4 +1,3 @@
-import Event from "@/components/inner-pages/events/event";
 import Faqs from "@/components/inner-pages/faqs";
 import Wrapper from "@/layouts/Wrapper";
 

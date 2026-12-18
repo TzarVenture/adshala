@@ -2,7 +2,10 @@
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation } from 'swiper/modules';
 import Link from "next/link";
-import category_config from "@/data/home-data/CategoryConfig";
+import { COURSE_CATALOG } from "@/data/course-catalog";
+
+// Same 9 courses, in the same order, as the course slider and course pages.
+const label = (title: string) => title.replace(/\s*Certification$/, "");
 
 // slider setting
 const setting = {
@@ -48,7 +51,7 @@ const Categories = () => {
                   <div className="section__title text-center mb-40">
                      <span className="sub-title">Trending Courses</span>
                      <h2 className="title">Where Learning Leads to a Job.</h2>
-                     <p className="desc">Master in-demand skills, gain real internship experience with Adsshala&apos;s certified career programs in Digital Marketing, Design, Development and Data Science.</p>
+                     <p className="desc">Job-ready certification courses in Development, Data Science, Digital Marketing and Design, each with live projects and a paid internship.</p>
                   </div>
                </div>
             </div>
@@ -57,15 +60,15 @@ const Categories = () => {
                <div className="col-12">
                   <div className="categories__wrap">
                      <Swiper {...setting} modules={[Navigation]} className="swiper categories-active">
-                        {category_config.map((item) => (
-                           <SwiperSlide key={item.id} className="swiper-slide">
+                        {COURSE_CATALOG.map((course) => (
+                           <SwiperSlide key={course.title} className="swiper-slide">
                               <div className="categories__item">
-                                 <Link href={`/${item.slug}`}>
+                                 <Link href={course.href ?? "/courses"}>
                                     <div className="icon">
-                                       <i className={item.icon}></i>
+                                       {/* eslint-disable-next-line @next/next/no-img-element */}
+                                       <img src={course.tools[0].logo} alt="" width={56} height={56} style={{ width: 56, height: 56, objectFit: "contain" }} />
                                     </div>
-                                    <span className="name">{item.title}</span>
-                                    {/* <span className="courses">{item.total}</span> */}
+                                    <span className="name">{label(course.title)}</span>
                                  </Link>
                               </div>
                            </SwiperSlide>
