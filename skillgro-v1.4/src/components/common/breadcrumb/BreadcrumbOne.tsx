@@ -8,6 +8,7 @@ import shape_4 from "@/assets/img/others/breadcrumb_shape04.svg";
 import shape_5 from "@/assets/img/others/breadcrumb_shape05.svg";
 import bg_img from "@/assets/img/bg/breadcrumb_bg.jpg";
 import "./BreadcrumbOne.css"
+import { ACCREDITATIONS, SHOW_ACCREDITATIONS } from "@/config/accreditation";
 interface StyleType {
    title: string;
    sub_title: string;
@@ -21,16 +22,9 @@ const BreadcrumbOne = ({
    sub_title,
    sub_title_2,
    style,
-   showCertificationImage = false,
+   showCertificationImage: showCertificationImageProp = false,
 }: StyleType) => {
-   const certificates = [
-      "/certificate1.png",
-      "/certificate2.png",
-      "/certificate3.png",
-      "/certificate4.png",
-      "/certificate5.png",
-      "/certificate6.png",
-   ];
+   const showCertificationImage = showCertificationImageProp && SHOW_ACCREDITATIONS;
 
    return (
       <section
@@ -61,7 +55,7 @@ const BreadcrumbOne = ({
                               </span>
 
                               <span property="itemListElement">
-                                 <Link href="/events">{sub_title}</Link>
+                                 <Link href="/blog">{sub_title}</Link>
                               </span>
 
                               <span className="breadcrumb-separator">
@@ -91,14 +85,14 @@ const BreadcrumbOne = ({
                {showCertificationImage && (
                   <div className="certificate-wrapper mt-4 mt-lg-0">
                      <div className="certificate-list">
-                        {certificates.map((src, index) => (
+                        {ACCREDITATIONS.map(({ src, alt }, index) => (
                            <div
                               key={index}
                               className="certificate-item bg-white rounded-3 p-2"
                            >
                               <Image
                                  src={src}
-                                 alt={`Certificate ${index + 1}`}
+                                 alt={alt}
                                  width={70}
                                  height={90}
                               // className="img-fluid"

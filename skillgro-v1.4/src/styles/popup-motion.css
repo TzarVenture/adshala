@@ -1,0 +1,49 @@
+/* One entrance for every popup: slides down from above and fades in. */
+@keyframes ads-popup-in {
+  from {
+    opacity: 0;
+    transform: translateY(-48px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ads-popup-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}
+
+@keyframes ads-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.lead-popup__overlay {
+  animation: ads-overlay-in 0.3s ease-out both;
+}
+
+.lead-popup {
+  animation: ads-popup-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* react-responsive-modal runs the named keyframes for 450ms (animationDuration) */
+.react-responsive-modal-modal {
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lead-popup__overlay,
+  .lead-popup,
+  .react-responsive-modal-modal,
+  .react-responsive-modal-overlay {
+    animation-duration: 0.01ms !important;
+  }
+}

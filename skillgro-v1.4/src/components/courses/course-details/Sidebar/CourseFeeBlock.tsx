@@ -1,5 +1,6 @@
 import { CourseDataType } from "@/data/inner-data/InnerCourseData";
 import { getPriceLines, formatINR } from "@/utils/coursePricing";
+import EmiBadge from "@/components/common/EmiBadge";
 
 /**
  * "This Course Fee" box shown in every course-details sidebar.
@@ -32,6 +33,7 @@ const CourseFeeBlock = ({ course }: { course: CourseDataType }) => {
             </div>
          )}
          <span style={{ fontSize: "12px", color: "var(--tg-common-color-white)", opacity: 0.9, marginTop: "8px", display: "block" }}>*GST Tax Included</span>
+         <EmiBadge className="course-fee__emi" />
       </div>
    );
 };

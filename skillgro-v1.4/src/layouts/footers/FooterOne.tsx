@@ -8,6 +8,7 @@ import icon_1 from "@/assets/img/others/google-play.svg"
 import icon_2 from "@/assets/img/others/apple-store.svg"
 import bg_img from "@/assets/img/others/h8_footer_shape.svg"
 import BrandLogo from "@/components/common/BrandLogo/BrandLogo"
+import { SHOW_ACCREDITATIONS } from "@/config/accreditation"
 
 // import adshalaaImage from "./adshalaa_certification.png"
 interface StyleType {
@@ -92,7 +93,7 @@ const FooterOne = ({ style, style_2 }: StyleType) => {
                                     <li><Link href="https://www.adshalaa.com/student-registration" style={{ color: "#dbd7d7" }}>Student Registration</Link></li>
                                     <li><Link href="#" style={{ color: "#dbd7d7" }}>Placement Cell </Link></li>
                                     <li><Link href="/contact" style={{ color: "#dbd7d7" }}>Contact Us</Link></li>
-                                    <li><Link href="https://www.adshalaa.com/certification-in-advanced-digital-marketing-and-ai-mumbai-enquiry-now" style={{ color: "#dbd7d7" }}>CADM</Link></li>
+                                    <li><Link href="/digital-marketing-course-in-mumbai-enquiry-now" style={{ color: "#dbd7d7" }}>CADM</Link></li>
                                  </ul>
                               </div>
                            </div>
@@ -107,17 +108,20 @@ const FooterOne = ({ style, style_2 }: StyleType) => {
                                     <Social />
                                  </ul>
                               </div>
-                              <div className="app-download">
-                                 <div>
-                                    <Image
-                                       src="/adshalaa_certification.png"
-                                       alt="Certification"
-                                       width={1200}
-                                       height={800}
-                                       style={{ width: "100%", height: "auto" }}
-                                    />
+                              {/* Accreditation logos: hidden until registrations are complete (see config/accreditation) */}
+                              {SHOW_ACCREDITATIONS && (
+                                 <div className="app-download">
+                                    <div>
+                                       <Image
+                                          src="/adshalaa_certification.png"
+                                          alt="Certification"
+                                          width={1200}
+                                          height={800}
+                                          style={{ width: "100%", height: "auto" }}
+                                       />
+                                    </div>
                                  </div>
-                              </div>
+                              )}
                            </div>
                         </div>
                      </div>

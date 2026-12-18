@@ -1,0 +1,148 @@
+/* Homepage "Explore Our Best Certification Courses": smaller cards. */
+.courses-area--compact {
+  padding: 44px 0 36px;
+}
+
+.courses-area--compact .section__title .sub-title { margin-bottom: 8px; }
+.courses-area--compact .section__title .title { margin-bottom: 6px; }
+
+.courses-area--compact .section__title .title { font-size: 30px; }
+.courses-area--compact .section__title .desc { margin-bottom: 12px; }
+.courses-area--compact .courses__nav .nav-tabs { margin-top: 0; }
+
+.courses-area--compact .section__title {
+  margin-bottom: 16px;
+}
+
+.courses-area--compact .course-card {
+  padding: 12px 12px 16px;
+  border-radius: 12px;
+}
+
+.courses-area--compact .courses__item-thumb {
+  margin-bottom: 12px;
+}
+
+.courses-area--compact .courses__item-thumb img {
+  border-radius: 8px;
+}
+
+.courses-area--compact .course-card .courses__item-content.course-card__content {
+  padding: 0 2px;
+}
+
+.courses-area--compact .courses__item-meta {
+  margin-bottom: 8px;
+}
+
+.courses-area--compact .courses__item-tag a {
+  padding: 3px 10px;
+  font-size: 12px;
+}
+
+.courses-area--compact .course-card__title {
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+.courses-area--compact .course-card__prices {
+  gap: 6px;
+}
+
+.courses-area--compact .course-card__price {
+  min-height: 44px;
+  padding: 5px 8px;
+  border-radius: 8px;
+}
+
+.courses-area--compact .course-card__price-label {
+  font-size: 9.5px;
+}
+
+.courses-area--compact .course-card__price-amount {
+  font-size: 14px;
+}
+
+.courses-area--compact .course-card__bottom {
+  margin-top: 10px;
+}
+
+.courses-area--compact .courses__item-bottom .button a {
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+.courses-area--compact .course-card__gst {
+  font-size: 9px;
+}
+
+@media (max-width: 767px) {
+  .courses-area--compact { padding: 36px 0 28px; }
+  .courses-area--compact .section__title .title { font-size: 22px; }
+}
+
+/* Arrows: shared .ads-arrow look; undo the template's 60px arrow styling */
+.courses-area--compact .tab-pane > .courses__nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.courses-area--compact .courses__nav .ads-arrow {
+  position: static;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #d5ded9;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(22, 53, 42, 0.14);
+  color: #1a3f32;
+  font-size: 14px;
+  line-height: 1;
+  transform: none;
+}
+
+.courses-area--compact .courses__nav .ads-arrow i { transform: none; }
+
+.courses-area--compact .courses__nav .ads-arrow:hover,
+.courses-area--compact .courses__nav .ads-arrow:focus-visible {
+  border-color: #ffc224;
+  background: #ffc224;
+  box-shadow: none;
+}
+
+/* Desktop: arrows sit at the ends of the tab row instead of taking their own row */
+@media (min-width: 992px) {
+  .courses-area--compact .tab-pane { position: relative; }
+  .courses-area--compact .tab-pane > .courses__nav {
+    position: absolute;
+    top: -93px;
+    right: 0;
+    margin: 0;
+  }
+}
+
+/* Phones: keep the whole section within one screen */
+@media (max-width: 575px) {
+  .courses-area--compact .section__title .sub-title,
+  .courses-area--compact .section__title .desc { display: none; }
+  .courses-area--compact .section__title { margin-bottom: 12px; }
+  .courses-area--compact .courses__nav .nav-tabs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .courses-area--compact .courses__nav .nav-tabs::-webkit-scrollbar { display: none; }
+  .courses-area--compact .courses__nav .nav-tabs .nav-link { white-space: nowrap; }
+  .courses-area--compact .tab-pane > .courses__nav { display: none; }
+}
+
+@media (min-width: 576px) and (max-width: 1199px) {
+  .courses-area--compact { padding: 36px 0 28px; }
+  .courses-area--compact .section__title .sub-title { display: none; }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .courses-area--compact .tab-pane > .courses__nav { top: -73px; }
+}

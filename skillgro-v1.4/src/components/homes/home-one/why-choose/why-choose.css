@@ -1,0 +1,179 @@
+/* Why Learners Choose Adsshala (itvedant-style band). Brand: green #1A3F32, gold #E5A52A, yellow #FFC224. */
+
+.wc-section {
+  padding: 48px 0;
+  background: #ffffff;
+}
+
+/* Same width as the career path board */
+.wc-layout {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: 40px;
+  align-items: center;
+}
+
+/* Site heading style: Poppins, navy, 36px */
+.wc-title {
+  margin: 0 0 28px;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.75px;
+  color: var(--tg-heading-color, #161439);
+}
+
+.wc-arrows {
+  display: flex;
+  gap: 16px;
+  padding-bottom: 4px; /* room for the arrow shadow */
+}
+
+/* Items: columns divided by gold dashed lines */
+.wc-slider {
+  width: 100%;
+}
+
+.wc-item {
+  height: auto;
+  padding: 4px 30px 8px;
+  border-left: 1.5px dashed #e5a52a;
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.is-visible .wc-item {
+  animation: wc-rise 0.5s ease-out calc(var(--i) * 0.1s) forwards;
+}
+
+.wc-icon-wrap {
+  width: 100px;
+  height: 100px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  background: #e8f1ec;
+  transition: background 0.2s ease;
+}
+
+.wc-item:hover .wc-icon-wrap {
+  background: #1a3f32;
+}
+
+.wc-icon {
+  width: 56px;
+  height: 56px;
+  overflow: visible;
+}
+
+.wc-icon path,
+.wc-icon rect,
+.wc-icon circle {
+  fill: none;
+  stroke: #1a3f32;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke 0.2s ease;
+}
+
+.wc-icon .wc-gold { stroke: #d4961f; }
+.wc-item:hover .wc-icon path,
+.wc-item:hover .wc-icon rect,
+.wc-item:hover .wc-icon circle { stroke: #ffffff; }
+.wc-item:hover .wc-icon .wc-gold { stroke: #ffc224; }
+
+.is-visible .wc-icon path,
+.is-visible .wc-icon rect,
+.is-visible .wc-icon circle {
+  animation: wc-draw 1.2s ease-out calc(0.2s + var(--i) * 0.1s) forwards;
+}
+
+/* Idle loops, starting after the icon has drawn */
+.wc-loop-bob,
+.wc-loop-coin,
+.wc-loop-dart,
+.wc-loop-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.is-visible .wc-loop-bob { animation: wc-bob 2.4s ease-in-out 1.6s infinite; }
+.is-visible .wc-loop-coin { animation: wc-coin 3s ease-in-out 1.6s infinite; }
+.is-visible .wc-loop-dart { animation: wc-dart 2.6s ease-in-out 1.6s infinite; }
+.is-visible .wc-loop-spark { animation: wc-spark 3.2s ease-in-out 1.6s infinite; }
+
+.is-visible .wc-icon .wc-loop-trace {
+  animation: wc-draw 1.2s ease-out 0.4s forwards, wc-retrace 3.4s ease-in-out 2s infinite;
+}
+
+.is-visible .wc-icon .wc-loop-type {
+  animation: wc-type 3s ease-in-out 1.4s infinite;
+}
+.is-visible .wc-icon .wc-loop-type--2 { animation-delay: 1.7s; }
+.is-visible .wc-icon .wc-loop-type--3 { animation-delay: 2s; }
+
+.wc-item__title {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #161439;
+}
+
+.wc-item__text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--tg-body-color, #6d6c80);
+}
+
+@keyframes wc-draw { to { stroke-dashoffset: 0; } }
+@keyframes wc-rise { to { opacity: 1; transform: none; } }
+@keyframes wc-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes wc-coin { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.2); } }
+@keyframes wc-dart { 0%, 60%, 100% { transform: translate(0, 0); } 75% { transform: translate(3px, -3px); } }
+@keyframes wc-spark { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(0.8) rotate(45deg); } }
+@keyframes wc-retrace { 0%, 15% { stroke-dashoffset: 0; } 45% { stroke-dashoffset: 1; } 75%, 100% { stroke-dashoffset: 0; } }
+@keyframes wc-type { 0% { stroke-dashoffset: 1; } 35%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+
+@media (max-width: 1199px) {
+  .wc-title { font-size: 30px; }
+  .wc-item { padding: 4px 22px 8px; }
+}
+
+@media (max-width: 991px) {
+  .wc-layout { grid-template-columns: 1fr; gap: 18px; }
+  .wc-intro { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .wc-title { margin: 0; }
+}
+
+@media (max-width: 575px) {
+  .wc-title { font-size: 26px; }
+  .wc-icon-wrap { width: 80px; height: 80px; }
+  .wc-icon { width: 46px; height: 46px; }
+  .wc-item { padding: 4px 14px 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wc-item { opacity: 1; transform: none; }
+  .wc-icon path,
+  .wc-icon rect,
+  .wc-icon circle { stroke-dashoffset: 0; }
+  .is-visible .wc-item,
+  .is-visible .wc-icon path,
+  .is-visible .wc-icon rect,
+  .is-visible .wc-icon circle,
+  .is-visible .wc-loop-bob,
+  .is-visible .wc-loop-coin,
+  .is-visible .wc-loop-dart,
+  .is-visible .wc-loop-spark,
+  .is-visible .wc-icon .wc-loop-trace,
+  .is-visible .wc-icon .wc-loop-type { animation: none; }
+}

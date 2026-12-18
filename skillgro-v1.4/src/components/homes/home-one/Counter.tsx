@@ -1,4 +1,5 @@
 import Count from "@/components/common/Count";
+import "./counter-brand.css";
 
 interface DataType {
    id: number;

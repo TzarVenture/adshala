@@ -1,0 +1,132 @@
+/* Hero proof card: sits where the old student-names card was. */
+.hero-proof {
+  position: absolute;
+  /* Sits above the pointing hand, so the finger points at the card. */
+  top: -14px;
+  left: 0;
+  z-index: 3;
+  padding: 16px 20px;
+  border-radius: 10px;
+  background: var(--tg-common-color-white);
+  box-shadow: 6px 6px 0 0 var(--tg-theme-secondary, #FFC224);
+  text-align: left;
+}
+
+.hero-proof__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hero-proof__list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--tg-heading-font-family);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--tg-heading-color, #161439);
+  white-space: nowrap;
+}
+
+.hero-proof__list svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.hero-proof__list circle {
+  fill: var(--tg-theme-primary, #1A3F32);
+}
+
+.hero-proof__list path {
+  fill: none;
+  stroke: var(--tg-theme-secondary, #FFC224);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hero-proof__rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #E4E4EC;
+  font-size: 14px;
+  color: var(--tg-body-color, #6D6C80);
+}
+
+.hero-proof__rating strong {
+  font-family: var(--tg-heading-font-family);
+  font-size: 15px;
+  color: var(--tg-heading-color, #161439);
+}
+
+.hero-proof__stars {
+  display: inline-flex;
+  gap: 2px;
+}
+
+/* Stars pop in one after another, then glint in sequence every few seconds. */
+.hero-proof__stars svg {
+  width: 17px;
+  height: 17px;
+  fill: #FBBC05;
+  transform-origin: 50% 55%;
+  animation:
+    hero-star-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.3s + var(--i) * 0.12s) both,
+    hero-star-glint 4s ease-in-out calc(1.4s + var(--i) * 0.12s) infinite;
+}
+
+.hero-proof__google {
+  width: 18px;
+  height: 18px;
+  margin-left: 2px;
+}
+
+@keyframes hero-star-in {
+  from { transform: scale(0) rotate(-40deg); opacity: 0; }
+  to { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+@keyframes hero-star-glint {
+  0%, 12%, 100% { transform: scale(1); }
+  6% { transform: scale(1.25); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-proof__stars svg {
+    animation: none;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .hero-proof {
+    top: -40px;
+    left: -24px;
+    padding: 12px 16px;
+  }
+
+  .hero-proof__list li {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .hero-proof {
+    top: 0;
+    left: 10px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero-proof {
+    display: none;
+  }
+}

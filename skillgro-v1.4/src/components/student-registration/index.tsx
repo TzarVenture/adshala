@@ -2,6 +2,7 @@
 
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
+import { ACCREDITATIONS, SHOW_ACCREDITATIONS } from "@/config/accreditation";
 import HeaderOne from '@/layouts/headers/HeaderOne';
 import FooterOne from '@/layouts/footers/FooterOne';
 import MultiStepForm from './MultiStepForm';
@@ -80,23 +81,18 @@ function RegistrationFormArea() {
               </ul>
 
               {/* Certificate logos */}
+              {SHOW_ACCREDITATIONS && (
               <div className="reg-cert-section">
                 <p className="reg-cert-label">Accreditations & Licences</p>
                 <div className="reg-cert-grid">
-                  {[
-                    '/certificate1.png',
-                    '/certificate2.png',
-                    '/certificate3.png',
-                    '/certificate4.png',
-                    '/certificate5.png',
-                    '/certificate6.png',
-                  ].map((src, i) => (
-                    <div key={i} className="reg-cert-card">
-                      <img src={src} alt={`Certification ${i + 1}`} />
+                  {ACCREDITATIONS.map(({ src, alt }) => (
+                    <div key={src} className="reg-cert-card">
+                      <img src={src} alt={alt} />
                     </div>
                   ))}
                 </div>
               </div>
+              )}
 
               {/* Trust badge only — no partners */}
               <div className="reg-trust-section">

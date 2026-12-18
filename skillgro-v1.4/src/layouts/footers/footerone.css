@@ -3,3 +3,7 @@
         padding-bottom: 64px;
     }
 }
+/* Brand yellow line along the top edge of the footer. */
+.footer__area {
+  border-top: 5px solid #FFC224;
+}

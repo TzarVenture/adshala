@@ -1,0 +1,398 @@
+/* Homepage course slider with category tabs. Brand: green #1A3F32, gold #E5A52A, yellow #FFC224.
+   Arrow buttons use the shared .ads-arrow style (src/styles/ads-slider-arrows.css). */
+
+/* Dark green with thin grid lines */
+.cs-section {
+  padding: 24px 0 12px;
+  background-color: #1a3f32;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: center top;
+}
+
+.cs-head {
+  margin: 0 auto 12px;
+}
+
+.cs-head .title { font-size: 32px; }
+
+.cs-head .sub-title { margin-bottom: 10px; }
+
+.cs-head .title { color: #ffffff; }
+.cs-head p { margin-top: 6px; color: rgba(255, 255, 255, 0.75); }
+
+/* Tabs: same pattern as the site's course tabs (text links, bar under the active one) */
+.cs-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 6px 34px;
+  flex-wrap: wrap;
+  max-width: 760px;
+  margin: 0 auto 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.cs-tabs button {
+  position: relative;
+  padding: 0 2px 12px;
+  border: 0;
+  background: none;
+  font-family: var(--tg-heading-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.cs-tabs button::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  width: 0;
+  height: 4px;
+  border-radius: 4px 4px 0 0;
+  background: #ffc224;
+  transform: translateX(-50%);
+  transition: width 0.25s ease;
+}
+
+.cs-tabs button:hover,
+.cs-tabs button.is-active { color: #ffffff; }
+
+.cs-tabs button.is-active::after { width: 100%; }
+
+.cs-tabs button:focus-visible {
+  outline: 2px solid #ffc224;
+  outline-offset: 4px;
+}
+
+/* Slider: width capped so cards (and their images) stay the same size on large screens */
+.cs-slider {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.cs-pagination {
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cs-slider .swiper {
+  padding: 2px 12px 12px 2px; /* room for the card hover shadow */
+}
+
+.cs-slider .swiper-slide {
+  height: auto;
+}
+
+.cs-slider > .ads-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  transform: translateY(-50%);
+}
+
+/* Large screens: arrows sit outside the cards */
+.cs-slider > .ads-arrow--prev { left: -64px; }
+.cs-slider > .ads-arrow--next { right: -54px; }
+
+@media (min-width: 1500px) {
+  .cs-slider > .ads-arrow--prev { left: -80px; }
+  .cs-slider > .ads-arrow--next { right: -70px; }
+}
+
+.cs-pagination {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.cs-pagination .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  margin: 0 !important;
+  background: rgba(255, 255, 255, 0.35);
+  opacity: 1;
+}
+
+.cs-pagination .swiper-pagination-bullet-active {
+  width: 22px;
+  border-radius: 4px;
+  background: #ffc224;
+}
+
+/* Card */
+/* Card: the site's course card look (10px corners, grey border, flat offset shadow on hover) */
+.cs-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #b5b5c3;
+  border-radius: 10px;
+  background: #ffffff;
+  transition: all 0.2s ease-out 0s;
+}
+
+.cs-card:hover {
+  filter: drop-shadow(10px 10px 0 #cac9d6);
+}
+
+.cs-card__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0 0 10px;
+  border-bottom: 1px solid #e2e2e2;
+  background: #f8f8fc;
+}
+
+/* Course banner image, inset like the site's course cards */
+.cs-card__thumb {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  margin-bottom: 10px;
+  border-radius: 0;
+  aspect-ratio: 400 / 204;
+}
+
+.cs-card__thumb img,
+.cs-card__thumb svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 'Batches starting soon' badge: solid green on the yellow art, live dot */
+.cs-card__batch {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px 7px 10px;
+  border-radius: 50px;
+  background: #1a3f32;
+  box-shadow: 3px 3px 0 #161439;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+}
+
+.cs-card__batch::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffc224;
+  box-shadow: 0 0 0 0 rgba(255, 194, 36, 0.7);
+  animation: cs-live 1.8s ease-out infinite;
+}
+
+@keyframes cs-live {
+  0% { box-shadow: 0 0 0 0 rgba(255, 194, 36, 0.7); }
+  70%, 100% { box-shadow: 0 0 0 6px rgba(255, 194, 36, 0); }
+}
+
+.cs-card__tools {
+  padding: 0 12px !important;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  width: 100%;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-card__tools li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cs-card__tools img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.cs-card__tools span {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 1.2;
+  color: #4a525c;
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cs-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 12px 16px 12px;
+}
+
+.cs-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+/* Same pill as the site's course card tag */
+.cs-card__badges li {
+  padding: 6px 11px;
+  border-radius: 50px;
+  background: #efeff2;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--tg-heading-color, #161439);
+}
+
+.cs-card__title {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #161439;
+}
+
+.cs-card__title a { color: inherit; }
+.cs-card__title a:hover { color: #1a3f32; text-decoration: underline; }
+
+.cs-card__summary {
+  display: -webkit-box;
+  margin: 0 0 10px;
+  overflow: hidden;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--tg-body-color, #6d6c80);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.cs-card__meta {
+  margin: auto 0 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-card__meta li {
+  display: flex;
+  align-items: baseline;
+  gap: 2px 8px;
+  padding: 5px 0;
+  font-size: 13.5px;
+  color: #3a4350;
+}
+
+.cs-card__meta li + li {
+  border-top: 1px dashed #c9d3ce;
+}
+
+.cs-card__meta i {
+  width: 16px;
+  color: #5c6470;
+  text-align: center;
+}
+
+.cs-card__fee span {
+  font-weight: 600;
+  color: #1a3f32;
+}
+
+.cs-card__fee { flex-wrap: wrap; }
+
+.cs-card__gst {
+  flex-basis: 100%;
+  padding-left: 24px;
+  font-size: 11.5px;
+  color: #8a929c;
+}
+
+.cs-card__fee s {
+  font-size: 12.5px;
+  color: #8a929c;
+}
+
+.cs-card__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding-bottom: 6px; /* room for the button shadow */
+}
+
+/* Site buttons (.btn / .btn-border / .arrow-btn), sized to fit two in a card */
+.cs-card__actions .cs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 8px;
+  font-size: 13.5px;
+}
+
+.cs-card__actions .btn-border.cs-btn {
+  padding: 11px 8px;
+}
+
+/* Arrows do the job on desktop; dots only where arrows are hidden */
+@media (min-width: 992px) {
+  .cs-pagination { display: none; }
+}
+
+@media (max-width: 1399px) {
+  .cs-slider > .ads-arrow--prev { left: -14px; }
+  .cs-slider > .ads-arrow--next { right: -14px; }
+}
+
+@media (min-width: 1320px) and (max-width: 1399px) {
+  .cs-slider > .ads-arrow--prev { left: -54px; }
+  .cs-slider > .ads-arrow--next { right: -44px; }
+}
+
+@media (max-width: 991px) {
+  .cs-section { padding: 40px 0 32px; }
+  .cs-slider > .ads-arrow { display: none; }
+}
+
+@media (max-width: 575px) {
+  .cs-section { padding: 32px 0 26px; }
+  .cs-head { margin-bottom: 10px; }
+  .cs-head .title { font-size: 24px; }
+  .cs-tabs { flex-wrap: nowrap; justify-content: flex-start; gap: 24px; overflow-x: auto; scrollbar-width: none; margin-bottom: 20px; }
+  .cs-tabs::-webkit-scrollbar { display: none; }
+  .cs-tabs button { flex: 0 0 auto; font-size: 15px; }
+  .cs-card__title { font-size: 17px; }
+  .cs-card__actions { gap: 10px; }
+  .cs-card__actions .cs-btn,
+  .cs-card__actions .btn-border.cs-btn { padding: 11px 6px; font-size: 12.5px; }
+  .cs-card__tools { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .cs-card__tools span { font-size: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-card__batch::before { animation: none; }
+}

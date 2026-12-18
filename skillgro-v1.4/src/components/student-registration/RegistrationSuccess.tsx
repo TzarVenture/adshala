@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'next/navigation';
+import { ACCREDITATIONS, SHOW_ACCREDITATIONS } from "@/config/accreditation";
 import Link from 'next/link';
 import adshalaaFooterLogo from '@/assets/img/brand/Adsshala_logo.png';
 import { INSTITUTE } from '@/config/institute';
@@ -455,25 +456,20 @@ export default function RegistrationSuccess({
         </div>
 
         {/* Section: Recognized Certifications */}
+        {SHOW_ACCREDITATIONS && (
         <div style={{ marginBottom: '16px', border: '1px solid #ddd', borderRadius: '5px', overflow: 'hidden' }}>
           <div style={{ background: '#f5f5f5', padding: '6px 10px', fontWeight: 700, fontSize: '11.5px', color: '#1a3f32', borderBottom: '1px solid #ddd' }}>
             ACCREDITATIONS & RECOGNITIONS
           </div>
           <div style={{ padding: '10px', display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: '8px', alignItems: 'center' }}>
-            {[
-              '/certificate1.png',
-              '/certificate2.png',
-              '/certificate3.png',
-              '/certificate4.png',
-              '/certificate5.png',
-              '/certificate6.png',
-            ].map((src, i) => (
+            {ACCREDITATIONS.map(({ src, alt }, i) => (
               <div key={i} style={{ border: '1px solid #eee', padding: '4px', textAlign: 'center', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <img src={src} alt="Accreditation" style={{ maxHeight: '28px', maxWidth: '100%', objectFit: 'contain' }} />
+                <img src={src} alt={alt} style={{ maxHeight: '28px', maxWidth: '100%', objectFit: 'contain' }} />
               </div>
             ))}
           </div>
         </div>
+        )}
 
         <div style={{ marginTop: '40px', textAlign: 'center', fontSize: '10.5px', color: '#888', borderTop: '1px solid #eee', paddingTop: '6px' }}>
           Page 2 of 2 — Adsshala EduTech | www.adshalaa.com | Admissions Desk: info@adshalaa.com
@@ -817,6 +813,7 @@ export default function RegistrationSuccess({
           </div>
 
           {/* Card 2: Accreditations & Licences */}
+          {SHOW_ACCREDITATIONS && (
           <div
             style={{
               background: '#ffffff',
@@ -842,14 +839,7 @@ export default function RegistrationSuccess({
                 gap: '8px'
               }}
             >
-              {[
-                '/certificate1.png',
-                '/certificate2.png',
-                '/certificate3.png',
-                '/certificate4.png',
-                '/certificate5.png',
-                '/certificate6.png',
-              ].map((src, i) => (
+              {ACCREDITATIONS.map(({ src, alt }, i) => (
                 <div
                   key={i}
                   style={{
@@ -866,13 +856,14 @@ export default function RegistrationSuccess({
                 >
                   <img
                     src={src}
-                    alt={`Accreditation ${i + 1}`}
+                    alt={alt}
                     style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                   />
                 </div>
               ))}
             </div>
           </div>
+          )}
 
         </div>
 

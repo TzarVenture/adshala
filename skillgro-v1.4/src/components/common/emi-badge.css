@@ -1,0 +1,57 @@
+.emi-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px 3px 8px;
+  border-radius: 50px;
+  background: var(--tg-theme-secondary, #FFC224);
+  color: var(--tg-theme-primary, #1A3F32);
+  font-family: var(--tg-heading-font-family);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.emi-badge svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+/* Placement next to fees */
+.course-card__emi {
+  align-self: flex-start;
+  margin-top: 10px;
+}
+
+.cs-card__emi {
+  margin: 6px 0 0 24px;
+}
+
+.course-fee__emi {
+  margin-top: 10px;
+}
+
+/* The sidebar fee box colours every span white; keep the badge text green. */
+.courses__cost-wrap .emi-badge {
+  display: inline-flex;
+  margin-bottom: 0;
+  color: var(--tg-theme-primary, #1A3F32);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Hero facts style their label spans grey and block; keep the badge as a pill. */
+.course-hero__facts li .emi-badge {
+  display: inline-flex;
+  margin-top: 2px;
+  font-family: var(--tg-heading-font-family);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tg-theme-primary, #1A3F32);
+}

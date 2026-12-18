@@ -15,30 +15,8 @@
 .ts__container {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 32px;
   position: relative;
-}
-
-/* Fade edges so the scroll looks seamless */
-.ts__container::before,
-.ts__container::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 80px;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.ts__container::before {
-  left: 0;
-  background: linear-gradient(to right, #ffffff, transparent);
-}
-
-.ts__container::after {
-  right: 0;
-  background: linear-gradient(to left, #ffffff, transparent);
 }
 
 /* ── Row wrapper ─────────────────────────────────────────────────────────── */
@@ -64,31 +42,27 @@
   animation: ts-scroll-right 28s linear infinite;
 }
 
-/* ── Individual item pill ────────────────────────────────────────────────── */
+/* ── Individual item: plain logo + name, no card ─────────────────────────── */
 .ts__item {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  background: #ffffff;
-  border: 1px solid #e8ede9;
-  padding: 11px 22px;
-  border-radius: 50px;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
-  color: #1a3f32;
+  gap: 12px;
+  padding: 0 22px;
+  color: var(--tg-heading-color, #161439);
+  font-family: var(--tg-heading-font-family);
   font-weight: 600;
-  font-size: 14px;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
-  cursor: default;
+  font-size: 17px;
   flex-shrink: 0;
 }
 
-.ts__item:hover {
-  box-shadow: 0 6px 18px rgba(26, 63, 50, 0.12);
-  transform: translateY(-2px);
+.ts__item img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
 }
 
 .ts__item i {
-  font-size: 18px;
+  font-size: 34px;
   color: #1a3f32;
 }
 
@@ -120,12 +94,22 @@
   }
 
   .ts__item {
-    font-size: 13px;
-    padding: 9px 16px;
-    gap: 8px;
+    font-size: 15px;
+    padding: 0 16px;
+    gap: 10px;
   }
 
-  .ts__item i {
-    font-size: 16px;
+  .ts__item img {
+    width: 32px;
+    height: 32px;
   }
+
+  .ts__container {
+    gap: 24px;
+  }
+}
+/* Homepage: the sections above and below already add the gap, so this one adds none. */
+.home-one-main > .ts__section {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
 }

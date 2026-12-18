@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Unused images moved out of the app (kept locally, not in git). See _unused-assets/README.md
+/_unused-assets/

@@ -18,6 +18,7 @@ async function appendToSheet(data) {
     data.username,
     data.userphone,
     data.useremail,
+    data.course || '',
   ];
 
   await sheets.spreadsheets.values.append({
@@ -56,6 +57,7 @@ export async function POST(req) {
         name: username,
         email: useremail,
         phone: userphone,
+        course: data.course,
         formType: 'BROCHURE',
         source: 'WEBSITE_BROCHURE',
       }),

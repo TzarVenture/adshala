@@ -1,0 +1,17 @@
+/* Header hides while scrolling down and slides back in on scroll up. */
+#sticky-header.sticky-menu {
+  animation: none;
+  transition: transform 0.3s ease;
+  will-change: transform;
+}
+
+#sticky-header.sticky-menu--hidden {
+  transform: translateY(-100%);
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sticky-header.sticky-menu {
+    transition: none;
+  }
+}

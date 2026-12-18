@@ -1,25 +1,30 @@
 "use client";
 import React from "react";
 import { Modal } from "react-responsive-modal";
+import "@/styles/popup-motion.css";
 import ReactPlayer from "react-player";
 import { EnquiryFormContainer } from "@/components/homes/home-one/EnquiryForm";
 interface VideoPopupProps {
   isOpen: boolean;
   onClose: () => void;
   videoId: string;
+  /** Which button opened the form, saved with the lead. */
+  source?: string;
 }
 
 const VideoPopup: React.FC<VideoPopupProps> = ({
   isOpen,
   onClose,
   videoId,
+  source = "Enquire popup",
 }) => {
   return (
     <Modal
       open={isOpen}
       onClose={onClose}
       center
-      classNames={{ modal: "video-modal" }}
+      animationDuration={450}
+      classNames={{ modal: "video-modal", modalAnimationIn: "ads-popup-in", modalAnimationOut: "ads-popup-out" }}
       styles={{
         modal: {
           padding: "0px",
@@ -37,7 +42,7 @@ const VideoPopup: React.FC<VideoPopupProps> = ({
         },
       }}
     >
-      <EnquiryFormContainer />
+      <EnquiryFormContainer source={source} />
     </Modal>
   );
 };

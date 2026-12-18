@@ -34,16 +34,19 @@ const menu_data: MenuItem[] = [
         course_sub_menu: [
             {
                 menu_details: [
-                    { link: "/course-details/marketplace-specialist-program-in-mumbai", title: "Marketplace Certification" },
-                    { link: "/course-details/advanced-seo-certification-in-mumbai", title: "SEO Certification", badge_class: "tg-badge-two", badge: "New" },
-                    { link: "/course-details/mastery-in-social-media-management-in-mumbai", title: "Social Media Management" },
+                    { link: "/course-details/java-full-stack-developer-course-in-mumbai", title: "Java Full Stack", badge_class: "tg-badge", badge: "Hot" },
+                    { link: "/course-details/flutter-app-development-course-in-mumbai", title: "Flutter App Development", badge_class: "tg-badge", badge: "Hot" },
+                    { link: "/course-details/data-science-ai-ml-course-in-mumbai", title: "Data Science & AI/ML", badge_class: "tg-badge", badge: "Hot" },
+                    { link: "/course-details/digital-marketing-course-in-mumbai", title: "Digital Marketing", badge_class: "tg-badge", badge: "Hot" },
+                    { link: "/course-details/wordpress-shopify-web-development-course-in-mumbai", title: "WordPress & Shopify" },
                 ]
             },
             {
                 menu_details: [
-                    { link: "/course-details/certification-in-advanced-digital-marketing-and-ai-mumbai", title: "Digital Marketing", badge_class: "tg-badge", badge: "Hot"  },
-                    { link: "/course-details/certification-in-advanced-graphic-design-and-ai-mumbai", title: "Graphic Designing" },
-                    { link: "/course-details/certification-in-web-development-in-mumbai", title: "Web Development"},
+                    { link: "/course-details/seo-course-in-mumbai", title: "Advanced SEO" },
+                    { link: "/course-details/marketplace-management-course-in-mumbai", title: "Marketplace Management" },
+                    { link: "/course-details/graphic-design-course-in-mumbai", title: "Graphic Design" },
+                    { link: "/course-details/social-media-marketing-course-in-mumbai", title: "Social Media Management" },
                 ]
             },
         ],

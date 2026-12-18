@@ -1,0 +1,65 @@
+/* 1:1 mentor band: the site's original newsletter layout (.newsletter__area), slimmed down.
+   The photo sits on the bottom edge; the band's height comes from the photo. */
+
+/* Same content width as the career path board (1240px + container padding) */
+.mb-area > .container { max-width: 1264px; }
+
+/* Smaller photo and shapes -> slimmer band */
+.mb-area .newsletter__img-wrap img:nth-child(1) {
+  width: 230px;
+  height: auto;
+}
+
+.mb-area .newsletter__img-wrap img:nth-child(2) {
+  width: 316px;
+  height: auto;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.mb-area .newsletter__img-wrap img:nth-child(3) {
+  width: 62px;
+  height: auto;
+  right: 18%;
+  top: 14%;
+}
+
+.mb-content .title {
+  margin-bottom: 18px;
+}
+
+/* Line and button side by side, like the original title + form row */
+.mb-row {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.mb-row .mb-text {
+  max-width: 440px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.mb-row .mb-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 30px;
+}
+
+/* Curvy line runs from the top edge to the bottom edge */
+.mb-area .newsletter__shape img {
+  top: 0;
+  bottom: 0;
+  width: auto;
+  height: 100%;
+}
+
+@media (max-width: 991.98px) {
+  .mb-row { flex-direction: column; gap: 20px; }
+  .mb-row .mb-text { margin: 0 auto; text-align: center; }
+}

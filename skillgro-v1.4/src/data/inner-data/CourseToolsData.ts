@@ -8,6 +8,8 @@
 export interface ToolItem {
   name: string;
   icon: string; // Font Awesome class e.g. "fab fa-google"
+  /** Optional brand logo in /public/images/tools; shown instead of the icon. */
+  logo?: string;
 }
 
 export interface CourseTool {
@@ -165,32 +167,44 @@ export const COURSE_TOOLS: Record<string, CourseTool> = {
 // ── Home Page Tools (comprehensive showcase of all technologies) ───────────
 export const HOME_PAGE_TOOLS: CourseTool = {
   row1: [
-    { name: "Google Ads",      icon: "fab fa-google" },
-    { name: "Facebook Ads",    icon: "fab fa-facebook-square" },
-    { name: "Instagram",       icon: "fab fa-instagram" },
-    { name: "YouTube",         icon: "fab fa-youtube" },
-    { name: "WordPress",       icon: "fab fa-wordpress" },
-    { name: "Shopify",         icon: "fab fa-shopify" },
-    { name: "ChatGPT AI",      icon: "fas fa-robot" },
-    { name: "Photoshop",       icon: "fas fa-image" },
-    { name: "Figma",           icon: "fab fa-figma" },
-    { name: "HTML5",           icon: "fab fa-html5" },
-    { name: "Amazon Seller",   icon: "fab fa-amazon" },
-    { name: "SEMrush",         icon: "fas fa-chart-bar" },
+    { name: "Google Ads", icon: "", logo: "/images/tools/googleads.svg" },
+    { name: "Meta Ads", icon: "", logo: "/images/tools/meta.svg" },
+    { name: "Instagram", icon: "", logo: "/images/tools/instagram.svg" },
+    { name: "YouTube", icon: "", logo: "/images/tools/youtube.svg" },
+    { name: "Google Analytics", icon: "", logo: "/images/tools/googleanalytics.svg" },
+    { name: "Semrush", icon: "", logo: "/images/tools/semrush.svg" },
+    { name: "Ahrefs", icon: "", logo: "/images/tools/ahrefs.svg" },
+    { name: "ChatGPT", icon: "", logo: "/images/tools/openai.svg" },
+    { name: "Gemini", icon: "", logo: "/images/tools/googlegemini.svg" },
+    { name: "Canva", icon: "", logo: "/images/tools/canva.webp" },
+    { name: "Photoshop", icon: "", logo: "/images/tools/adobe-photoshop.svg" },
+    { name: "Illustrator", icon: "", logo: "/images/tools/adobe-illustrator.svg" },
+    { name: "Figma", icon: "", logo: "/images/tools/figma.svg" },
+    { name: "Midjourney", icon: "", logo: "/images/tools/midjourney.webp" },
+    { name: "LinkedIn", icon: "", logo: "/images/tools/linkedin.webp" },
+    { name: "Amazon Seller", icon: "", logo: "/images/tools/amazon-smile.webp" },
+    { name: "Flipkart", icon: "", logo: "/images/tools/flipkart.webp" },
+    { name: "Meesho", icon: "", logo: "/images/tools/meesho.webp" },
   ],
   row2: [
-    { name: "Google Analytics", icon: "fas fa-chart-line" },
-    { name: "LinkedIn",         icon: "fab fa-linkedin" },
-    { name: "Canva",            icon: "fas fa-palette" },
-    { name: "Illustrator",     icon: "fas fa-pen-nib" },
-    { name: "CSS3",            icon: "fab fa-css3-alt" },
-    { name: "JavaScript",      icon: "fab fa-js" },
-    { name: "Ahrefs",          icon: "fas fa-search-plus" },
-    { name: "Midjourney",      icon: "fas fa-magic" },
-    { name: "WhatsApp",        icon: "fab fa-whatsapp" },
-    { name: "Mailchimp",       icon: "fab fa-mailchimp" },
-    { name: "GitHub",          icon: "fab fa-github" },
-    { name: "HubSpot",         icon: "fas fa-bullseye" },
+    { name: "WordPress", icon: "", logo: "/images/tools/wordpress.svg" },
+    { name: "Elementor", icon: "", logo: "/images/tools/elementor.svg" },
+    { name: "WooCommerce", icon: "", logo: "/images/tools/woocommerce.svg" },
+    { name: "Shopify", icon: "", logo: "/images/tools/shopify.svg" },
+    { name: "HTML5", icon: "", logo: "/images/tools/html5.svg" },
+    { name: "CSS", icon: "", logo: "/images/tools/css.svg" },
+    { name: "JavaScript", icon: "", logo: "/images/tools/javascript.svg" },
+    { name: "React", icon: "", logo: "/images/tools/react.svg" },
+    { name: "Java", icon: "", logo: "/images/tools/java.svg" },
+    { name: "Spring Boot", icon: "", logo: "/images/tools/springboot.svg" },
+    { name: "MySQL", icon: "", logo: "/images/tools/mysql.svg" },
+    { name: "Python", icon: "", logo: "/images/tools/python.svg" },
+    { name: "TensorFlow", icon: "", logo: "/images/tools/tensorflow.svg" },
+    { name: "Flutter", icon: "", logo: "/images/tools/flutter.svg" },
+    { name: "Firebase", icon: "", logo: "/images/tools/firebase.svg" },
+    { name: "GitHub", icon: "", logo: "/images/tools/github.svg" },
+    { name: "Mailchimp", icon: "", logo: "/images/tools/mailchimp.svg" },
+    { name: "WhatsApp", icon: "", logo: "/images/tools/whatsapp.svg" },
   ],
 };
 

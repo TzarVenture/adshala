@@ -1,184 +1,89 @@
 "use client"
-import { useState, useEffect } from "react"
-import { useForm } from "react-hook-form"
-import BtnArrow from "@/svg/BtnArrow"
-
-type FormData = {
-  username: string;
-  userphone: string;
-  useremail: string;
-}
+import { useState } from "react"
+import LeadPopupShell from "@/components/common/popups/LeadPopupShell"
+import LeadForm, { type LeadFormData } from "@/components/common/popups/LeadForm"
+import { markLeadSubmitted } from "@/components/common/popups/leadState"
+import { findBrochureCourse, GENERAL_BROCHURE, type BrochureCourse } from "@/data/brochure-courses"
 
 interface BrochurePopupProps {
   isOpen: boolean
   onClose: () => void
+  /** Preselects this course in the dropdown (must match a title in brochure-courses). */
+  defaultCourse?: string
 }
 
-const BrochurePopupInner = ({ onClose }: { onClose: () => void }) => {
-  const { register, handleSubmit, reset, formState: { errors } } = useForm<FormData>({
-    mode: "onChange",
-    defaultValues: { username: '', userphone: '', useremail: '' }
-  })
-  const [submitted, setSubmitted] = useState(false)
+const IMAGE = { src: "/images/popups/brochure-popup.webp", alt: "Adsshala trending courses: Data Science, Full Stack and App Development", width: 800, height: 1000 }
 
-  const onSubmit = async (data: FormData) => {
-    console.log("Brochure Data", data)
+function startDownload(course: BrochureCourse) {
+  const link = document.createElement("a")
+  link.href = course.pdf
+  link.download = course.downloadName
+  document.body.appendChild(link)
+  link.click()
+  link.remove()
+}
+
+const BrochurePopupInner = ({ onClose, defaultCourse }: { onClose: () => void; defaultCourse?: string }) => {
+  const [submitting, setSubmitting] = useState(false)
+  const [downloaded, setDownloaded] = useState<BrochureCourse | null>(null)
+
+  const onSubmit = async (data: LeadFormData) => {
+    setSubmitting(true)
     try {
-      const response = await fetch('/api/brochure', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+      const response = await fetch("/api/brochure", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: data.name.trim(),
+          userphone: data.phone,
+          useremail: data.email.trim(),
+          course: data.course,
+        }),
       })
-      if (!response.ok) {
-        console.log("brochure data saved")
-      }
+      if (response.ok) markLeadSubmitted()
     } catch (err) {
-      console.log(err)
+      console.error("[Brochure] submit failed", err)
     }
-    // Trigger PDF download
-    const link = document.createElement("a")
-    link.href = "/Adshalaa-Brochure.pdf"
-    link.download = "Adsshala-Brochure.pdf"
-    link.click()
-    setSubmitted(true)
-  }
-
-  const handleClose = () => {
-    onClose()
-    // reset after close animation
-    setTimeout(() => { reset(); setSubmitted(false) }, 300)
+    // The visitor gets the brochure even if saving the lead failed.
+    const course = findBrochureCourse(data.course) ?? { title: data.course, pdf: GENERAL_BROCHURE, downloadName: "Adsshala-Brochure.pdf" }
+    startDownload(course)
+    setDownloaded(course)
+    setSubmitting(false)
   }
 
   return (
-    <>
-      {/* Overlay */}
-      <div
-        onClick={handleClose}
-        style={{
-          position: "fixed", inset: 0,
-          background: "rgba(0,0,0,0.55)",
-          zIndex: 9998, cursor: "pointer"
-        }}
-      />
-
-      {/* Modal */}
-      <div style={{
-        position: "fixed", top: "50%", left: "50%",
-        transform: "translate(-50%, -50%)",
-        background: "#fff", borderRadius: "16px",
-        padding: "40px 36px", width: "90%", maxWidth: "460px",
-        zIndex: 9999, boxShadow: "0 20px 60px rgba(0,0,0,0.2)"
-      }}>
-
-        {/* Close button */}
-        <button
-          onClick={handleClose}
-          style={{
-            position: "absolute", top: "16px", right: "16px",
-            background: "none", border: "none", fontSize: "20px",
-            cursor: "pointer", color: "#999", lineHeight: 1
-          }}
-        >
-          ✕
-        </button>
-
-        {submitted ? (
-          <div style={{ textAlign: "center", padding: "20px 0" }}>
-            <div style={{ fontSize: "48px", marginBottom: "16px" }}>📄</div>
-            <h3 style={{ marginBottom: "8px", color: "#161439" }}>
-              Your download has started!
-            </h3>
-            <p style={{ color: "#666", marginBottom: "24px" }}>
-              Didn't start? <a href="/Adshalaa-Brochure.pdf" download="Adsshala-Brochure.pdf" style={{ color: "#4263eb" }}>Click here</a>
-            </p>
-            <button onClick={handleClose} className="btn btn-two arrow-btn">
-              Close <BtnArrow />
-            </button>
-          </div>
-        ) : (
-          <>
-            <h3 style={{ marginBottom: "6px", color: "#161439", fontSize: "22px" }}>
-              Download Our Brochure
-            </h3>
-            <p style={{ color: "#666", marginBottom: "28px", fontSize: "14px" }}>
-              Get detailed course info, fees &amp; placement stats — free.
-            </p>
-
-            <form onSubmit={handleSubmit(onSubmit)}>
-              <div className="form-grp" style={{ marginBottom: "16px" }}>
-                <input
-                  type="text"
-                  placeholder="Your Full Name *"
-                  {...register('username', {
-                    required: 'Name is required',
-                    validate: (value) => {
-                      if (!value) return undefined;
-                      if (value.trim().length < 2) return 'Name must be at least 2 characters';
-                      if (!/^[a-zA-Z\s]+$/.test(value)) return 'Name should contain only alphabets';
-                      return undefined;
-                    }
-                  })}
-                  onInput={(e) => {
-                    e.currentTarget.value = e.currentTarget.value.replace(/[^a-zA-Z\s]/g, '');
-                  }}
-                  style={{ width: "100%", padding: "7px", borderRadius: "16px", border: "0.5px solid black" }}
-                />
-                {errors.username && <p className="text-danger mt-1 mb-0" style={{ fontSize: "12px", textAlign: "left" }}>{errors.username.message}</p>}
-              </div>
-              <div className="form-grp" style={{ marginBottom: "16px" }}>
-                <input
-                  type="tel"
-                  placeholder="Your Phone Number *"
-                  maxLength={10}
-                  {...register('userphone', {
-                    required: 'Phone is required',
-                    validate: (value) => {
-                      if (!value) return undefined;
-                      if (!/^[0-9]{10}$/.test(value)) return 'Phone number must be exactly 10 digits';
-                      return undefined;
-                    }
-                  })}
-                  onInput={(e) => {
-                    e.currentTarget.value = e.currentTarget.value.replace(/[^0-9]/g, '');
-                  }}
-                  style={{ width: "100%", padding: "7px", borderRadius: "16px", border: "0.5px solid black" }}
-                />
-                {errors.userphone && <p className="text-danger mt-1 mb-0" style={{ fontSize: "12px", textAlign: "left" }}>{errors.userphone.message}</p>}
-              </div>
-              <div className="form-grp" style={{ marginBottom: "24px" }}>
-                <input
-                  type="email"
-                  placeholder="Your Email Address *"
-                  {...register('useremail', {
-                    required: 'Email is required',
-                    validate: (value) => {
-                      if (!value) return undefined;
-                      if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(value)) return 'Invalid email address';
-                      return undefined;
-                    }
-                  })}
-                  style={{ width: "100%", padding: "7px", borderRadius: "16px", border: "0.5px solid black" }}
-                />
-                {errors.useremail && <p className="text-danger mt-1 mb-0" style={{ fontSize: "12px", textAlign: "left" }}>{errors.useremail.message}</p>}
-              </div>
-              <button
-                type="submit"
-                className="btn btn-two arrow-btn"
-                style={{ width: "100%" }}
-              >
-                Download Brochure <BtnArrow />
-              </button>
-            </form>
-          </>
-        )}
-      </div>
-    </>
+    <LeadPopupShell onClose={onClose} image={IMAGE} titleId="brochure-popup-title">
+      {downloaded ? (
+        <div className="lead-popup__done">
+          <span className="lead-popup__done-icon"><i className="fas fa-check" aria-hidden="true"></i></span>
+          <h3 id="brochure-popup-title" className="lead-popup__title">Your download has started</h3>
+          <p className="lead-popup__text">
+            {downloaded.title} brochure. Didn&apos;t start?{" "}
+            <a href={downloaded.pdf} download={downloaded.downloadName}>Download it here</a>.
+          </p>
+          <button type="button" onClick={onClose} className="btn btn-two">Close</button>
+        </div>
+      ) : (
+        <>
+          <p className="lead-popup__eyebrow">Free brochure</p>
+          <h3 id="brochure-popup-title" className="lead-popup__title">Download Brochure</h3>
+          <p className="lead-popup__text">Curriculum, duration and career outcomes.</p>
+          <LeadForm
+            idPrefix="brochure"
+            defaultCourse={defaultCourse && findBrochureCourse(defaultCourse) ? defaultCourse : undefined}
+            submitLabel="Download Brochure"
+            submitting={submitting}
+            onSubmit={onSubmit}
+          />
+        </>
+      )}
+    </LeadPopupShell>
   )
 }
 
-const BrochurePopup = ({ isOpen, onClose }: BrochurePopupProps) => {
-  if (!isOpen) return null;
-  return <BrochurePopupInner onClose={onClose} />;
+const BrochurePopup = ({ isOpen, onClose, defaultCourse }: BrochurePopupProps) => {
+  if (!isOpen) return null
+  return <BrochurePopupInner onClose={onClose} defaultCourse={defaultCourse} />
 }
 
 export default BrochurePopup

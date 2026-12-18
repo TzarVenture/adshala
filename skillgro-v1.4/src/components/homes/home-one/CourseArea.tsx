@@ -5,6 +5,8 @@ import { Autoplay, Navigation } from 'swiper/modules';
 import CourseCard from "@/components/courses/CourseCard";
 import course_data from "@/data/home-data/CourseData";
 
+import "@/styles/ads-slider-arrows.css";
+import "./course-area-compact.css";
 import bg_img from '@//assets/img/bg/courses_bg.jpg';
 
 const tab_title: string[] = ["All Courses", "Design", "Marketing", "Development"];
@@ -49,9 +51,19 @@ const setting = {
 
 interface StyleType {
   style?: boolean;
+  /** Smaller cards, five per row on wide screens (homepage). */
+  compact?: boolean;
 }
 
-const CourseArea = ({ style }: StyleType) => {
+const compactBreakpoints = {
+  1200: { slidesPerView: 5, spaceBetween: 20 },
+  992: { slidesPerView: 4, spaceBetween: 20 },
+  768: { slidesPerView: 3, spaceBetween: 18 },
+  576: { slidesPerView: 2.4, spaceBetween: 16 },
+  0: { slidesPerView: 1.6, spaceBetween: 12 },
+};
+
+const CourseArea = ({ style, compact }: StyleType) => {
 
   const [activeTab, setActiveTab] = useState(0);
 
@@ -60,7 +72,7 @@ const CourseArea = ({ style }: StyleType) => {
   };
 
   return (
-    <section className={`courses-area ${style ? "section-py-120" : "section-pt-120 section-pb-90"}`} style={{ backgroundImage: `url(${bg_img.src})` }}>
+    <section className={`courses-area ${compact ? "courses-area--compact" : style ? "section-py-120" : "section-pt-120 section-pb-90"}`} style={{ backgroundImage: `url(${bg_img.src})` }}>
       <div className="container">
         <div className="section__title-wrap">
           <div className="row justify-content-center">
@@ -91,7 +103,7 @@ const CourseArea = ({ style }: StyleType) => {
             );
             return (
               <div className="tab-pane fade show active">
-                <Swiper {...setting} modules={[Autoplay, Navigation]} className="swiper courses-swiper-active">
+                <Swiper {...setting} {...(compact ? { breakpoints: compactBreakpoints } : {})} modules={[Autoplay, Navigation]} className="swiper courses-swiper-active">
                   {filtered?.map((item) => (
                     <SwiperSlide key={item.id} className="swiper-slide" style={{ height: "auto", display: "flex" }}>
                       <CourseCard
@@ -108,8 +120,8 @@ const CourseArea = ({ style }: StyleType) => {
                 </Swiper>
                 {!style &&
                   <div className="courses__nav">
-                    <div className="courses-button-prev"><i className="flaticon-arrow-right"></i></div>
-                    <div className="courses-button-next"><i className="flaticon-arrow-right"></i></div>
+                    <button type="button" className="ads-arrow ads-arrow--prev courses-button-prev" aria-label="Previous courses"><i className="fas fa-chevron-left" aria-hidden="true"></i></button>
+                    <button type="button" className="ads-arrow ads-arrow--next courses-button-next" aria-label="Next courses"><i className="fas fa-chevron-right" aria-hidden="true"></i></button>
                   </div>
                 }
               </div>
