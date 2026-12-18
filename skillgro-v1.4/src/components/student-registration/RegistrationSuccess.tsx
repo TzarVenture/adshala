@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { SHOW_ACCREDITATIONS } from "@/config/accreditation";
+import { ACCREDITATIONS, SHOW_ACCREDITATIONS } from "@/config/accreditation";
 import Link from 'next/link';
 import adshalaaFooterLogo from '@/assets/img/brand/Adsshala_logo.png';
 import { INSTITUTE } from '@/config/institute';
@@ -462,16 +462,9 @@ export default function RegistrationSuccess({
             ACCREDITATIONS & RECOGNITIONS
           </div>
           <div style={{ padding: '10px', display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: '8px', alignItems: 'center' }}>
-            {[
-              '/certificate1.png',
-              '/certificate2.png',
-              '/certificate3.png',
-              '/certificate4.png',
-              '/certificate5.png',
-              '/certificate6.png',
-            ].map((src, i) => (
+            {ACCREDITATIONS.map(({ src, alt }, i) => (
               <div key={i} style={{ border: '1px solid #eee', padding: '4px', textAlign: 'center', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <img src={src} alt="Accreditation" style={{ maxHeight: '28px', maxWidth: '100%', objectFit: 'contain' }} />
+                <img src={src} alt={alt} style={{ maxHeight: '28px', maxWidth: '100%', objectFit: 'contain' }} />
               </div>
             ))}
           </div>
@@ -846,14 +839,7 @@ export default function RegistrationSuccess({
                 gap: '8px'
               }}
             >
-              {[
-                '/certificate1.png',
-                '/certificate2.png',
-                '/certificate3.png',
-                '/certificate4.png',
-                '/certificate5.png',
-                '/certificate6.png',
-              ].map((src, i) => (
+              {ACCREDITATIONS.map(({ src, alt }, i) => (
                 <div
                   key={i}
                   style={{
@@ -870,7 +856,7 @@ export default function RegistrationSuccess({
                 >
                   <img
                     src={src}
-                    alt={`Accreditation ${i + 1}`}
+                    alt={alt}
                     style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                   />
                 </div>

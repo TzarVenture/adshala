@@ -19,7 +19,7 @@ import WhyChoose from "./why-choose/WhyChoose"
 import CareerPath from "./career-path/CareerPath"
 import { useEffect } from "react"
 import "./home-spacing.css"
-// import { ChristmasSnow } from "@/components/common/Christmas/Christmas"
+import { ChristmasSnow } from "@/components/common/Christmas/Christmas"
 
 const HomeOne = () => {
    useEffect(() => {
@@ -33,7 +33,7 @@ const HomeOne = () => {
    return (
       <>
          <HeaderOne />
-         {/* <ChristmasSnow /> paused for now */}
+         <ChristmasSnow />
          <main className="main-area fix home-one-main">
             <Banner />
             <PlacementSlider />

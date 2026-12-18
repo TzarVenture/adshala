@@ -24,9 +24,11 @@
   transform: rotate(-180deg);
 }
 
+/* Keep the icon colour: the theme's global button:hover turns text yellow, which hid it on the yellow arrows */
 .ads-arrow:hover,
 .ads-arrow:focus-visible {
   box-shadow: none;
+  color: var(--tg-common-color-white, #fff);
 }
 
 /* Yellow variant for dark sections: the site's btn-two colours */
@@ -39,6 +41,7 @@
 .ads-arrow--yellow:hover,
 .ads-arrow--yellow:focus-visible {
   box-shadow: none;
+  color: var(--tg-common-color-black-3, #000);
 }
 
 .ads-arrow.swiper-button-disabled,

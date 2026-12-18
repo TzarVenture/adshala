@@ -57,3 +57,10 @@
     zoom: 0.78;
   }
 }
+
+/* Hero: keep the text column no taller than the photo, so the photo always meets the hero's bottom edge */
+@media (min-width: 992px) {
+   .banner-area .banner__content {
+      margin-bottom: 20px;
+   }
+}

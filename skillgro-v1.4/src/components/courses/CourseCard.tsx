@@ -2,6 +2,7 @@ import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
 import { getPriceLines, formatINR, PricedCourse } from "@/utils/coursePricing";
 import "./CourseCard.css";
+import EmiBadge from "@/components/common/EmiBadge";
 
 export interface CourseCardProps extends PricedCourse {
   sku?: string;
@@ -43,6 +44,7 @@ const CourseCard = ({ sku, title, category, thumb, ...pricing }: CourseCardProps
             </div>
           ))}
         </div>
+        <EmiBadge className="course-card__emi" />
 
         <div className="courses__item-bottom course-card__bottom">
           <div className="button">

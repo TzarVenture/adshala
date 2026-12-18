@@ -43,3 +43,40 @@
       gap: 10px;
    }
 }
+
+/* Sits in the hero button row: under the button by default, beside it on wide screens */
+.banner__btn-wrap:has(.hero-certs) {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   column-gap: 28px;
+}
+
+.banner__btn-wrap .hero-certs {
+   flex: 1 1 100%;
+}
+
+@media (min-width: 1200px) {
+   .banner__btn-wrap:has(.hero-certs) {
+      flex-wrap: nowrap;
+      column-gap: 24px;
+   }
+   /* One row of six that fills the width left beside the button */
+   .banner__btn-wrap .hero-certs {
+      flex: 1 1 0;
+      min-width: 0;
+      margin-top: 0;
+   }
+   .banner__btn-wrap .hero-certs__label {
+      margin-bottom: 6px;
+      font-size: 13px;
+   }
+   .banner__btn-wrap .hero-certs__list {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 6px;
+   }
+   .banner__btn-wrap .hero-certs__item {
+      padding: 4px;
+      border-radius: 8px;
+   }
+}

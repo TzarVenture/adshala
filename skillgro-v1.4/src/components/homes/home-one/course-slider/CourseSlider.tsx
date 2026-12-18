@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, A11y } from "swiper/modules";
+import CardScene from "./CardScenes";
 import BrochurePopup from "@/components/common/BrochurePopup";
+import EmiBadge from "@/components/common/EmiBadge";
 import EnquiryLeadPopup from "@/components/common/popups/EnquiryLeadPopup";
 import { COURSE_CATALOG, formatINR, type CatalogCourse, type CourseCategory } from "@/data/course-catalog";
 import BtnArrow from "@/svg/BtnArrow";
@@ -14,10 +15,10 @@ import "./course-slider.css";
 
 const TABS: { label: string; categories: CourseCategory[] | null }[] = [
   { label: "All Courses", categories: null },
-  { label: "Marketing", categories: ["Digital Marketing"] },
-  { label: "Design", categories: ["Design"] },
   { label: "Development", categories: ["Web Development", "App Development"] },
   { label: "Data Science", categories: ["Data Science & AI"] },
+  { label: "Marketing", categories: ["Digital Marketing"] },
+  { label: "Design", categories: ["Design"] },
 ];
 
 function feeText(fees: CatalogCourse["fees"]): string | null {
@@ -37,7 +38,7 @@ function CourseCardItem({ course, onBrochure, onEnquire }: {
     <article className="cs-card">
       <div className="cs-card__panel">
         <div className="cs-card__thumb">
-          <Image src={course.image} alt={course.title} sizes="(min-width: 992px) 400px, (min-width: 768px) 45vw, 85vw" />
+          <CardScene art={course.art} />
           <span className="cs-card__batch">Batches starting soon</span>
         </div>
         <ul className="cs-card__tools" aria-label="Tools covered">
@@ -70,6 +71,7 @@ function CourseCardItem({ course, onBrochure, onEnquire }: {
               <span>{fee}</span>
               {course.fees.original !== undefined && <s>{formatINR(course.fees.original)}</s>}
               <small className="cs-card__gst">*GST Tax Included</small>
+              <EmiBadge className="cs-card__emi" />
             </li>
           )}
         </ul>

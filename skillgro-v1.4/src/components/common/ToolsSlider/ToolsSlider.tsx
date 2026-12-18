@@ -31,7 +31,7 @@ export default function ToolsSlider({
             {row1Items.map((item, idx) => (
               <div className="ts__item" key={`r1-${idx}`}>
                 {item.logo
-                  ? <img src={item.logo} alt="" width={22} height={22} loading="lazy" />
+                  ? <img src={item.logo} alt="" width={40} height={40} />
                   : <i className={item.icon}></i>}
                 <span>{item.name}</span>
               </div>
@@ -45,7 +45,7 @@ export default function ToolsSlider({
             {row2Items.map((item, idx) => (
               <div className="ts__item" key={`r2-${idx}`}>
                 {item.logo
-                  ? <img src={item.logo} alt="" width={22} height={22} loading="lazy" />
+                  ? <img src={item.logo} alt="" width={40} height={40} />
                   : <i className={item.icon}></i>}
                 <span>{item.name}</span>
               </div>

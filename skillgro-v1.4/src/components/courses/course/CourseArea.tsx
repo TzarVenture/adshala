@@ -9,6 +9,7 @@ import CourseTop from './CourseTop';
 import UseCourses from '@/hooks/UseCourses';
 import CourseCard from '../CourseCard';
 import { getPriceLines, formatINR } from '@/utils/coursePricing';
+import EmiBadge from '@/components/common/EmiBadge';
 
 const CourseArea = () => {
 
@@ -142,6 +143,7 @@ const CourseArea = () => {
                                              </div>
                                           ))}
                                        </div>
+                                       <EmiBadge className="course-card__emi" />
                                        <div className="courses__item-bottom">
                                           <div className="button">
                                              <Link href={`/course-details/${item?.sku}`}>

@@ -7,6 +7,7 @@ import React, { useState } from "react";
 import MobileSidebar from "./menu/MobileSidebar";
 import InjectableSvg from "@/hooks/InjectableSvg";
 import useSticky from "@/hooks/useSticky";
+import "./header-scroll.css";
 import dynamic from "next/dynamic";
 import EnquiryPopup from "@/modals/EnquiryPopup"
 import { useRouter } from "next/navigation";
@@ -40,18 +41,19 @@ const HeaderOne = () => {
     setSelectedOption(option);
   };
 
-  const { sticky } = useSticky();
+  const { sticky, hidden } = useSticky();
   const [isActive, setIsActive] = useState<boolean>(false);
 
   return (
     <>
       <header>
         <HeaderTopOne />
-        <div id="header-fixed-height"></div>
+        {/* Holds the header's space while it is fixed, so the page doesn't jump. */}
+        <div id="header-fixed-height" className={sticky ? "active-height" : ""}></div>
         <div
           id="sticky-header"
-          className={`tg-header__area ${sticky ? "sticky-menu" : ""}`}
-          style={{ position: "relative" }}
+          className={`tg-header__area ${sticky ? "sticky-menu" : ""} ${sticky && hidden ? "sticky-menu--hidden" : ""}`}
+          style={sticky ? undefined : { position: "relative" }}
         >
           
           <div className="container custom-container">

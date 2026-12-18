@@ -195,7 +195,7 @@ export const HOME_PAGE_TOOLS: CourseTool = {
     { name: "CSS", icon: "", logo: "/images/tools/css.svg" },
     { name: "JavaScript", icon: "", logo: "/images/tools/javascript.svg" },
     { name: "React", icon: "", logo: "/images/tools/react.svg" },
-    { name: "Java", icon: "", logo: "/images/tools/openjdk.svg" },
+    { name: "Java", icon: "", logo: "/images/tools/java.svg" },
     { name: "Spring Boot", icon: "", logo: "/images/tools/springboot.svg" },
     { name: "MySQL", icon: "", logo: "/images/tools/mysql.svg" },
     { name: "Python", icon: "", logo: "/images/tools/python.svg" },

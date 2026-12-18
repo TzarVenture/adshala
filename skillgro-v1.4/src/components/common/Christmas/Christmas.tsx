@@ -16,7 +16,52 @@ export function useChristmasSeason(): boolean {
    return on;
 }
 
-// Falling snow over the whole page. Ignores clicks, skipped for reduced motion.
+// Falling snow over the whole page: thin six-armed flakes (like the ❄ symbol) mixed with tiny
+// round specks, drawn once to small sprites and then just moved and rotated each frame. Bigger
+// flakes fall faster (nearer), smaller ones are fainter (further). Ignores clicks; skipped for
+// reduced motion; pauses while the tab is hidden.
+
+/** A ❄-style flake centred on (0,0): six straight arms, each with two pairs of V twigs. */
+function drawCrystal(ctx: CanvasRenderingContext2D, r: number) {
+   ctx.beginPath();
+   for (let arm = 0; arm < 6; arm++) {
+      const a = (arm * Math.PI) / 3;
+      const cos = Math.cos(a);
+      const sin = Math.sin(a);
+      const pt = (x: number, y: number) => [x * cos - y * sin, x * sin + y * cos] as const;
+      const seg = (x1: number, y1: number, x2: number, y2: number) => {
+         const [ax, ay] = pt(x1, y1);
+         const [bx, by] = pt(x2, y2);
+         ctx.moveTo(ax, ay);
+         ctx.lineTo(bx, by);
+      };
+      seg(0, 0, 0, -r);
+      // twigs angle out toward the tip, like a real dendrite
+      seg(0, -r * 0.5, -r * 0.26, -r * 0.76);
+      seg(0, -r * 0.5, r * 0.26, -r * 0.76);
+      seg(0, -r * 0.24, -r * 0.16, -r * 0.4);
+      seg(0, -r * 0.24, r * 0.16, -r * 0.4);
+   }
+   ctx.stroke();
+}
+
+/** Pre-render one flake: thin white lines with a faint shadow so it still shows on white. */
+function makeSprite(size: number, dpr: number): HTMLCanvasElement {
+   const c = document.createElement("canvas");
+   const px = Math.ceil(size * dpr);
+   c.width = c.height = px;
+   const g = c.getContext("2d")!;
+   g.scale(dpr, dpr);
+   g.translate(size / 2, size / 2);
+   g.lineCap = "round";
+   g.strokeStyle = "#ffffff";
+   g.lineWidth = Math.max(1, size / 16);
+   g.shadowColor = "rgba(20, 45, 70, 0.35)";
+   g.shadowBlur = 2;
+   drawCrystal(g, size / 2 - 2);
+   return c;
+}
+
 export const ChristmasSnow: React.FC = () => {
    const on = useChristmasSeason();
    const ref = useRef<HTMLCanvasElement>(null);
@@ -29,51 +74,85 @@ export const ChristmasSnow: React.FC = () => {
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
 
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       let w = 0;
       let h = 0;
       const resize = () => {
-         w = canvas.width = window.innerWidth;
-         h = canvas.height = window.innerHeight;
+         w = window.innerWidth;
+         h = window.innerHeight;
+         canvas.width = Math.round(w * dpr);
+         canvas.height = Math.round(h * dpr);
+         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       };
       resize();
       window.addEventListener("resize", resize);
 
-      const count = Math.min(140, Math.floor(window.innerWidth / 10));
-      const flakes = Array.from({ length: count }, () => ({
-         x: Math.random() * w,
-         y: Math.random() * h,
-         r: 0.6 + Math.random() * 1.3,
-         speed: 0.6 + Math.random() * 1.2,
-         drift: (Math.random() - 0.5) * 0.5,
-         phase: Math.random() * Math.PI * 2,
-      }));
+      // Depth layers: far (small, faint, slow), mid, near (large). About a third are tiny specks.
+      const SIZES = [10, 16, 24];
+      const sprites = SIZES.map((sz) => makeSprite(sz, dpr));
+      const count = Math.round(Math.min(80, Math.max(28, w / 20)));
+      const make = (spreadY: boolean) => {
+         const layer = Math.random() < 0.5 ? 0 : Math.random() < 0.75 ? 1 : 2;
+         return {
+            layer,
+            speck: Math.random() < 0.35,
+            x: Math.random() * w,
+            y: spreadY ? Math.random() * h : -SIZES[layer],
+            speed: [0.35, 0.6, 0.9][layer] * (0.8 + Math.random() * 0.4),
+            sway: 0.3 + Math.random() * 0.5,
+            phase: Math.random() * Math.PI * 2,
+            rot: Math.random() * Math.PI,
+            spin: (Math.random() - 0.5) * 0.01,
+            alpha: [0.55, 0.8, 0.95][layer],
+         };
+      };
+      const flakes = Array.from({ length: count }, () => make(true));
 
-      let t = 0;
       let raf = 0;
-      const draw = () => {
+      let last = performance.now();
+      const draw = (now: number) => {
+         const dt = Math.min(3, (now - last) / 16.67); // frame-rate independent
+         last = now;
          ctx.clearRect(0, 0, w, h);
-         ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
-         ctx.beginPath();
-         for (const f of flakes) {
-            ctx.moveTo(f.x + f.r, f.y);
-            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+         for (let i = 0; i < flakes.length; i++) {
+            const f = flakes[i];
+            f.phase += 0.012 * dt;
+            f.y += f.speed * dt;
+            f.x += Math.sin(f.phase) * f.sway * dt * 0.6;
+            f.rot += f.spin * dt;
+            const size = SIZES[f.layer];
+            if (f.y > h + size) flakes[i] = make(false);
+            ctx.globalAlpha = f.alpha;
+            ctx.save();
+            ctx.translate(f.x, f.y);
+            ctx.rotate(f.rot);
+            if (f.speck) {
+               ctx.fillStyle = "#ffffff";
+               ctx.beginPath();
+               ctx.arc(0, 0, 1 + f.layer * 0.6, 0, Math.PI * 2);
+               ctx.fill();
+            } else {
+               ctx.drawImage(sprites[f.layer], -size / 2, -size / 2, size, size);
+            }
+            ctx.restore();
          }
-         ctx.fill();
-         for (const f of flakes) {
-            f.y += f.speed;
-            f.x += f.drift + Math.sin(t + f.phase) * 0.4;
-            if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
-            if (f.x > w + 4) f.x = -4;
-            if (f.x < -4) f.x = w + 4;
-         }
-         t += 0.01;
+         ctx.globalAlpha = 1;
          raf = requestAnimationFrame(draw);
       };
-      draw();
+      const onVisibility = () => {
+         cancelAnimationFrame(raf);
+         if (!document.hidden) {
+            last = performance.now();
+            raf = requestAnimationFrame(draw);
+         }
+      };
+      document.addEventListener("visibilitychange", onVisibility);
+      raf = requestAnimationFrame(draw);
 
       return () => {
          cancelAnimationFrame(raf);
          window.removeEventListener("resize", resize);
+         document.removeEventListener("visibilitychange", onVisibility);
       };
    }, [on]);
 

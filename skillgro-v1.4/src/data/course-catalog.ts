@@ -1,13 +1,10 @@
 // Central course catalogue used by the homepage course slider, the brochure
 // popup and the enquiry popups.
 //
-// Fees, duration and mode for the six current courses are read from
-// InnerCourseData (their course pages use the same values), so a fee is
-// changed in one place only. The five new courses keep their details here
-// until their course pages are built; move them into InnerCourseData then.
+// Fees, duration, mode and images come from InnerCourseData (the course pages
+// use the same values), so a fee is changed in one place only.
 
 import type { StaticImageData } from "next/image";
-import webDevCardImage from "@/assets/img/courses/course_card_images/5.jpg";
 import inner_course_data from "@/data/inner-data/InnerCourseData";
 import type { CourseArtKey } from "@/components/homes/home-one/course-slider/CourseArt";
 
@@ -19,11 +16,11 @@ export type CourseCategory =
   | "App Development";
 
 export const COURSE_CATEGORIES: CourseCategory[] = [
+  "Web Development",
+  "App Development",
+  "Data Science & AI",
   "Digital Marketing",
   "Design",
-  "Web Development",
-  "Data Science & AI",
-  "App Development",
 ];
 
 export const GENERAL_BROCHURE = "/Adshalaa-Brochure.pdf";
@@ -57,6 +54,8 @@ export interface CatalogCourse {
   mode: string;
   fees: CourseFees;
   tools: CourseTool[];
+  /** Longer tool list for the course page marquee. Falls back to `tools`. */
+  stack?: CourseTool[];
   /** Short highlight badges on the card. Only claims the business has confirmed. */
   badges: string[];
   brochure: { pdf: string; downloadName: string };
@@ -83,7 +82,7 @@ const T = {
   html: tool("HTML5", "html5.svg"),
   css: tool("CSS", "css.svg"),
   js: tool("JavaScript", "javascript.svg"),
-  java: tool("Java", "openjdk.svg"),
+  java: tool("Java", "java.svg"),
   react: tool("React", "react.svg"),
   spring: tool("Spring Boot", "springboot.svg"),
   mysql: tool("MySQL", "mysql.svg"),
@@ -112,22 +111,32 @@ const T = {
   midjourney: tool("Midjourney", "midjourney.webp"),
   klaviyo: tool("Klaviyo", "klaviyo.webp"),
   amazon: tool("Amazon", "amazon-smile.webp"),
+  whatsapp: tool("WhatsApp", "whatsapp.svg"),
+  github: tool("GitHub", "github.svg"),
+  mailchimp: tool("Mailchimp", "mailchimp.svg"),
+  hubspot: tool("HubSpot", "hubspot.svg"),
 };
 
-const CURRENT_COURSE_BADGES = ["Paid Internship", "Placement Support"];
+const COURSE_BADGES = ["Paid Internship", "Placement Support"];
 
 const general = { pdf: GENERAL_BROCHURE, downloadName: "Adsshala-Brochure.pdf" };
 
-/** Builds a catalogue entry for one of the six current courses from InnerCourseData. */
-/** New courses use the web development banner until their own images are ready. */
-const NEW_COURSE_IMAGE = webDevCardImage;
+/** Extra options for a catalogue entry. */
+interface FromCourseOptions {
+  /** Longer tool list for the course page marquee. */
+  stack?: CourseTool[];
+  /** Course brochure; the general brochure when omitted. */
+  brochure?: { pdf: string; downloadName: string };
+}
 
-function fromCurrent(
+/** Builds a catalogue entry from InnerCourseData, so fees, duration and mode live in one place. */
+function fromCourse(
   sku: string,
   category: CourseCategory,
   art: CourseArtKey,
   short: string,
   tools: CourseTool[],
+  options: FromCourseOptions = {},
 ): CatalogCourse | null {
   const c = inner_course_data.find((x) => x.sku === sku);
   if (!c) {
@@ -149,91 +158,54 @@ function fromCurrent(
       ? { offline: c.offlinePrice, online: c.onlinePrice, original: c.originalPrice }
       : { fee: c.price, original: c.originalPrice },
     tools,
-    badges: CURRENT_COURSE_BADGES,
-    brochure: general,
+    stack: options.stack,
+    badges: COURSE_BADGES,
+    brochure: options.brochure ?? general,
     href: `/course-details/${c.sku}`,
   };
 }
 
+// Order shown on the site.
 export const COURSE_CATALOG: CatalogCourse[] = ([
-  // ── Current courses (fees, duration, mode from InnerCourseData) ──
-  fromCurrent("certification-in-advanced-digital-marketing-and-ai-mumbai", "Digital Marketing",
+  fromCourse("java-full-stack-developer-course-in-mumbai", "Web Development",
+    "fullstack", "Build full web apps with React, Java, Spring Boot and MySQL.",
+    [T.java, T.spring, T.react, T.mysql, T.js],
+    { stack: [T.html, T.css, T.js, T.react, T.bootstrap, T.git, T.github, T.mysql, T.java, T.spring],
+      brochure: { pdf: "/brochures/java-react-full-stack.pdf", downloadName: "Adsshala-Java-Full-Stack-Brochure.pdf" } }),
+  fromCourse("flutter-app-development-course-in-mumbai", "App Development",
+    "app", "Create Android and iOS apps with Flutter, Firebase and AI.",
+    [T.flutter, T.dart, T.firebase, T.gemini, T.git],
+    { stack: [T.flutter, T.dart, T.firebase, T.gemini, T.chatgpt, T.git, T.github],
+      brochure: { pdf: "/brochures/flutter-app-development-ai.pdf", downloadName: "Adsshala-Flutter-Brochure.pdf" } }),
+  fromCourse("data-science-ai-ml-course-in-mumbai", "Data Science & AI",
+    "data", "Analyse data and build AI models with Python and machine learning.",
+    [T.python, T.pandas, T.numpy, T.sklearn, T.tensorflow],
+    { stack: [T.python, T.pandas, T.numpy, T.mysql, T.sklearn, T.tensorflow, T.langchain, T.chatgpt],
+      brochure: { pdf: "/brochures/data-science-ai-ml.pdf", downloadName: "Adsshala-Data-Science-Brochure.pdf" } }),
+  fromCourse("digital-marketing-course-in-mumbai", "Digital Marketing",
     "marketing", "Run SEO, ads, social and email campaigns with AI tools.",
-    [T.googleAds, T.meta, T.analytics, T.semrush, T.chatgpt]),
-  fromCurrent("advanced-seo-certification-in-mumbai", "Digital Marketing",
-    "seo", "Rank websites on Google with technical, on-page and off-page SEO.",
-    [T.searchConsole, T.semrush, T.ahrefs, T.analytics, T.wordpress]),
-  fromCurrent("mastery-in-social-media-management-in-mumbai", "Digital Marketing",
-    "social", "Plan, create and grow brand pages across every social platform.",
-    [T.instagram, T.facebook, T.linkedin, T.youtube, T.canva]),
-  fromCurrent("marketplace-specialist-program-in-mumbai", "Digital Marketing",
-    "marketplace", "Sell and grow on Amazon, Flipkart, Meesho and Shopify.",
-    [T.amazon, T.flipkart, T.meesho, T.shopify, T.meta]),
-  fromCurrent("certification-in-advanced-graphic-design-and-ai-mumbai", "Design",
-    "design", "Design brand visuals with Adobe tools, Figma and AI.",
-    [T.photoshop, T.illustrator, T.canva, T.figma, T.midjourney]),
-  fromCurrent("certification-in-web-development-in-mumbai", "Web Development",
+    [T.googleAds, T.meta, T.analytics, T.semrush, T.chatgpt],
+    { stack: [T.googleAds, T.meta, T.analytics, T.searchConsole, T.semrush, T.chatgpt, T.canva, T.instagram, T.facebook, T.youtube, T.linkedin, T.whatsapp, T.amazon, T.flipkart] }),
+  fromCourse("wordpress-shopify-web-development-course-in-mumbai", "Web Development",
     "web", "Build business websites and online stores with WordPress and Shopify.",
-    [T.wordpress, T.elementor, T.woocommerce, T.shopify, T.html]),
-
-  // ── New courses (details from their brochures) ──
-  {
-    title: "Java & React Full Stack Development",
-    art: "fullstack",
-    short: "Build full web apps with React, Java, Spring Boot and MySQL.",
-    category: "Web Development",
-    image: NEW_COURSE_IMAGE,
-    summary: "Build complete web applications with HTML, CSS, JavaScript, React, MySQL, Core Java and Spring Boot REST APIs, ending with a full-stack capstone project.",
-    duration: "6 Months (Weekends)",
-    mode: "Classroom & Online, Mumbai",
-    fees: {}, // fee and struck-through price to be confirmed by the business
-    tools: [T.react, T.java, T.spring, T.mysql, T.js],
-    badges: [],
-    brochure: { pdf: "/brochures/java-react-full-stack.pdf", downloadName: "Adsshala-Java-React-Full-Stack-Brochure.pdf" },
-  },
-  {
-    title: "Shopify E-Commerce & Store Development",
-    art: "shopify",
-    short: "Launch, design and grow online stores on Shopify.",
-    category: "Web Development",
-    image: NEW_COURSE_IMAGE,
-    summary: "Launch and grow Shopify stores: themes, apps, payments, shipping, dropshipping, store SEO, email marketing and client handover.",
-    duration: "2 Months",
-    mode: "Classroom & Online, Mumbai",
-    fees: { fee: 18000 },
-    tools: [T.shopify, T.klaviyo, T.meta, T.googleAds, T.analytics],
-    badges: [],
-    brochure: { pdf: "/brochures/shopify-ecommerce.pdf", downloadName: "Adsshala-Shopify-Brochure.pdf" },
-  },
-  // WordPress Web Development merged into "WordPress & Shopify Web Development" (the existing course above).
-  {
-    title: "Data Science AI/ML",
-    art: "data",
-    short: "Analyse data and build AI models with Python and machine learning.",
-    category: "Data Science & AI",
-    image: NEW_COURSE_IMAGE,
-    summary: "Learn Python, statistics, SQL, machine learning, deep learning, NLP and LLM apps with LangChain and RAG through 66 practical lectures.",
-    duration: "5 Months",
-    mode: "Classroom & Online, Mumbai",
-    fees: { fee: 75000 },
-    tools: [T.python, T.pandas, T.numpy, T.sklearn, T.tensorflow],
-    badges: [],
-    brochure: { pdf: "/brochures/data-science-ai-ml.pdf", downloadName: "Adsshala-Data-Science-Brochure.pdf" },
-  },
-  {
-    title: "Flutter App Development with AI",
-    art: "app",
-    short: "Create Android and iOS apps with Flutter, Firebase and AI.",
-    category: "App Development",
-    image: NEW_COURSE_IMAGE,
-    summary: "Create Android and iOS apps with Flutter and Dart: UI design, state management, APIs, Firebase and AI-powered app features.",
-    duration: "3 Months",
-    mode: "Classroom & Online, Mumbai",
-    fees: { fee: 40000 },
-    tools: [T.flutter, T.dart, T.firebase, T.gemini, T.git],
-    badges: [],
-    brochure: { pdf: "/brochures/flutter-app-development-ai.pdf", downloadName: "Adsshala-Flutter-Brochure.pdf" },
-  },
+    [T.wordpress, T.elementor, T.woocommerce, T.shopify, T.html],
+    { stack: [T.wordpress, T.elementor, T.woocommerce, T.shopify, T.html, T.css, T.yoast, T.cpanel, T.klaviyo] }),
+  fromCourse("seo-course-in-mumbai", "Digital Marketing",
+    "seo", "Rank websites on Google with technical, on-page and off-page SEO.",
+    [T.searchConsole, T.semrush, T.ahrefs, T.analytics, T.wordpress],
+    { stack: [T.searchConsole, T.analytics, T.semrush, T.ahrefs, T.yoast, T.wordpress, T.chatgpt] }),
+  fromCourse("marketplace-management-course-in-mumbai", "Digital Marketing",
+    "marketplace", "Sell and grow on Amazon, Flipkart, Meesho and Shopify.",
+    [T.amazon, T.flipkart, T.meesho, T.shopify, T.meta],
+    { stack: [T.amazon, T.flipkart, T.meesho, T.shopify, T.meta, T.canva, T.chatgpt] }),
+  fromCourse("graphic-design-course-in-mumbai", "Design",
+    "design", "Design brand visuals with Adobe tools, Figma and AI.",
+    [T.photoshop, T.illustrator, T.canva, T.figma, T.midjourney],
+    { stack: [T.photoshop, T.illustrator, T.figma, T.canva, T.midjourney, T.chatgpt] }),
+  fromCourse("social-media-marketing-course-in-mumbai", "Digital Marketing",
+    "social", "Plan, create and grow brand pages across every social platform.",
+    [T.instagram, T.facebook, T.linkedin, T.youtube, T.canva],
+    { stack: [T.instagram, T.facebook, T.linkedin, T.youtube, T.whatsapp, T.meta, T.canva, T.chatgpt] }),
 ] as (CatalogCourse | null)[]).filter((c): c is CatalogCourse => c !== null);
 
 export function findCatalogCourse(title: string): CatalogCourse | undefined {

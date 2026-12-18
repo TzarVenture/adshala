@@ -86,14 +86,16 @@
 
 .cp-mascot {
   position: absolute;
-  z-index: 3; /* rides on top of the cards */
+  left: 0;
+  top: 0;
+  z-index: 1; /* walks behind the cards, like the line */
   width: 3.6cqw;
   max-width: none;
   height: auto;
   border-radius: 50%;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-  transform: translate(-50%, -50%);
-  will-change: left, top;
+  transition: none; /* the template eases every img; that made the mascot lag off the line */
+  will-change: transform;
 }
 
 .cp-cards {

@@ -77,6 +77,8 @@ const CARD_GAP = 18;
 const CARD_X = (i: number) => 9 + i * (CARD_W + CARD_GAP);
 const CARD_TOP = (i: number) => (i % 2 === 0 ? 70 : 186);
 const cq = (v: number) => `${(v / BOX_W) * 100}cqw`; // drawing units -> CSS length
+/** Mascot position as a transform (centred on the point), so moving it never triggers layout. */
+const mascotAt = (pt: Pt) => `translate(${cq(pt.x)}, ${cq(pt.y)}) translate(-50%, -50%)`;
 
 type Pt = { x: number; y: number };
 type Geo = { d: string; h: number; start: Pt; end: Pt };
@@ -155,8 +157,9 @@ export default function CareerPath() {
     return () => ro.disconnect();
   }, []);
 
-  // Once the section is in view: the mascot walks the line from start to end, and each card
-  // lights up while the mascot is behind it. Plays once; hover gives the same lit state.
+  // Once the section is in view: the mascot walks the line from start to end at an even pace,
+  // passing behind the cards (as the line does); each card lights up while the mascot is inside it.
+  // Plays once; hover gives the same lit state.
   useEffect(() => {
     if (!inView) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -168,23 +171,36 @@ export default function CareerPath() {
 
     if (path && board && mascot && board.offsetParent !== null) {
       const cards = Array.from(board.querySelectorAll<HTMLElement>(".cp-card"));
-      // Read the path and card boxes each frame: the line is rebuilt if the layout changes.
+      // Card boxes in drawing units, re-read only when the board width changes.
+      let width = 0;
+      let rects: { x: number; y: number; w: number; h: number }[] = [];
+      let active = -1;
       const place = (p: number) => {
-        const unit = BOX_W / board.clientWidth;
-        const rects = cards.map((c) => ({ x: c.offsetLeft * unit, y: c.offsetTop * unit, w: c.offsetWidth * unit, h: c.offsetHeight * unit }));
+        if (board.clientWidth !== width) {
+          width = board.clientWidth;
+          const unit = BOX_W / width;
+          rects = cards.map((c) => ({ x: c.offsetLeft * unit, y: c.offsetTop * unit, w: c.offsetWidth * unit, h: c.offsetHeight * unit }));
+        }
         const pt = path.getPointAtLength(path.getTotalLength() * p);
-        mascot.style.left = cq(pt.x);
-        mascot.style.top = cq(pt.y);
-        cards.forEach((card, i) => {
-          const r = rects[i];
-          card.classList.toggle("is-active", pt.x >= r.x && pt.x <= r.x + r.w && pt.y >= r.y && pt.y <= r.y + r.h);
-        });
+        mascot.style.transform = mascotAt(pt);
+        const hit = rects.findIndex((r) => pt.x >= r.x && pt.x <= r.x + r.w && pt.y >= r.y && pt.y <= r.y + r.h);
+        if (hit !== active) {
+          cards.forEach((card, i) => card.classList.toggle("is-active", i === hit));
+          active = hit;
+        }
       };
       if (reduce) {
         place(1);
       } else {
-        const DURATION = 11000;
-        const ease = (t: number) => 0.5 - Math.cos(Math.PI * t) / 2;
+        // Even walking pace; only the first and last 8% ease in and out.
+        const DURATION = 18000;
+        const E = 0.08;
+        const ease = (t: number) => {
+          const v = 1 / (1 - E); // cruise speed that still ends at 1
+          if (t < E) return (v * t * t) / (2 * E);
+          if (t > 1 - E) return 1 - (v * (1 - t) * (1 - t)) / (2 * E);
+          return v * (t - E / 2);
+        };
         let start = 0;
         const step = (now: number) => {
           if (!start) start = now;
@@ -192,7 +208,7 @@ export default function CareerPath() {
           place(ease(t));
           if (t < 1) frame = requestAnimationFrame(step);
         };
-        timers.push(window.setTimeout(() => { frame = requestAnimationFrame(step); }, 900));
+        timers.push(window.setTimeout(() => { frame = requestAnimationFrame(step); }, 1200));
       }
     }
 
@@ -235,7 +251,7 @@ export default function CareerPath() {
           <span className="cp-label" style={{ left: cq(geo.start.x - 60), top: cq(geo.start.y + 18) }}>Start Here</span>
           <span className="cp-label" style={{ left: cq(geo.end.x - 60), top: cq(geo.end.y + 18) }}>Happy Ending</span>
           {/* eslint-disable-next-line @next/next/no-img-element -- small decorative badge moved by script */}
-          <img ref={mascotRef} className="cp-mascot" style={{ left: cq(geo.start.x), top: cq(geo.start.y) }} src="/images/mascot-badge.webp" alt="" width={52} height={52} />
+          <img ref={mascotRef} className="cp-mascot" style={{ transform: mascotAt(geo.start) }} src="/images/mascot-badge.webp" alt="" width={52} height={52} />
           <ol className="cp-cards">
             {STEPS.map((_, i) => (
               <StepCard

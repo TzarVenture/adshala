@@ -1,0 +1,107 @@
+/* ── Course banner (drawn, responsive) ─────────────────────────────────────── */
+.cb {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 30px;
+  padding: 28px 18px 28px 40px;
+  border-radius: 15px;
+  background: var(--tg-common-color-white, #fff);
+  border: 1px solid #E4E4EC;
+  overflow: hidden;
+}
+
+.cb__logo {
+  display: inline-block;
+  margin-bottom: 22px;
+}
+
+.cb__name {
+  margin: 0;
+  font-family: var(--tg-heading-font-family);
+  font-size: clamp(24px, 2.6vw, 36px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--tg-heading-color, #161439);
+}
+
+.cb__cert {
+  position: relative;
+  display: inline-block;
+  margin: 12px 0 0;
+  padding-bottom: 6px;
+  font-family: var(--tg-heading-font-family);
+  font-size: clamp(16px, 1.6vw, 20px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--tg-theme-primary, #1A3F32);
+}
+
+.cb__cert::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--tg-theme-secondary, #FFC224);
+}
+
+.cb__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cb__tools img {
+  display: block;
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.cb__art {
+  min-width: 0;
+}
+
+.cb-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 767.98px) {
+  .cb {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 24px 20px 12px;
+  }
+
+  .cb__logo {
+    margin-bottom: 16px;
+  }
+}
+
+/* ── Scene motion: one calm entrance, nothing loops ── */
+.cb-art { animation: cb-enter 0.6s ease-out both; }
+.cb-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: cb-draw 1.2s ease-out 0.3s forwards; }
+.cb-grow { transform-box: fill-box; transform-origin: bottom; animation: cb-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes cb-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes cb-draw { to { stroke-dashoffset: 0; } }
+@keyframes cb-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cb-art, .cb-art * { animation: none !important; }
+  .cb-draw { stroke-dashoffset: 0; }
+}
+
+.cb-grow-x { transform-box: fill-box; transform-origin: left; animation: cb-grow-x 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes cb-grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
