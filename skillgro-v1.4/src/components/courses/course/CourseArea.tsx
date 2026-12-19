@@ -2,7 +2,6 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import CourseSidebar from './CourseSidebar';
 import CourseTop, { type CourseSort } from './CourseTop';
 import CourseCardItem from '@/components/homes/home-one/course-slider/CourseCardItem';
 import BrochurePopup from '@/components/common/BrochurePopup';
@@ -18,7 +17,7 @@ const matches = (c: CatalogCourse, query: string) =>
    [c.title, c.category, c.summary, c.short, ...c.tools.map((t) => t.name)].join(' ').toLowerCase().includes(query);
 
 /** /courses: all 9 courses, same cards and order as the homepage slider, with a category filter,
-    sorting and grid/list view. Supports ?q= search from the header. */
+    sorting and grid/list view in one toolbar above the cards. Supports ?q= search from the header. */
 const CourseArea = () => {
    const searchParams = useSearchParams();
    const rawQuery = (searchParams.get('q') || '').trim();
@@ -44,29 +43,24 @@ const CourseArea = () => {
    return (
       <section className="all-courses-area section-py-120 cg-section">
          <div className="container">
-            <div className="row">
-               <CourseSidebar categories={categories} total={searched.length} selected={category} onSelect={setCategory} />
-               <div className="col-xl-9 col-lg-8">
-                  {rawQuery && (
-                     <div className="cg-search">
-                        <span>Showing results for: <strong>&quot;{rawQuery}&quot;</strong></span>
-                        <Link href="/courses" className="cg-search__clear">Clear search <i className="fas fa-times" aria-hidden="true"></i></Link>
-                     </div>
-                  )}
-
-                  <CourseTop shown={courses.length} total={COURSE_CATALOG.length} sort={sort} onSort={setSort} view={view} onView={setView} />
-
-                  {courses.length > 0 ? (
-                     <div className={`cg-grid${view === 1 ? ' is-list' : ''}`}>
-                        {courses.map((course) => (
-                           <CourseCardItem key={course.title} course={course} onBrochure={setBrochureFor} onEnquire={setEnquireFor} />
-                        ))}
-                     </div>
-                  ) : (
-                     <p className="cg-empty">No courses found{rawQuery ? ' for this search' : ''}.</p>
-                  )}
+            {rawQuery && (
+               <div className="cg-search">
+                  <span>Showing results for: <strong>&quot;{rawQuery}&quot;</strong></span>
+                  <Link href="/courses" className="cg-search__clear">Clear search <i className="fas fa-times" aria-hidden="true"></i></Link>
                </div>
-            </div>
+            )}
+
+            <CourseTop categories={categories} searchedTotal={searched.length} category={category} onCategory={setCategory} shown={courses.length} total={COURSE_CATALOG.length} sort={sort} onSort={setSort} view={view} onView={setView} />
+
+            {courses.length > 0 ? (
+               <div className={`cg-grid${view === 1 ? ' is-list' : ''}`}>
+                  {courses.map((course) => (
+                     <CourseCardItem key={course.title} course={course} onBrochure={setBrochureFor} onEnquire={setEnquireFor} />
+                  ))}
+               </div>
+            ) : (
+               <p className="cg-empty">No courses found{rawQuery ? ' for this search' : ''}.</p>
+            )}
          </div>
 
          <BrochurePopup isOpen={brochureFor !== null} onClose={() => setBrochureFor(null)} defaultCourse={brochureFor ?? undefined} />
