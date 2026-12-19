@@ -1,9 +1,16 @@
 "use client"
 import type { JSX } from "react";
+import type { CourseCategory } from "@/data/course-catalog";
 
 export type CourseSort = "" | "fee-asc" | "fee-desc" | "duration";
 
 interface CourseTopProps {
+   /** Categories in site order, with how many courses each has (after any search). */
+   categories: { name: CourseCategory; count: number }[];
+   /** Courses matching the search, before the category filter. */
+   searchedTotal: number;
+   category: CourseCategory | "";
+   onCategory: (category: CourseCategory | "") => void;
    shown: number;
    total: number;
    sort: CourseSort;
@@ -39,37 +46,53 @@ const tab_title: TitleType[] = [
    },
 ];
 
-/** Result count, sort and grid/list view buttons above the /courses list. */
-const CourseTop = ({ shown, total, sort, onSort, view, onView }: CourseTopProps) => {
+/** Toolbar above the /courses list: category filter, then result count, sort and grid/list view. */
+const CourseTop = ({ categories, searchedTotal, category, onCategory, shown, total, sort, onSort, view, onView }: CourseTopProps) => {
+   const options: { name: CourseCategory | ""; label: string; count: number }[] = [
+      { name: "", label: "All Courses", count: searchedTotal },
+      ...categories.map((c) => ({ name: c.name, label: c.name, count: c.count })),
+   ];
+
    return (
-      <div className="courses-top-wrap">
-         <div className="row align-items-center">
-            <div className="col-md-5">
-               <div className="courses-top-left">
-                  <p>Showing {shown} of {total} {total === 1 ? "course" : "courses"}</p>
-               </div>
+      <div className="courses-top-wrap cg-toolbar">
+         <div className="cg-cats" role="group" aria-label="Filter by category">
+            {options.map((o) => (
+               <button
+                  key={o.label}
+                  type="button"
+                  className={`cg-cat${category === o.name ? " is-active" : ""}`}
+                  aria-pressed={category === o.name}
+                  disabled={o.count === 0}
+                  onClick={() => onCategory(o.name)}
+               >
+                  {o.label} <span className="cg-cat__count">{o.count}</span>
+               </button>
+            ))}
+         </div>
+
+         <div className="cg-toolbar__row">
+            <div className="courses-top-left">
+               <p>Showing {shown} of {total} {total === 1 ? "course" : "courses"}</p>
             </div>
-            <div className="col-md-7">
-               <div className="d-flex justify-content-center justify-content-md-end align-items-center flex-wrap">
-                  <div className="courses-top-right m-0 ms-md-auto">
-                     <label className="sort-by" htmlFor="courses-sort">Sort By:</label>
-                     <div className="courses-top-right-select">
-                        <select id="courses-sort" onChange={(e) => onSort(e.target.value as CourseSort)} value={sort} name="orderby" className="orderby">
-                           <option value="">Default order</option>
-                           <option value="fee-asc">Fee: low to high</option>
-                           <option value="fee-desc">Fee: high to low</option>
-                           <option value="duration">Duration: shortest first</option>
-                        </select>
-                     </div>
+            <div className="cg-toolbar__controls">
+               <div className="courses-top-right m-0">
+                  <label className="sort-by" htmlFor="courses-sort">Sort By:</label>
+                  <div className="courses-top-right-select cg-sort">
+                     <select id="courses-sort" onChange={(e) => onSort(e.target.value as CourseSort)} value={sort} name="orderby" className="orderby">
+                        <option value="">Default order</option>
+                        <option value="fee-asc">Fee: low to high</option>
+                        <option value="fee-desc">Fee: high to low</option>
+                        <option value="duration">Duration: shortest first</option>
+                     </select>
                   </div>
-                  <ul className="nav nav-tabs courses__nav-tabs" role="tablist">
-                     {tab_title.map((tab, index) => (
-                        <li key={tab.id} className="nav-item" role="presentation">
-                           <button type="button" aria-label={tab.label} aria-pressed={view === index} className={`nav-link ${view === index ? "active" : ""}`} onClick={() => onView(index)}>{tab.icon}</button>
-                        </li>
-                     ))}
-                  </ul>
                </div>
+               <ul className="nav nav-tabs courses__nav-tabs" role="tablist">
+                  {tab_title.map((tab, index) => (
+                     <li key={tab.id} className="nav-item" role="presentation">
+                        <button type="button" aria-label={tab.label} aria-pressed={view === index} className={`nav-link ${view === index ? "active" : ""}`} onClick={() => onView(index)}>{tab.icon}</button>
+                     </li>
+                  ))}
+               </ul>
             </div>
          </div>
       </div>
