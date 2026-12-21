@@ -222,7 +222,7 @@ const inner_course_data: CourseDataType[] = [
       mode: "Offline & Online",
       phone: "+91 86521 99991",
       level: "Beginner to Advanced",
-      classHours: "132 Hours",
+      classHours: "96 Hours",
       certifications: "Yes",
       courseOverview: dataScienceContent.overview,
       seoHeading: "Data Science and AI/ML Course in Mumbai",

@@ -77,7 +77,7 @@ export const flutterContent: NewCourseContent = {
 export const dataScienceContent: NewCourseContent = {
    overview: {
       description:
-         "The Data Science & AI/ML Certification is a 6-month program with 66 lectures. It starts with Python, NumPy, Pandas and visualisation, then builds the mathematics, statistics and SQL that data work depends on. From there you study machine learning and deep learning, with key methods such as regression and backpropagation worked through by hand. The course ends with NLP, LLM fundamentals, LangChain and retrieval-augmented generation.",
+         "The Data Science & AI/ML Certification is a 6-month weekend program with 48 lectures, two 2-hour classes each weekend. It starts with Python, NumPy, Pandas and visualisation, then builds the mathematics, statistics and SQL that data work depends on. From there you study machine learning and deep learning, with key methods such as regression and backpropagation worked through by hand. The course ends with NLP, LLM fundamentals, LangChain and retrieval-augmented generation.",
       learningsIntro: "By the end of the course you will be able to:",
       learnings: [
          "Clean, analyse and visualise data with Python, Pandas and Seaborn",
@@ -93,7 +93,7 @@ export const dataScienceContent: NewCourseContent = {
    path: {
       heading: "Become a Data Scientist in Mumbai",
       text: [
-         "The Data Science & AI/ML Certification at Adsshala covers Python, statistics, SQL, machine learning, deep learning, NLP and LLM applications in 66 lectures over 6 months. Classes run at our Saki Naka, Andheri, Mumbai classroom or online.",
+         "The Data Science & AI/ML Certification at Adsshala covers Python, statistics, SQL, machine learning, deep learning, NLP and LLM applications in 48 lectures over 6 months. Classes run at our Saki Naka, Andheri, Mumbai classroom or online.",
          "You finish able to analyse data, build and evaluate models and create RAG applications with LangChain. The course includes placement support, a paid internship and the Adsshala certificate."
       ]
    },
