@@ -1,9 +1,9 @@
 import type { CourseCurriculum } from "../InnerCourseData";
 
-// From the Data Science AI/ML brochure (66 lectures, 22 weeks).
+// From the Data Science AI/ML brochure; runs as 48 two-hour weekend lectures over 6 months (96 hours).
 // Machine Learning and Deep Learning merge some paired lectures to stay at 10 topics or fewer.
 const curriculum: CourseCurriculum = {
-   "intro": "A 6-month program that moves from Python, statistics and SQL through machine learning and deep learning to NLP and LLM applications built with LangChain and RAG.",
+   "intro": "A 6-month weekend program that moves from Python, statistics and SQL through machine learning and deep learning to NLP and LLM applications built with LangChain and RAG.",
    "modules": [
       {
          "title": "Python Programming",
