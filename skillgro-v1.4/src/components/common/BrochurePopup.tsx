@@ -66,12 +66,12 @@ const BrochurePopupInner = ({ onClose, defaultCourse }: { onClose: () => void; d
       ) : (
         <>
           <p className="lead-popup__eyebrow">Free brochure</p>
-          <h3 id="brochure-popup-title" className="lead-popup__title">Download Brochure</h3>
+          <h3 id="brochure-popup-title" className="lead-popup__title">Brochure</h3>
           <p className="lead-popup__text">Curriculum, duration and career outcomes.</p>
           <LeadForm
             idPrefix="brochure"
             defaultCourse={defaultCourse && findBrochureCourse(defaultCourse) ? defaultCourse : undefined}
-            submitLabel="Download Brochure"
+            submitLabel="Brochure"
             submitting={submitting}
             onSubmit={onSubmit}
           />

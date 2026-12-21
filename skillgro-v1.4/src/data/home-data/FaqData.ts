@@ -32,7 +32,7 @@ const faq_data: DataType[] = [
       page: "home_1",
       question: "How long are the courses?",
       class_name: "collapsed",
-      answer: "Each certification program is 3 months of training followed by 1 month of paid internship hence 4 months total.",
+      answer: "Training runs from 1 to 6 months depending on the course, followed by a 1-month paid internship.",
    },
 ];
 

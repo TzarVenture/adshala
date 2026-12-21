@@ -16,7 +16,7 @@ const monthsOf = (c: CatalogCourse) => parseFloat(c.duration) || 0;
 const matches = (c: CatalogCourse, query: string) =>
    [c.title, c.category, c.summary, c.short, ...c.tools.map((t) => t.name)].join(' ').toLowerCase().includes(query);
 
-/** /courses: all 9 courses, same cards and order as the homepage slider, with a category filter,
+/** /courses: all courses, same cards and order as the homepage slider, with a category filter,
     sorting and grid/list view in one toolbar above the cards. Supports ?q= search from the header. */
 const CourseArea = () => {
    const searchParams = useSearchParams();

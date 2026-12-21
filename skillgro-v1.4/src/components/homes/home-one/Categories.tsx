@@ -4,7 +4,7 @@ import { Navigation } from 'swiper/modules';
 import Link from "next/link";
 import { COURSE_CATALOG } from "@/data/course-catalog";
 
-// Same 9 courses, in the same order, as the course slider and course pages.
+// Same courses, in the same order, as the course slider and course pages.
 const label = (title: string) => title.replace(/\s*Certification$/, "");
 
 // slider setting

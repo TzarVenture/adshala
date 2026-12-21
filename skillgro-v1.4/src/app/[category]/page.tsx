@@ -1,188 +1,72 @@
 // /src/app/[category]/page.tsx
-// ─────────────────────────────────────────────────────────────────────
-// Dynamic SEO category pages. Pre-renders one static page per entry
-// in category_config at build time via generateStaticParams.
-//
-// FIX: In Next.js 15+, `params` is a Promise and MUST be awaited.
-//      (Synchronous params access = always undefined = 404)
-// ─────────────────────────────────────────────────────────────────────
+// Course enquiry pages: /<course-sku>-enquiry-now, one per course in InnerCourseData.
+// The old category landing pages that also lived here now 301 to their course pages
+// (see CATEGORY_REDIRECTS in next.config.ts); any other slug is a 404.
+// In Next.js 15+, `params` is a Promise and must be awaited.
 
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import Link from "next/link";
-import "./page.css"
 import HeaderOne from "@/layouts/headers/HeaderOne";
 import FooterOne from "@/layouts/footers/FooterOne";
-import BreadcrumbOne from "@/components/common/breadcrumb/BreadcrumbOne";
 import Wrapper from "@/layouts/Wrapper";
 import ScrollToTopOnMount from "./ScrollToTopOnMount";
 
-import category_config from "@/data/home-data/CategoryConfig";
 import courses_data from "@/data/inner-data/InnerCourseData";
 import EnquiryHero from "@/components/courses/course-enquiry/EnquiryHero";
-import CourseCard from "@/components/courses/CourseCard";
 
-// ─────────────────────────────────────────────────────────────────────
-// 1. Tell Next.js which slugs to pre-render at build time
-//    (synchronous — no await needed here)
-// ─────────────────────────────────────────────────────────────────────
-export function generateStaticParams() {
-  return category_config.map((cat: any) => ({ category: cat.slug }));
-}
+const ENQUIRY_SUFFIX = "-enquiry-now";
 
-// ─────────────────────────────────────────────────────────────────────
-// 2. Unique SEO metadata per category page
-//    params is a Promise in Next.js 15+ — must be awaited
-// ─────────────────────────────────────────────────────────────────────
 type Props = {
   params: Promise<{ category: string }>;
 };
 
+/** The course for an enquiry slug, or undefined for anything else. */
+const courseFor = (slug: string) =>
+  slug.endsWith(ENQUIRY_SUFFIX)
+    ? courses_data.find((c) => c.sku === slug.slice(0, -ENQUIRY_SUFFIX.length))
+    : undefined;
+
+// Pre-render every enquiry page at build time
+export function generateStaticParams() {
+  return courses_data.map((course) => ({ category: `${course.sku}${ENQUIRY_SUFFIX}` }));
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category } = await params;
+  const course = courseFor(category);
 
-  // Handle course enquiry routes
-  if (category.endsWith("-enquiry-now")) {
-    const courseSku = category.replace(/-enquiry-now$/, "");
-    const course = courses_data.find((c) => c.sku === courseSku);
-    if (course) {
-      return {
-        title: `${course.title} Enquiry Now | Adsshala`,
-        description: `Enquire now for ${course.title} at Adsshala. Get detailed information regarding batches, syllabus, pricing, mode, and placement support.`,
-        openGraph: {
-          title: `${course.title} Enquiry Now | Adsshala`,
-          description: `Enquire now for ${course.title} at Adsshala.`,
-          url: `https://adshalaa.com/${category}`,
-          siteName: "Adsshala",
-          type: "website",
-        },
-      };
-    }
-  }
-
-  const cat = category_config.find((c) => c.slug === category);
-
-  if (!cat) {
-    return { title: "Course Not Found | Adsshala" };
+  if (!course) {
+    return { title: "Page Not Found | Adsshala" };
   }
 
   return {
-    title: cat.seo.title,
-    description: cat.seo.description,
-    keywords: cat.seo.keywords,
+    title: `${course.title} Enquiry Now | Adsshala`,
+    description: `Enquire now for ${course.title} at Adsshala. Get detailed information regarding batches, syllabus, pricing, mode, and placement support.`,
     openGraph: {
-      title: cat.seo.title,
-      description: cat.seo.description,
-      url: `https://adshalaa.com/${cat.slug}`,
+      title: `${course.title} Enquiry Now | Adsshala`,
+      description: `Enquire now for ${course.title} at Adsshala.`,
+      url: `https://adshalaa.com/${category}`,
       siteName: "Adsshala",
       type: "website",
     },
   };
 }
 
-// ─────────────────────────────────────────────────────────────────────
-// 3. Page Component — async so we can await params
-// ─────────────────────────────────────────────────────────────────────
-export default async function CategoryPage({ params }: Props) {
+export default async function EnquiryPage({ params }: Props) {
   const { category } = await params;
+  const course = courseFor(category);
 
-  // Handle course enquiry routes
-  if (category.endsWith("-enquiry-now")) {
-    const courseSku = category.replace(/-enquiry-now$/, "");
-    const course = courses_data.find((c) => c.sku === courseSku);
-    if (!course) {
-      notFound();
-    }
-
-    return (
-      <Wrapper>
-        <ScrollToTopOnMount />
-        <HeaderOne />
-        <main className="main-area fix" style={{ backgroundColor: "#ffffff" }}>
-          <EnquiryHero course={course} />
-        </main>
-        <FooterOne />
-      </Wrapper>
-    );
-  }
-
-  // Find matching category config entry
-  const cat = category_config.find((c) => c.slug === category);
-
-  // Unknown slug → 404
-  if (!cat) {
+  if (!course) {
     notFound();
   }
 
-  // Filter courses that belong to this broad category (e.g., Marketing)
-  const courses = courses_data.filter(
-    (course) => course.category === cat.targetCategory
-  );
-
   return (
     <Wrapper>
-      {/* Scroll to top on every navigation to this page */}
       <ScrollToTopOnMount />
-
       <HeaderOne />
-
-      <main className="main-area fix">
-        {/* Breadcrumb — reuses the existing BreadcrumbOne component */}
-        <BreadcrumbOne title={cat.heading} sub_title={cat.title} showCertificationImage={true} />
-
-        {/* Course listing section */}
-        <section className="courses__area section-py-120">
-          <div className="container">
-
-            {/* Section heading */}
-            <div className="row justify-content-center mb-50">
-              <div className="col-xl-8 col-lg-9 text-center">
-                <div className="section__title">
-                  <span className="sub-title">Adsshala Courses</span>
-                  <h2 className="title">{cat.heading}</h2>
-                  <p className="desc" style={{ marginTop: "12px" }}>
-                    {cat.description}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Course cards grid */}
-            <div className="row gy-3 ">
-              {courses.map((course) => (
-                <div key={course.id} className="col-xl-3 col-lg-4 col-md-6 d-flex">
-                  <CourseCard
-                    sku={course.sku}
-                    title={course.title}
-                    category={course.category}
-                    thumb={course.thumb}
-                    price={course.price}
-                    offlinePrice={course.offlinePrice}
-                    onlinePrice={course.onlinePrice}
-                  />
-                </div>
-              ))}
-            </div>
-
-            {/* Bottom CTA */}
-            <div className="row mt-60">
-              <div className="col-12 text-center">
-                <p style={{ color: "#6D6C80", marginBottom: "16px" }}>
-                  Want to know more about this program?
-                </p>
-                <Link href="/contact" className="btn arrow-btn me-3 mobilebtnsize">
-                  Contact Us <i className="flaticon-arrow-right"></i>
-                </Link>
-                <Link href="/courses" className="btn btn-two mobilebtnsize">
-                  View All Courses
-                </Link>
-              </div>
-            </div>
-
-          </div>
-        </section>
+      <main className="main-area fix" style={{ backgroundColor: "#ffffff" }}>
+        <EnquiryHero course={course} />
       </main>
-
       <FooterOne />
     </Wrapper>
   );

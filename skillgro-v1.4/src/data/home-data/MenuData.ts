@@ -35,14 +35,15 @@ const menu_data: MenuItem[] = [
             {
                 menu_details: [
                     { link: "/course-details/java-full-stack-developer-course-in-mumbai", title: "Java Full Stack", badge_class: "tg-badge", badge: "Hot" },
+                    { link: "/course-details/mern-stack-developer-course-in-mumbai", title: "MERN Stack", badge_class: "tg-badge", badge: "Hot" },
                     { link: "/course-details/flutter-app-development-course-in-mumbai", title: "Flutter App Development", badge_class: "tg-badge", badge: "Hot" },
                     { link: "/course-details/data-science-ai-ml-course-in-mumbai", title: "Data Science & AI/ML", badge_class: "tg-badge", badge: "Hot" },
                     { link: "/course-details/digital-marketing-course-in-mumbai", title: "Digital Marketing", badge_class: "tg-badge", badge: "Hot" },
-                    { link: "/course-details/wordpress-shopify-web-development-course-in-mumbai", title: "WordPress & Shopify" },
                 ]
             },
             {
                 menu_details: [
+                    { link: "/course-details/wordpress-shopify-web-development-course-in-mumbai", title: "WordPress & Shopify" },
                     { link: "/course-details/seo-course-in-mumbai", title: "Advanced SEO" },
                     { link: "/course-details/marketplace-management-course-in-mumbai", title: "Marketplace Management" },
                     { link: "/course-details/graphic-design-course-in-mumbai", title: "Graphic Design" },

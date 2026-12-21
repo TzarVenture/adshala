@@ -55,7 +55,7 @@ const CourseSidebar = ({ single_course }: { single_course?: CourseDataType }) =>
                      </button>
                   </div>
                   <button type="button" className="btn btn-border course-sidebar__brochure" onClick={() => setIsBrochureOpen(true)}>
-                     Download Brochure <GoDownload size={18} aria-hidden="true" />
+                     Brochure <GoDownload size={18} aria-hidden="true" />
                   </button>
                </div>
             </div>

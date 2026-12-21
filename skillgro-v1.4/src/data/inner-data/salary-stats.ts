@@ -112,3 +112,15 @@ export const salaryFlutter = stats([
   { role: "Mobile Application Developer", url: `${AB}mobile-application-developer-salary`, mumbai: [7.8, 8.6],
     bands: [b("1-3 yrs", 4.0, 4.4), b("3-6 yrs", 7.1, 7.9), b("6-9 yrs", 10.7, 11.8)] },
 ]);
+
+// MERN Stack: AmbitionBox pages read 21 Dec 2026 (MERN 6.8k salaries, updated 21 Dec 2026;
+// Node JS 4.9k salaries, updated 19 Dec 2026). Mumbai was not in either page's location list,
+// and bands AmbitionBox marks as its own estimate are left out. React Developer as above.
+export const salaryMern = stats([
+  { role: "MERN Stack Developer", url: `${AB}mern-stack-developer-salary`,
+    bands: [b("0-1 yr", 2.6, 2.9), b("1-3 yrs", 3.6, 4.0), b("3-6 yrs", 6.5, 7.2)] },
+  { role: "Node JS Developer", url: `${AB}node-js-developer-salary`,
+    bands: [b("0-1 yr", 3.7, 4.1), b("1-3 yrs", 4.3, 4.8), b("3-6 yrs", 7.9, 8.8)] },
+  { role: "React Developer", url: `${AB}react-developer-salary`,
+    bands: [b("0-1 yr", 2.9, 3.3), b("1-3 yrs", 4.0, 4.4), b("3-6 yrs", 7.0, 7.7)] },
+]);

@@ -103,7 +103,7 @@ export default function EnquiryHero({ course }: EnquiryHeroProps) {
                   onClick={() => setBrochureOpen(true)}
                   className="enquiry-hero__btn-brochure"
                 >
-                  <i className="fas fa-download"></i> Download Brochure
+                  <i className="fas fa-download"></i> Brochure
                 </button>
               </div>
 
