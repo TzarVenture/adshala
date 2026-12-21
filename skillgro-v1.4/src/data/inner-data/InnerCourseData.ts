@@ -15,10 +15,12 @@ import cert_dm2 from "@/assets/img/certificates/advance-digital-marketing/Ashala
 import curriculum_dm from "./curriculum/advanced-digital-marketing"
 import curriculum_web from "./curriculum/wordpress-shopify"
 import curriculum_java from "./curriculum/java-full-stack"
+import curriculum_mern from "./curriculum/mern-stack"
 import curriculum_flutter from "./curriculum/flutter-app-development"
 import curriculum_ds from "./curriculum/data-science-ai-ml"
-import { javaContent, flutterContent, dataScienceContent } from "./curriculum/new-course-content"
+import { javaContent, flutterContent, dataScienceContent, mernContent } from "./curriculum/new-course-content"
 import java_card from "@/assets/img/courses/placeholders/java-full-stack-card.svg"
+import mern_card from "@/assets/img/courses/placeholders/mern-stack-card.svg"
 import flutter_card from "@/assets/img/courses/placeholders/flutter-app-development-card.svg"
 import ds_card from "@/assets/img/courses/placeholders/data-science-ai-ml-card.svg"
 import curriculum_seo from "./curriculum/advanced-seo"
@@ -28,7 +30,7 @@ import curriculum_smm from "./curriculum/social-media-management"
 import { seoContent, marketplaceContent, graphicDesignContent, webDevContent, socialMediaContent } from "./existing-course-content"
 import {
    salaryDigitalMarketing, salaryWebDevelopment, salarySeo, salaryMarketplace, salaryGraphicDesign, salarySocialMedia,
-   salaryFullStack, salaryFlutter, salaryDataScience,
+   salaryFullStack, salaryFlutter, salaryMern, salaryDataScience,
    type SalaryStats,
 } from "./salary-stats"
 
@@ -146,10 +148,10 @@ const inner_course_data: CourseDataType[] = [
       rating: 5,
       title: "Java Full Stack Development Certification",
       instructors: "Adsshala",
-      price: 99000,
-      offlinePrice: 99000,
-      onlinePrice: 94000,
-      originalPrice: 140000,
+      price: 90000,
+      offlinePrice: 90000,
+      onlinePrice: 85000,
+      originalPrice: 120000,
       skill_level: "Beginner",
       price_type: "Paid",
       language: "English",
@@ -177,18 +179,19 @@ const inner_course_data: CourseDataType[] = [
       rating: 5,
       title: "Flutter App Development with AI Certification",
       instructors: "Adsshala",
-      price: 40000,
-      offlinePrice: 40000,
-      onlinePrice: 35000,
+      price: 80000,
+      offlinePrice: 80000,
+      onlinePrice: 75000,
+      originalPrice: 90000,
       skill_level: "Beginner",
       price_type: "Paid",
       language: "English",
       desc: "Create Android apps with Flutter, REST APIs, Firebase and AI features, and publish them on the Play Store.",
-      duration: "3 Months",
+      duration: "6 Months",
       mode: "Offline & Online",
       phone: "+91 86521 99991",
       level: "Beginner to Advanced",
-      classHours: "72 Hours",
+      classHours: "96 Hours",
       certifications: "Yes",
       courseOverview: flutterContent.overview,
       seoHeading: "Flutter App Development Course in Mumbai with AI",
@@ -207,14 +210,15 @@ const inner_course_data: CourseDataType[] = [
       rating: 5,
       title: "Data Science & AI/ML Certification",
       instructors: "Adsshala",
-      price: 75000,
-      offlinePrice: 75000,
-      onlinePrice: 70000,
+      price: 120000,
+      offlinePrice: 120000,
+      onlinePrice: 115000,
+      originalPrice: 150000,
       skill_level: "Beginner",
       price_type: "Paid",
       language: "English",
       desc: "Analyse data and build machine learning, deep learning and LLM applications with Python, SQL, scikit-learn, TensorFlow and LangChain.",
-      duration: "5 Months",
+      duration: "6 Months",
       mode: "Offline & Online",
       phone: "+91 86521 99991",
       level: "Beginner to Advanced",
@@ -238,10 +242,10 @@ const inner_course_data: CourseDataType[] = [
       rating: 5,
       title: "Advanced Digital Marketing & AI Certification",
       instructors: "David Millar",
-      price: 39000,
-      offlinePrice: 39000,
-      onlinePrice: 34000,
-      originalPrice: 100000,
+      price: 75000,
+      offlinePrice: 75000,
+      onlinePrice: 70000,
+      originalPrice: 120000,
       skill_level: "Beginner",
       overview: "certification-in-advanced-digital-marketing-&-ai",
       price_type: "Free",
@@ -254,7 +258,7 @@ const inner_course_data: CourseDataType[] = [
       mode: "Offline & Online",
       phone: "+91 86521 99991",
       level: "Beginner to Advanced",
-      classHours: "72+ Hours",
+      classHours: "48 Hours",
       certifications: "Yes",
       caseStudies: "25+",
       courseOverview: {
@@ -322,7 +326,7 @@ const inner_course_data: CourseDataType[] = [
       mode: "Offline & Online",
       phone: "+91 86521 99991",
       level: "Beginner to Advanced",
-      classHours: "72+ Hours",
+      classHours: "48 Hours",
       certifications: "Yes",
       caseStudies: "25+",
       courseOverview: {
@@ -372,7 +376,7 @@ const inner_course_data: CourseDataType[] = [
       mode: "Offline & Online",
       phone: "+91 86521 99991",
       level: "Beginner to Advanced",
-      classHours: "72+ Hours",
+      classHours: "32 Hours",
       certifications: "Yes",
       caseStudies: "25+",
       courseOverview: {
@@ -422,7 +426,7 @@ const inner_course_data: CourseDataType[] = [
       mode: "Offline & Online",
       phone: "+91 86521 99991",
       level: "Beginner to Advanced",
-      classHours: "72+ Hours",
+      classHours: "16 Hours",
       certifications: "Yes",
       caseStudies: "25+",
       courseOverview: {
@@ -472,7 +476,7 @@ const inner_course_data: CourseDataType[] = [
       mode: "Offline & Online",
       phone: "+91 86521 99991",
       level: "Beginner to Advanced",
-      classHours: "72+ Hours",
+      classHours: "48 Hours",
       certifications: "Yes",
       caseStudies: "25+",
       courseOverview: {
@@ -521,7 +525,7 @@ const inner_course_data: CourseDataType[] = [
       mode: "Offline & Online",
       phone: "+91 86521 99991",
       level: "Beginner to Advanced",
-      classHours: "72+ Hours",
+      classHours: "32 Hours",
       certifications: "Yes",
       caseStudies: "25+",
       courseOverview: {
@@ -543,6 +547,36 @@ const inner_course_data: CourseDataType[] = [
       path: socialMediaContent.path,
       projects: socialMediaContent.projects,
       certificateImages: [],
+   },
+   // ── 10. MERN Stack Development ───────────────────────────────────────────
+   {
+      id: 123,
+      sku: "mern-stack-developer-course-in-mumbai",
+      thumb: mern_card,
+      category: "Development",
+      rating: 5,
+      title: "MERN Stack Development Certification",
+      instructors: "Adsshala",
+      price: 85000,
+      offlinePrice: 85000,
+      onlinePrice: 80000,
+      originalPrice: 120000,
+      skill_level: "Beginner",
+      price_type: "Paid",
+      language: "English",
+      desc: "Build full stack web apps in JavaScript with MongoDB, Express, React and Node.js.",
+      duration: "6 Months (Weekends)",
+      mode: "Offline & Online",
+      phone: "+91 86521 99991",
+      level: "Beginner to Advanced",
+      classHours: "96 Hours",
+      certifications: "Yes",
+      courseOverview: mernContent.overview,
+      seoHeading: "MERN Stack Developer Course in Mumbai",
+      curriculum: curriculum_mern,
+      salaryStats: salaryMern,
+      path: mernContent.path,
+      projects: mernContent.projects,
    },
 ]
 

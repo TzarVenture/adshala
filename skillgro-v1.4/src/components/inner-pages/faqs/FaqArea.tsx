@@ -59,7 +59,7 @@ const faq_data: DataType[] = [
       {
         lock: true,
         title:
-          "Each certification program is 3 months of training followed by 1 month of paid internship hence 4 months total.",
+          "Training runs from 1 to 6 months depending on the course, followed by a 1-month paid internship.",
         duration: "03:03",
       },
     ],
@@ -137,7 +137,7 @@ const faq_data: DataType[] = [
       {
         lock: true,
         title:
-          "After completing 3 months of training, every student gets a 1-month paid internship where you work on real projects with actual clients or in a live agency/company environment.",
+          "After completing the training, every student gets a 1-month paid internship where you work on real projects with actual clients or in a live agency/company environment.",
         duration: "03:03",
       },
     ],

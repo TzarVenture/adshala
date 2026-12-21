@@ -8,7 +8,7 @@ const animatedComponents = makeAnimated();
 
 import { COURSE_CATALOG } from "@/data/course-catalog";
 
-// The 9 courses grouped by category, in site order. Picking one opens its course page.
+// The courses grouped by category, in site order. Picking one opens its course page.
 const options = [...new Set(COURSE_CATALOG.map((c) => c.category))].map((category) => ({
    label: category,
    options: COURSE_CATALOG.filter((c) => c.category === category).map((c) => ({

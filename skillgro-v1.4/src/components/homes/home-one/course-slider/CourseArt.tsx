@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 export type CourseArtKey =
   | "marketing" | "seo" | "social" | "marketplace" | "design"
-  | "web" | "fullstack" | "shopify" | "wordpress" | "data" | "app";
+  | "web" | "fullstack" | "mern" | "shopify" | "wordpress" | "data" | "app";
 
 const ART: Record<CourseArtKey, ReactNode> = {
   marketing: (
@@ -58,6 +58,13 @@ const ART: Record<CourseArtKey, ReactNode> = {
       <path d="M10 30l30 12 30-12" />
       <path d="M10 40l30 12 30-12" />
       <path className="ca-gold" d="M36 16c2 2 6 2 8 0" />
+    </>
+  ),
+  mern: (
+    <>
+      <path d="M22 18L8 32l14 14M58 18l14 14-14 14" />
+      <ellipse className="ca-gold" cx="40" cy="20" rx="12" ry="5" />
+      <path d="M28 20v24c0 3 5 5 12 5s12-2 12-5V20M28 32c0 3 5 5 12 5s12-2 12-5" />
     </>
   ),
   shopify: (

@@ -44,14 +44,14 @@ export const javaContent: NewCourseContent = {
 export const flutterContent: NewCourseContent = {
    overview: {
       description:
-         "The Flutter App Development with AI Certification is a 3-month program with 36 lectures, three each week. The first month covers Flutter widgets, layouts, responsive UI, navigation and forms. The second month adds state management with Provider and Riverpod, REST API consumption, SQLite, Firebase and app architecture. The third month brings AI into your apps with chatbots, text features and multimodal input, then finishes with testing and Play Store deployment.",
+         "The Flutter App Development with AI Certification is a 6-month weekend program with 48 lectures, two 2-hour classes each weekend. The first two months cover Flutter widgets, layouts, responsive UI, navigation and forms. Months three and four add state management with Provider and Riverpod, REST API consumption, SQLite and app architecture, plus backends with Firebase, MySQL and MongoDB. The last two months bring AI into your apps with chatbots, text features and multimodal input, then finish with testing and Play Store deployment.",
       learningsIntro: "By the end of the course you will be able to:",
       learnings: [
          "Build mobile interfaces with Flutter widgets and responsive layouts",
          "Handle navigation, forms, user input and validation",
          "Manage app state with Provider and Riverpod",
          "Consume REST APIs and parse JSON responses",
-         "Store data with SharedPreferences, SQLite and Firebase",
+         "Store data with SQLite, Firebase, MySQL and MongoDB",
          "Add AI chatbots, text features and voice input to Flutter apps"
       ],
       closing:
@@ -60,7 +60,7 @@ export const flutterContent: NewCourseContent = {
    path: {
       heading: "Become a Flutter App Developer in Mumbai",
       text: [
-         "The Flutter App Development with AI Certification at Adsshala teaches Flutter widgets, responsive UI, state management, REST APIs, Firebase and AI integration in 36 lectures over 3 months. Classes run at our Saki Naka, Andheri, Mumbai classroom or online.",
+         "The Flutter App Development with AI Certification at Adsshala teaches Flutter widgets, responsive UI, state management, REST APIs, Firebase, MySQL, MongoDB and AI integration in 48 lectures over 6 months. Classes run at our Saki Naka, Andheri, Mumbai classroom or online.",
          "You learn to build, test and release Android apps that use AI services, with weekly assessments and a final exam. The course includes placement support, a paid internship and the Adsshala certificate."
       ]
    },
@@ -77,7 +77,7 @@ export const flutterContent: NewCourseContent = {
 export const dataScienceContent: NewCourseContent = {
    overview: {
       description:
-         "The Data Science & AI/ML Certification is a 5-month program with 66 lectures, three each week. It starts with Python, NumPy, Pandas and visualisation, then builds the mathematics, statistics and SQL that data work depends on. From there you study machine learning and deep learning, with key methods such as regression and backpropagation worked through by hand. The course ends with NLP, LLM fundamentals, LangChain and retrieval-augmented generation.",
+         "The Data Science & AI/ML Certification is a 6-month program with 66 lectures. It starts with Python, NumPy, Pandas and visualisation, then builds the mathematics, statistics and SQL that data work depends on. From there you study machine learning and deep learning, with key methods such as regression and backpropagation worked through by hand. The course ends with NLP, LLM fundamentals, LangChain and retrieval-augmented generation.",
       learningsIntro: "By the end of the course you will be able to:",
       learnings: [
          "Clean, analyse and visualise data with Python, Pandas and Seaborn",
@@ -93,7 +93,7 @@ export const dataScienceContent: NewCourseContent = {
    path: {
       heading: "Become a Data Scientist in Mumbai",
       text: [
-         "The Data Science & AI/ML Certification at Adsshala covers Python, statistics, SQL, machine learning, deep learning, NLP and LLM applications in 66 lectures over 5 months. Classes run at our Saki Naka, Andheri, Mumbai classroom or online.",
+         "The Data Science & AI/ML Certification at Adsshala covers Python, statistics, SQL, machine learning, deep learning, NLP and LLM applications in 66 lectures over 6 months. Classes run at our Saki Naka, Andheri, Mumbai classroom or online.",
          "You finish able to analyse data, build and evaluate models and create RAG applications with LangChain. The course includes placement support, a paid internship and the Adsshala certificate."
       ]
    },
@@ -104,5 +104,38 @@ export const dataScienceContent: NewCourseContent = {
       { title: "Image Classifier", text: "CNN with transfer learning", art: "design" },
       { title: "Sentiment Analysis", text: "TF-IDF text classification", art: "social" },
       { title: "RAG Chatbot", text: "LangChain, vector store and RAGAS evaluation", art: "api" }
+   ]
+};
+
+export const mernContent: NewCourseContent = {
+   overview: {
+      description:
+         "The MERN Stack Development Certification is a 6-month weekend program with 48 lectures, two 2-hour classes each weekend. You start with HTML, CSS, Tailwind and modern JavaScript, then build interfaces in React with hooks, routing and Redux Toolkit. The middle months cover Node.js, Express REST APIs and MongoDB with Mongoose. The last part adds login and security, real-time features with Socket.IO and AI features, and ends with a deployed full stack capstone and interview preparation.",
+      learningsIntro: "By the end of the course you will be able to:",
+      learnings: [
+         "Build responsive pages with HTML5, CSS3 and Tailwind CSS",
+         "Write modern JavaScript, including ES6+, async/await and the Fetch API",
+         "Create React apps with hooks, React Router and Redux Toolkit",
+         "Build REST APIs with Node.js and Express",
+         "Model and query data in MongoDB with Mongoose",
+         "Add JWT login, real-time chat and AI features, then deploy the full app"
+      ],
+      closing:
+         "Every module ends in a practical lab, and the course closes with a capstone presentation, mock interviews and the Adsshala course completion certificate."
+   },
+   path: {
+      heading: "Become a MERN Stack Developer in Mumbai",
+      text: [
+         "The MERN Stack Development Certification at Adsshala teaches MongoDB, Express, React and Node.js in one weekend program. Classes run at our Saki Naka, Andheri, Mumbai classroom or online, with 48 lectures over 6 months.",
+         "You build three mini-projects and a full stack capstone that you deploy live and present. The course includes resume and interview preparation, mock interviews, placement support, a paid internship and the Adsshala certificate."
+      ]
+   },
+   projects: [
+      { title: "Responsive Portfolio Site", text: "HTML, Tailwind and JavaScript, live on GitHub Pages", art: "landing" },
+      { title: "React Storefront", text: "Product list, filters and cart with Redux Toolkit", art: "store" },
+      { title: "Task Manager API", text: "Express and MongoDB CRUD tested in Postman", art: "api" },
+      { title: "Real-Time Chat App", text: "Socket.IO messaging with JWT login", art: "social" },
+      { title: "AI Assistant Feature", text: "AI responses served from Node.js into React", art: "app" },
+      { title: "Full Stack Capstone", text: "Deployed MERN app with admin dashboard", art: "analytics" }
    ]
 };

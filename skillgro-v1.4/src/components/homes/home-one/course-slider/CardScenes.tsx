@@ -123,6 +123,28 @@ const FullStack = () => (
    </>
 );
 
+const Mern = () => (
+   <>
+      <Win dark title="server.js">
+         <Code x={36} y={48} lines={[
+            [["const ", GL], ["app = ", W], ["express", "#FFE08A"], ["();", W]],
+            [["app.", W], ["get", "#FFE08A"], ["(", W], ['"/api/courses"', STR], [",", W]],
+            [["  async ", GL], ["(req, res) => {", W]],
+            [["  const ", GL], ["list = ", W], ["await", GL]],
+            [["    Course.", W], ["find", "#FFE08A"], ["();", W]],
+            [["  res.", W], ["json", "#FFE08A"], ["(list);", W]],
+            [["});", W]],
+            [["app.", W], ["listen", "#FFE08A"], ["(", W], ["5000", Y], [");", W]],
+         ]} />
+         <rect x={24} y={146} width="176" height="32" rx="6" fill="#0D0C26" />
+         <T x={31} y={158} s={6.3} c={MU} f={MONO}>$ npm run dev</T>
+         <circle cx={33} cy={169} r="2.4" fill="#2BC840" />
+         <T x={39} y={171} s={6.3} c={GL} f={MONO}>MongoDB connected, port 5000</T>
+      </Win>
+      <Stack logos={["mongodb.svg", "nodejs.svg", "react.svg"]} />
+   </>
+);
+
 const AppDev = () => (
    <>
       {/* phone */}
@@ -397,6 +419,7 @@ const Social = () => (
 
 const SCENES: Record<string, () => ReactNode> = {
    fullstack: FullStack,
+   mern: Mern,
    app: AppDev,
    data: DataScience,
    marketing: Marketing,

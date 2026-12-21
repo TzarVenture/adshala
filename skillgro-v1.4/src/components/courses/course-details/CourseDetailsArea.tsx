@@ -11,18 +11,18 @@ import CourseBanner from "./shared/banner/CourseBanner";
 import "./shared/course-page.css";
 import type { CourseDataType } from "@/data/inner-data/InnerCourseData";
 
-const tab_title: string[] = ["Overview", "Curriculum", "Certificates", "Salary Statistics"];
 
 /** Course photo, tabs and sidebar. Every course renders the same shared parts from its data. */
 const CourseDetailsArea = ({ single_course }: { single_course: CourseDataType }) => {
   const [activeTab, setActiveTab] = useState(0);
 
-  const panels = [
-    <CourseOverview key="overview" single_course={single_course} />,
-    single_course.curriculum ? <CourseCurriculum key="curriculum" curriculum={single_course.curriculum} /> : null,
-    <CourseCertificateSlots key="certificates" course={single_course} />,
-    single_course.salaryStats ? <CourseSalaryStats key="salary" stats={single_course.salaryStats} /> : null,
-  ];
+  // A tab shows only when the course has content for it.
+  const tabs = [
+    { title: "Overview", panel: <CourseOverview single_course={single_course} /> },
+    { title: "Curriculum", panel: single_course.curriculum ? <CourseCurriculum curriculum={single_course.curriculum} /> : null },
+    { title: "Certificates", panel: <CourseCertificateSlots course={single_course} /> },
+    { title: "Salary Statistics", panel: single_course.salaryStats ? <CourseSalaryStats stats={single_course.salaryStats} /> : null },
+  ].filter((t) => t.panel);
 
   return (
     <section className="courses__details-area section-py-120">
@@ -51,8 +51,8 @@ const CourseDetailsArea = ({ single_course }: { single_course: CourseDataType })
                 </div>
               )}
               <ul className="nav nav-tabs" role="tablist">
-                {tab_title.map((tab, index) => (
-                  <li key={tab} className="nav-item" role="presentation">
+                {tabs.map(({ title }, index) => (
+                  <li key={title} className="nav-item" role="presentation">
                     <button
                       type="button"
                       role="tab"
@@ -60,15 +60,15 @@ const CourseDetailsArea = ({ single_course }: { single_course: CourseDataType })
                       className={`nav-link ${activeTab === index ? "active" : ""}`}
                       onClick={() => setActiveTab(index)}
                     >
-                      {tab}
+                      {title}
                     </button>
                   </li>
                 ))}
               </ul>
               <div className="tab-content">
-                {panels.map((panel, index) => (
+                {tabs.map(({ title, panel }, index) => (
                   <div
-                    key={tab_title[index]}
+                    key={title}
                     className={`tab-pane fade ${activeTab === index ? "show active" : ""}`}
                     role="tabpanel"
                   >

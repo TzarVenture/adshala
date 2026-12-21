@@ -1,9 +1,9 @@
 import type { CourseCurriculum } from "../InnerCourseData";
 
-// From the Flutter App Development with AI brochure (36 lectures, 12 weeks).
-// Modules pair the brochure's weeks; titles join the two week titles.
+// From the Flutter App Development with AI brochure, extended to 6 months (48 lectures,
+// two 2-hour classes each weekend) with a backend module for Firebase, MySQL and MongoDB.
 const curriculum: CourseCurriculum = {
-   "intro": "A 3-month program covering Flutter widgets, responsive UI, state management, REST APIs, local storage, Firebase and AI features, through to testing and Play Store deployment.",
+   "intro": "A 6-month weekend program covering Flutter widgets, responsive UI, state management, REST APIs, local storage, backends with Firebase, MySQL and MongoDB, and AI features, through to testing and Play Store deployment.",
    "modules": [
       {
          "title": "Introduction to Flutter & Widget Layouts",
@@ -47,6 +47,17 @@ const curriculum: CourseCurriculum = {
             "Flutter application architecture",
             "Advanced Flutter features",
             "Professional Flutter development practices"
+         ]
+      },
+      {
+         "title": "App Backends with Firebase, MySQL & MongoDB",
+         "topics": [
+            "Choosing a backend for a mobile app",
+            "Firebase Authentication & Cloud Firestore",
+            "MySQL tables, queries & relationships",
+            "MongoDB documents, collections & queries",
+            "Connecting Flutter to a REST backend",
+            "Mini-project: Flutter app with a live database"
          ]
       },
       {

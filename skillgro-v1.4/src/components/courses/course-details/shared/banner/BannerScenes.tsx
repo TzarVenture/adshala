@@ -179,6 +179,32 @@ const FullStack = () => (
    </>
 );
 
+/* MERN Stack */
+const MERN_CODE: Code = [
+   [["const ", GL], ["app = ", W], ["express", Y2], ["();", W]],
+   [["app.", W], ["get", Y2], ["(", W], ['"/api/courses"', STR], [",", W]],
+   [["  async ", GL], ["(req, res) => {", W]],
+   [["    const ", GL], ["list = ", W], ["await ", GL], ["Course.", W], ["find", Y2], ["();", W]],
+   [["    res.", W], ["json", Y2], ["(list);", W]],
+   [["});", W]],
+   [["app.", W], ["listen", Y2], ["(", W], ["5000", Y], [");", W]],
+];
+
+const Mern = () => (
+   <>
+      <CodeWindow file="server.js" code={MERN_CODE} />
+      <Side>
+         <rect x={346} y={246} width="168" height="54" rx="10" fill={Y} />
+         <circle cx={484} cy={264} r="10" fill={W} />
+         <path d="M346 300 l38 -28 26 18 24 -14 40 24 Z" fill="#E8A800" />
+         <rect x={346} y={310} width="100" height="10" rx="5" fill={N} />
+         <rect x={346} y={326} width="70" height="8" rx="4" fill={M} />
+         <rect x={460} y={312} width="54" height="24" rx="12" fill={G} />
+      </Side>
+      <Stickers big="mongodb.svg" mid="nodejs.svg" left="react.svg" />
+   </>
+);
+
 /* 2. Flutter App Development with AI */
 const FLUTTER_CODE: Code = [
    [["class ", GL], ["ChatPage ", W], ["extends", GL]],
@@ -464,6 +490,7 @@ const Social = () => (
 
 const SCENES: Record<string, () => ReactNode> = {
    fullstack: FullStack,
+   mern: Mern,
    app: AppDev,
    data: DataScience,
    marketing: Marketing,
