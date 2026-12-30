@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import EnquiryLeadPopup from "./EnquiryLeadPopup";
 import { hasRecentLead, isLeadPopupOpen } from "./leadState";
+import { isNewYearOpen } from "@/components/common/NewYear/newYearClock";
 
 // Timing agreed 17 Dec 2026: first after 15s, then 25s after each close,
 // at most 4 times per visit, never again once the visitor submits.
@@ -41,7 +42,7 @@ export default function AutoEnquiryPopup() {
     if (shownCount() >= MAX_SHOWS_PER_VISIT || hasRecentLead()) return;
     timer.current = setTimeout(function tick() {
       if (hasRecentLead()) return;
-      if (isLeadPopupOpen() || document.hidden) {
+      if (isLeadPopupOpen() || isNewYearOpen() || document.hidden) {
         timer.current = setTimeout(tick, RETRY_WHEN_BUSY_MS);
         return;
       }

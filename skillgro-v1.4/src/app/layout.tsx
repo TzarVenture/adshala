@@ -2,6 +2,7 @@ import "../styles/index.scss"
 import type { Metadata } from "next";
 import Script from "next/script";
 import AppProviders from "@/components/common/providers/AppProviders";
+import { NewYearCover } from "@/components/common/NewYear/NewYearCover";
 
 // Defaults only: a page with its own metadata (course pages, homepage, etc.) replaces these.
 export const metadata: Metadata = {
@@ -24,6 +25,8 @@ export default function RootLayout({
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" />
       </head>
       <body suppressHydrationWarning={true}>
+        {/* New Year overlay: on screen from the first paint when it is due */}
+        <NewYearCover />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-MKP87EQCYY"
           strategy="afterInteractive"
