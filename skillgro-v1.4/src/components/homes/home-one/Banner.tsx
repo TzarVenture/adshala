@@ -14,7 +14,6 @@ import banner_icon_1 from '@/assets/img/banner/bg_dots.svg';
 import HeroCertifications from './HeroCertifications';
 import HeroProof from './HeroProof';
 import bg_img from '@/assets/img/banner/banner_bg.png';
-import { ChristmasHat } from '@/components/common/Christmas/Christmas';
 
 const Banner: React.FC = () => {
 
@@ -67,10 +66,7 @@ const Banner: React.FC = () => {
 
                <div className="col-lg-6">
                   <div className="banner__images">
-                     <span className="xmas-hat-anchor">
-                        <Image src={banner_img_1} alt="img" className="main-img" />
-                        <ChristmasHat variant="hero" />
-                     </span>
+                     <Image src={banner_img_1} alt="img" className="main-img" />
                      <div className="shape big-shape">
                         <Image src={banner_shape_1} alt="shape" className="tg-motion-effects1" />
                      </div>
